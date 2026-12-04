@@ -11,5 +11,6 @@ The render fails when the scene file, the values file or any caption contains a 
 
 - [ ] The render exits non-zero and names the offending field for each forbidden class: usernames, emails, the GitHub owner, account IDs or ARNs, absolute paths, commit hashes, finding texts, timestamps
 - [ ] Allowed text passes: skill and file names, shortened ticket titles, `#2`, model family names, the bare `$ ` prompt
-- [ ] A test per forbidden class and one for the allowed set, through the render command
+- [ ] The username and GitHub owner come from `git config user.name` and the `origin` remote's owner, read at render time by the scrub check only, never written into the repo; when either is unavailable the check says so and still runs the other classes
+- [ ] A test per forbidden class and one for the allowed set, through the render command, with the username and owner passed as a fixture list instead of git
 - [ ] The real scene and values files pass

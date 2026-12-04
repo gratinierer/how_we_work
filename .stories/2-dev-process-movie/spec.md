@@ -126,7 +126,9 @@ stretching a scene is an edit to this file only.
 **Values data file** (03, approach C). About 20 real values (ticket titles,
 per-axis finding counts, review rounds, S0a's setup answers from issue #1)
 in one small committed file, each with `source: plan` or `source: logs` and
-an `as_of` date. The render never reads `.stories/` logs or git.
+an `as_of` date. The render never reads `.stories/` logs, and draws from
+nothing but the scene and values files; only the scrub check reads git
+(the username and owner, see "Scrub check").
 
 **Render command.** One `uv run` command (02): Python, Pillow,
 imageio-ffmpeg, versions pinned in the script header and a script lock file;
@@ -170,7 +172,11 @@ shown as it happened. Model badges "Sonnet reviews Opus's code" in S8/S10.
 or any caption contains a forbidden pattern: usernames, emails, the GitHub
 owner, account IDs or ARNs, absolute paths, commit hashes, finding texts,
 timestamps. Allowed: skill and file names, shortened ticket titles, `#2`,
-model family names, the bare `$ ` prompt.
+model family names, the bare `$ ` prompt. The username and the GitHub owner
+are read at render time by the scrub check alone, from `git config
+user.name` and the `origin` remote's owner, so they never enter the repo;
+drawing never uses them, so frames stay identical on every machine. Tests
+pass a fixture list instead (R11, the user's decision).
 
 **Endings** (03). Video: the mirror wink (README appears, zoom into its
 GIF, whose first frame is S0) and an end card with "numbers as of <date>",
@@ -211,7 +217,7 @@ links to it.
 - Embedding on the botrefugium.com website; the LinkedIn posting itself.
 - Separate scenes for each sub-skill (`grilling`, `decision-form`,
   `address-*` loops).
-- Reading live logs or git at render time.
+- Reading live logs at render time, or drawing anything from git.
 - A browser or HTML/SVG capture pipeline.
 - Committing the MP4.
 

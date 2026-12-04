@@ -14,7 +14,7 @@ The scene file lists S0, S0a, S1–S12 in order, each with its video duration, G
 - [ ] Every frame uses the stacked split of the spec's "Look" (workshop 140 px, caption band 26 px, terminal 104 px on the 216×270 canvas), with captions in the band
 - [ ] Reordering, cutting or changing a scene's duration or caption is an edit to the scene file only
 - [ ] Every scene appears with its storyboard frame and caption, S0a with its drafted frame and caption; the in-between beats show as captioned placeholders
-- [ ] The render reads only the scene file and values file, never `.stories/` or git
+- [ ] The render draws only from the scene file and values file, never from `.stories/` or git (only the scrub check of ticket 05 reads the git username and owner)
 - [ ] Tests drive only the render command: dimensions per mode, frame count = sum of durations × fps, scene filter, contact-sheet tiles, identical frames on a re-render; small fixture scene files keep them fast, plus one preview render of the real scene file
 - [ ] `scripts/check` runs the tests and stays quiet on success
 - [ ] Dependencies pinned in the script header and a script lock file; no system packages, no browser
