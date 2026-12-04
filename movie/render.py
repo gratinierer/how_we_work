@@ -18,6 +18,7 @@ Every frame is drawn on the native 540x675 canvas (the caption band on top, the 
 terminal below) with Pillow, no antialiasing, in the Spleen bitmap fonts (the human's terminal lines
 in Sony Fixed), then integer-upscaled.
 The film opens on a dark stage with the presenter card, then the title fades in on the curtain.
+It ends on the bow, a file zoom into the README's GIF of the film, and the curtain falling with the end card.
 The caption band reads as a book's chapter title over a short phase description; the terminal
 reads as a dialogue, each turn under its speaker's label, one exchange at a time.
 The film is one take on one stage: each scene states its end state (cast and props), and
@@ -32,6 +33,7 @@ Before anything is written, the scrub check refuses any string to be drawn that 
 forbidden value; it reads the username and the origin remote from git for that alone.
 """
 import argparse
+import functools
 import hashlib
 import math
 import pathlib
@@ -87,6 +89,7 @@ READ, GAP = 1.2, 0.6
 # The title opening: the presenter card on a dark stage, then the title fades in on the curtain
 # (in quarter steps) and a light sweeps across it.
 PRESENT, TITLE_FADE, TITLE = 4.0, 2.0, 7.0
+END = 4.0  # the ending: the end card stands on the fallen curtain
 CREDIT_Y = WORKSHOP_H - 14  # the credits: where the cast stands, in front of the curtain's fringe
 
 BG = (251, 250, 246)
@@ -365,6 +368,13 @@ def load_scenes(path, values, only):
                              f"the badge the stage's width")
         if badge and not called:
             raise SystemExit(f"scene {s['id']}: a badge shows while called sub-agents are on: it needs called")
+        end_card = [fill(x, s, values) for x in s.get("end_card", [])]
+        if end_card and (look["curtain"] != "closed" or len(end_card) > TERM_ROWS + 2
+                         or any(len(x) > COLS - 2 for x in end_card)):
+            raise SystemExit(f"scene {s['id']}: an end card is on the closed curtain: it needs curtain = \"closed\" "
+                             f"and fits {TERM_ROWS + 2} lines of {COLS - 2} columns")
+        if s.get("mirror") and not zoom:
+            raise SystemExit(f"scene {s['id']}: a mirror is the GIF in its zoom's last row: it needs zoom")
         # the presenter's name is let through on its card only when the values file holds it (R40)
         named = "{opening.presenter}" in s.get("presenter", "") and values.get("opening.presenter")
         out.append(dict(id=s["id"], video=s["video"], beats=beats, credits=credits,
@@ -373,7 +383,8 @@ def load_scenes(path, values, only):
                         presenter=fill(s.get("presenter", ""), s, values), presenter_name=named or None,
                         title=caption_lines(s, "title", values, 3, W // (2 * TCW)), **look,
                         terminal=terminal, breaks=breaks, called=called, calls=crew_slots(s, called),
-                        zoom=zoom, zoom_rows=rows, badge=badge, **end_state(s, values)))
+                        zoom=zoom, zoom_rows=rows, badge=badge, end_card=end_card,
+                        mirror=caption_lines(s, "mirror", values, 3, W // (2 * TCW)), **end_state(s, values)))
     return [s for s in out if not only or s["id"] in only]
 
 
@@ -420,7 +431,7 @@ def identity(path):
 def drawn(scene):
     """Every string the scene draws, by field. Text drawn from code (a card) goes here too."""
     yield "id", scene["id"]
-    for field in ("cast", "props", "terminal", "beats", "caption", "title", "called"):
+    for field in ("cast", "props", "terminal", "beats", "caption", "title", "called", "end_card", "mirror"):
         yield field, "\n".join(scene[field])
     for field in ("chapter", "zoom", "badge"):
         yield field, scene[field]
@@ -579,13 +590,15 @@ def wing(drawing, bot, label, slot):
 def plan(scene, prev, active, half, line_kinds):
     """The change from prev's end state to the scene's, in turns of one active half at a time.
 
-    First the stage: the curtain lifts on an empty stage and the conductor walks on after it
-    (or the curtain falls and the conductor walks off), the credits pass in front of a closed
-    curtain, sub-agents the scene calls walk in from the wings, their name cards shown, those
+    First the stage: the curtain lifts on an empty stage and the conductor walks on after it,
+    the credits pass in front of a closed curtain, sub-agents the scene calls walk in from the
+    wings, their name cards shown, those
     it doesn't walk off, and the conductor carries files off the tree. Then the terminal's
     lines, in runs: after a run that ends in what the human typed, the conductor fetches each
     typed line. Last, every new file is carried to its line in the tree (active is the file
     worked on last, whose branch is open) by a sub-agent on stage, in turn, or else the conductor.
+    A curtain that closes falls last, on the whole cast, carrying the end card, and the conductor
+    slips off behind it.
     Each half keeps its own clock, which runs only in its turns. On a switch the active half
     greys out, then the other lights up and waits PAUSE before anything in it moves; half is the
     half active as the scene starts. A crowded scene runs its turns faster; its switches keep their pace,
@@ -605,10 +618,12 @@ def plan(scene, prev, active, half, line_kinds):
     # a job: (bot, delay into its turn, the span of each leg, its legs [(to, chip)],
     # marks [(shelf entry, field, leg, 0 its start | 1 its end)])
     curtain_moves, redrawn = prev["curtain"] != scene["curtain"], prev["drawing"] != scene["drawing"]
+    falls = curtain_moves and scene["curtain"] == "closed"  # it falls once the stage's work is done
+    home = (STAGE if scene["drawing"] == "polished" else HOME) if falls else scene["home"]  # where the conductor works
     start, setup = {"main": prev["home"]}, []
-    if scene["home"] != prev["home"] or redrawn:
-        setup.append(("main", LIFT if curtain_moves and scene["curtain"] == "open" else 0, walk,
-                      [(scene["home"], None)], []))
+    if home != prev["home"] or redrawn:
+        setup.append(("main", LIFT if curtain_moves and not falls else 0, walk,
+                      [(home, None)], []))
     for c in label:
         if c == "main":
             continue
@@ -629,11 +644,11 @@ def plan(scene, prev, active, half, line_kinds):
         gone = [prop, 0, None]  # out of the tree as the conductor picks it up, off to the wing
         at = put_at("main", prop, line_of(old, prop))
         shelf.append(gone)
-        setup.append(("main", 0, leg, [(at, None), ((W - 12, at[1]), name_of(prop)), (scene["home"], None)],
+        setup.append(("main", 0, leg, [(at, None), ((W - 12, at[1]), name_of(prop)), (home, None)],
                       [(gone, 2, 1, 0)]))
     opening = PRESENT + TITLE if scene["presenter"] else 0  # the presenter card, then the title
     credits = [(c, opening + k * (walk + CARD)) for k, c in enumerate(scene["credits"])]
-    least = max([LIFT if curtain_moves else 0, walk if redrawn else 0, opening]
+    least = max([LIFT if curtain_moves and not falls else 0, walk if redrawn else 0, opening]
                 + [t + 2 * walk + CARD for _, t in credits])
     turns = [("stage", setup, least)]
     keep = [p for p in prev["props"] if p in scene["props"]]
@@ -646,7 +661,7 @@ def plan(scene, prev, active, half, line_kinds):
         shelf.append(put)
         slot = line_of(layout(keep + new[:k + 1], prop, scene["id"]), prop)
         bot = "main" if prop == zoom else subs[k % len(subs)] if subs else "main"
-        files.append((bot, 0, leg, [(put_at(bot, prop, slot), name_of(prop)), (scene["cast"].get(bot, scene["home"]), None)],
+        files.append((bot, 0, leg, [(put_at(bot, prop, slot), name_of(prop)), (scene["cast"].get(bot, home), None)],
                       [(put, 1, 0, 1)]))
     # The crew the scene calls, before the terminal's last exchange: the conductor brings the
     # zoomed file in and it grows into its overlay with its journal row; then it calls each
@@ -655,20 +670,21 @@ def plan(scene, prev, active, half, line_kinds):
     # zoom, and walks off; the conductor writes the zoom's other rows itself, after the reports.
     # After the terminal's last exchange a called crew's fix lands, flipping open rows to resolved,
     # and the zoom shrinks back into its line before the scene's other new files come in.
-    zoomed = dict(line=line_of(layout(keep + new[:1], zoom, scene["id"]), zoom) if zoom in new else None, grow=inf, flip=inf, rows=[[r, inf] for r in scene["zoom_rows"]])
+    zoomed = dict(line=line_of(layout(keep + new[:1], zoom, scene["id"]), zoom) if zoom in new else None, grow=inf, flip=inf, rows=[[r, inf] for r in scene["zoom_rows"]],
+                  held=READ + (ZOOM + READ if scene["mirror"] else 0))
     crew, base = [], 0.0
     if zoom in new:
         files[0][4].append((zoomed, "grow", 0, 1))
         crew, base = [files.pop(0)], 2 * leg + ZOOM
     elif zoom:  # already in the tree: it grows out of its line as the conductor looks on
         zoomed["line"] = line_of(layout(keep, zoom, scene["id"]), zoom)
-        crew, base = [("main", 0, ZOOM, [(scene["home"], None)], [(zoomed, "grow", 0, 0)])], ZOOM
+        crew, base = [("main", 0, ZOOM, [(home, None)], [(zoomed, "grow", 0, 0)])], ZOOM
     # the conductor writes the zoom's other rows itself, one by one, once the called crew's reports are in
     after = base + len(calls) * (walk + leg) + WORK + len(calls) * (leg + READ) + leg if calls else 0
-    crew += [("main", after, READ, [(scene["home"], CHIPS["fix" if calls else "answer"])], [(row, 1, 0, 1)])
+    crew += [("main", after, READ, [(home, CHIPS["fix" if calls else "answer"])], [(row, 1, 0, 1)])
              for row in zoomed["rows"][1 + len(calls):]]
     for k, c in enumerate(calls):
-        beside = (scene["home"][0] + (-40 if calls[c][0] < scene["home"][0] else 40), scene["home"][1])
+        beside = (home[0] + (-40 if calls[c][0] < home[0] else 40), home[1])
         called, report = base + k * (walk + leg), base + len(calls) * (walk + leg) + WORK + k * (leg + READ)
         take = CHIPS.get(c) or CHIPS[c.partition(":")[0]]
         crew += [(c, called, walk, [(beside, None)], []), (c, 0, leg, [(calls[c], take)], []),
@@ -678,7 +694,7 @@ def plan(scene, prev, active, half, line_kinds):
     crew = [("stage", crew, 0)] if crew else []
     second = scene["breaks"][-1] if len(scene["breaks"]) > 1 else None  # the crew goes on before the last exchange
     lines, n = scene["terminal"], len(scene["terminal"])
-    fetch = (scene["home"][0], WORKSHOP_H - 2 if scene["drawing"] == "polished" else WORKSHOP_H - CHIP_DY)
+    fetch = (home[0], WORKSHOP_H - 2 if scene["drawing"] == "polished" else WORKSHOP_H - CHIP_DY)
     run = []
     for i in range(n):
         if i == second and crew:
@@ -686,15 +702,18 @@ def plan(scene, prev, active, half, line_kinds):
             run, crew = [], []
         run.append(i)
         if i == n - 1 or (line_kinds[i] in HUMAN and line_kinds[i + 1] not in HUMAN):
-            turns += [("terminal", run, 0), ("stage", [("main", 0, leg, [(fetch, None), (scene["home"], chip)], [])
+            turns += [("terminal", run, 0), ("stage", [("main", 0, leg, [(fetch, None), (home, chip)], [])
                                                        for j, chip in typed(lines) if j in run], 0)]
             run = []
     turns += crew
     if zoom:  # the called crew's fix lands, and the zoom shrinks back before other files come in
         fix = bool(calls)
-        turns.append(("stage", [("main", 0, leg if fix else 0, [(scene["home"], CHIPS["fix"] if fix else None)],
-                                 [(zoomed, "flip", 0, 1)])], (leg if fix else 0) + READ + ZOOM))
+        turns.append(("stage", [("main", 0, leg if fix else 0, [(home, CHIPS["fix"] if fix else None)],
+                                 [(zoomed, "flip", 0, 1)])], (leg if fix else 0) + zoomed["held"] + ZOOM))
     turns.append(("stage", files, 0))
+    fall = dict(down=0.0)
+    if falls:  # the curtain falls on the bow, the end card on it, and the conductor slips off behind it
+        turns.append(("stage", [("main", LIFT, 0, [(scene["home"], None)], [(fall, "down", 0, 0)])], LIFT + END))
     pos, free, moves, cards = dict(start), {c: 0.0 for c in label}, {c: [] for c in label}, {}
     stage_t, term_t, starts, timed, clears = 0.0, 0.0, [0.0] * n, [], []
     for which, work, least in turns:
@@ -741,7 +760,7 @@ def plan(scene, prev, active, half, line_kinds):
     return dict(start=start, moves=moves, label=label, shelf=shelf, new=set(new), active=active, look=look, zoom=zoomed,
                 walk=walk, cards=cards, credits=credits, starts=starts, clears=clears, segs=segs, rate=rate, half=half,
                 lit=lit, end_half=now, stage_end=stage_t, term_end=term_t,
-                curtain=(closed(prev), closed(scene), LIFT))
+                curtain=(closed(prev), closed(scene), fall["down"] - LIFT if falls else 0.0, LIFT))
 
 
 def clock(take, half, t):
@@ -851,11 +870,11 @@ def draw_tree(d, take, t):
             ellipsis(d, x + len(line[:-1]) * CW, y, DOT)
 
 
-def draw_zoom(d, take, t):
+def draw_zoom(img, d, take, t):
     """The file zoom: grown out of its tree line into the overlay, its rows shown as they are
     handed in, an open row resolved once the fix lands; it shrinks back into its line."""
     z, name = take["plan"]["zoom"], name_of(take["scene"]["zoom"])
-    shrink = z["flip"] + READ
+    shrink = z["flip"] + z["held"]
     if not z["grow"] <= t < shrink + ZOOM:
         return
     u = ease((t - z["grow"]) / ZOOM) if t < shrink else 1 - ease((t - shrink) / ZOOM)
@@ -869,6 +888,13 @@ def draw_zoom(d, take, t):
     for k, (row, at) in enumerate(z["rows"]):
         if (z["grow"] + ZOOM if k == 0 else at) <= t:
             text(d, (x, y + (k + 1) * LH + 4), [(re.sub(r"\bopen$", "resolved", row) if t >= z["flip"] else row, INK, False)])
+    if take["scene"]["mirror"] and t >= z["flip"]:  # the mirror: the zoom goes on into the GIF its last row embeds
+        row = (x, y + len(z["rows"]) * LH + 4, x + len(z["rows"][-1][0]) * CW, y + (len(z["rows"]) + 1) * LH + 4)
+        gif = mirror(tuple(take["scene"]["mirror"]))
+        to = ((W - gif.width) // 2, (ZOOM_BOX[1] + ZOOM_BOX[3] - gif.height) // 2)
+        u = ease((t - z["flip"]) / ZOOM)
+        box_ = [round(lerp(a, b, u)) for a, b in zip(row, (*to, to[0] + gif.width, to[1] + gif.height))]
+        img.paste(gif.resize((box_[2] - box_[0], box_[3] - box_[1]), Image.NEAREST), box_[:2])
 
 
 def draw_badge(d, badge):
@@ -977,28 +1003,47 @@ def big(img, pos, line, colour, band=None):
 
 
 def draw_curtain(img, d, take, t):
-    """The velvet curtain, closed over the whole workshop, its title on it large; it lifts as a
-    whole. Behind a presenter card it starts dark, then lights up with its title in quarter
-    steps, and a light sweeps across the title."""
-    was, now, span = take["plan"]["curtain"]
-    closed = lerp(was, now, ease(t / span))
+    """The velvet curtain, closed over the whole workshop, its title on it large; it lifts or
+    falls as a whole. Behind a presenter card it starts dark, then lights up with its title in
+    quarter steps, and a light sweeps across the title. A falling curtain may carry the end card
+    instead."""
+    was, now, start, span = take["plan"]["curtain"]
+    closed = lerp(was, now, ease((t - start) / span))
     if closed <= 0:
         return
     presenter = take["scene"]["presenter"] if now else ""
     if presenter and t < PRESENT:
         return draw_presenter(d, presenter)
     shade = min(1.0, math.floor((t - PRESENT) / TITLE_FADE * 4) / 4) if presenter else 1.0
-    lit_ = lambda c: tuple(round(lerp(k, v, shade)) for v, k in zip(c, DARK))
     bottom = round(closed * (WORKSHOP_H + 10)) - 10  # the fringe goes out of sight too
-    for x in range(W):
+    sweep = (t - PRESENT - TITLE_FADE) / (TITLE - TITLE_FADE) if presenter else 1.0
+    card_ = take["scene"]["end_card"] if now else []
+    draw_velvet(img, d, bottom, [] if card_ else take["scene"]["title"] if now else take["prev"]["title"], shade, sweep)
+    top = bottom - WORKSHOP_H + (WORKSHOP_H - len(card_) * TLH) // 2
+    for i, line in enumerate(card_):
+        text(d, ((W - len(line) * TCW) // 2, top + i * TLH), [(line, GOLD, False)], TFONT, TCW)
+
+
+@functools.cache
+def mirror(title):
+    """The film's GIF as the README embeds it: its first frame, the closed curtain with the
+    film's title, at half size."""
+    img = Image.new("RGB", (W, WORKSHOP_H))
+    draw_velvet(img, ImageDraw.Draw(img), WORKSHOP_H, title)
+    return img.resize((W // 2, WORKSHOP_H // 2), Image.NEAREST)
+
+
+def draw_velvet(img, d, bottom, lines, shade=1.0, sweep=1.0):
+    """The curtain down to bottom, its fringe and its title lines on it, large, lit by shade
+    (from dark, 0, to lit, 1), a light sweeping across the title at sweep (0 to 1)."""
+    lit_ = lambda c: tuple(round(lerp(k, v, shade)) for v, k in zip(c, DARK))
+    for x in range(W if bottom > 0 else 0):  # (a line up to row -1 would still draw row 0)
         fold = x % 35
         d.line([(x, 0), (x, bottom - 1)], fill=lit_(CURTAIN[2] if fold < 5 else CURTAIN[0] if fold > 26 else CURTAIN[1]))
     d.rectangle([0, bottom, W - 1, bottom + 4], fill=lit_(GOLD))
     for x in range(0, W, 7):
         d.rectangle([x, bottom + 5, x + 3, bottom + 9], fill=lit_(GOLD_DARK))
-    lines = take["scene"]["title"] if now else take["prev"]["title"]
     top = bottom - WORKSHOP_H // 2 - len(lines) * TLH
-    sweep = (t - PRESENT - TITLE_FADE) / (TITLE - TITLE_FADE) if presenter else 1.0
     for i, line in enumerate(lines):
         x, y = (W - 2 * len(line) * TCW) // 2, top + 2 * i * TLH
         big(img, (x + 3, y + 3), line, lit_(CURTAIN[0]))
@@ -1036,7 +1081,7 @@ def draw_workshop(img, d, take, t):
             d.text((1, 1), f"~ {scene['beats'][min(k, len(scene['beats']) - 1)]} ~", font=FONT, fill=DOT)
     draw_tree(d, take, t)
     if scene["zoom"]:
-        draw_zoom(d, take, t)
+        draw_zoom(img, d, take, t)
     on = [m for c in scene["calls"] for m in plan_["moves"][c]]
     if scene["badge"] and min(m[0] for m in on) < t < max(m[1] for m in on):  # while the reviewers are on
         draw_badge(d, scene["badge"])

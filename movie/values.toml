@@ -85,3 +85,15 @@ source = "plan"
 as_of = 2026-12-04
 done = "04-15"
 story_done = "yes"
+
+[readme]  # S12's mirror wink: README.md's rows in its file zoom; plan: ticket 14 writes the README
+source = "plan"
+as_of = 2026-12-04
+heading = "## How to get your work done with agents"
+gif = "![The film](movie/how-we-work.gif)"
+
+[end_card]  # S12's end card, the only place the repo URL and the contact address may show (rule 3)
+source = "plan"  # as_of is the date of the numbers: the refresh (ticket 15) moves it
+as_of = 2026-12-04
+repo_url = "https://github.com/gratinierer/how_we_work"
+contact = "watchdog@botrefugium.com"

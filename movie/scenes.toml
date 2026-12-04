@@ -40,6 +40,11 @@
 #   badge       a model badge on the stage while the called sub-agents are on ("Sonnet reviews Opus's code")
 #   credits     with the curtain closed: who steps in front of it, one by one, full size, with
 #               its name card, as main or role:label, like a film's "starring" credits
+#   mirror      the zoom's last row embeds the film's GIF: once the rows are in, the zoom goes on
+#               into it, the GIF growing out of that row as its first frame, the closed curtain
+#               with this title
+#   end_card    with the curtain closing: it falls last, once the stage's work is done, carrying
+#               these lines (each <= 43 columns, at most 12)
 
 [[scene]]
 id = "S0"
@@ -125,7 +130,7 @@ props = [
 ]
 terminal = """
 In: storyboard, bots, MP4 and GIF.
-Out: /deliver, narration, music.
+Out: narration, music.
 What's wrong or missing here?
 > nothing, the frame is right
 """
@@ -433,11 +438,13 @@ beats = ["moving the tickets", "moving the story"]
 
 [[scene]]
 id = "S12"
-video = 18
+video = 20
+drawing = "polished"
+curtain = "closed"
 chapter = "Epilogue · The bow"
 caption = "The human made 4 kinds of moves. The bots did the rest."
-values = ["setup.repo"]
-cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "M:merge", "R:std", "R:spec", "R:sec"]
+values = ["setup.repo", "readme.heading", "readme.gif", "end_card.as_of", "end_card.repo_url", "end_card.contact"]
+cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "I:05", "I:06", "M:merge", "R:std", "R:spec", "R:sec"]
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
@@ -449,6 +456,22 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/implementation.md",
     "{setup.repo}/.stories/2-dev-process-movie/code-review.md",
     "{setup.repo}/.stories/2-dev-process-movie/issues/done/", "{setup.repo}/.stories/done/",
+    "{setup.repo}/README.md",
+]
+zoom = "{setup.repo}/README.md"
+zoom_rows = ["{readme.heading}", "{readme.gif}"]
+mirror = "How to get your work done with agents"
+end_card = [
+    "numbers as of {end_card.as_of}",
+    "{end_card.repo_url}",
+    "questions: {end_card.contact}",
+    "",
+    "Spleen by Frederic Cambus, BSD-2-Clause",
+    "Sony Fixed by Sony Corp., Sony licence",
+    "",
+    "The one review this movie doesn't show:",
+    "the last run's (tickets 13-15,",
+    "the refresh commit included).",
 ]
 terminal = """
 """

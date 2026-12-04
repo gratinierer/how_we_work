@@ -500,6 +500,71 @@ class EarlyScenes(unittest.TestCase):
         self.assertTrue(same(base[-1], bare[-1]), "and not in the scene's end state")
 
 
+class Ending(unittest.TestCase):
+    """The ending: every sub-agent comes back on stage for the bow, the README comes in and its
+    file zoom goes on into its GIF, whose first frame is the film's opening curtain; then the
+    curtain falls, carrying the end card."""
+
+    ENDING = FIXTURES / "ending.toml"
+
+    def frames(self, out, scenes=ENDING):
+        """The ending scene's stages, from its first frame to its last."""
+        render(out, "--preview", scenes=scenes)
+        first, last = scene_ends(scenes)[:2]
+        return [workshop(f) for f in film(pathlib.Path(out) / "preview.gif")[first + 1:last + 1]]
+
+    @staticmethod
+    def velvet(part):
+        """The share of a part's pixels in the curtain's deep reds."""
+        return sum(n for n, (r, g, b) in part.getcolors(part.width * part.height)
+                   if r > 90 and g < 70 and b < 90) / (part.width * part.height)
+
+    def curtain(self, stage):
+        """How far down the curtain covers the stage's left edge, above the bots: no text reaches it."""
+        return self.velvet(stage.crop((0, 0, 1, 100)))
+
+    def gif(self, stage):
+        """How much of the file tree's area shows the curtain: the GIF inside the zoom."""
+        return self.velvet(stage.crop((0, 172, W, WORKSHOP_H)))
+
+    def test_the_crew_comes_back_for_the_bow_before_the_curtain_falls(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            alone = self.frames(out, variant(out, "alone.toml", ('cast = ["sub:scout", "R:std", "I:04"]', "cast = []"),
+                                             scenes=self.ENDING))
+        fallen = next(k for k, s in enumerate(base) if self.curtain(s) > 0)
+        bow = [k for k, (a, b) in enumerate(zip(base, alone)) if not same(a, b)]
+        self.assertTrue(bow and bow[0] < fallen, "the crew is on stage before the curtain falls")
+        self.assertTrue(same(base[-1], alone[-1]), "and behind it by the end")
+
+    def test_the_readme_zooms_into_its_gif_before_the_curtain_falls(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            other = self.frames(out, variant(out, "other.toml", ('mirror = "A fixture film"', 'mirror = "Other"'),
+                                             scenes=self.ENDING))
+            plain = self.frames(out, variant(out, "plain.toml", ('mirror = "A fixture film"\n', ""),
+                                             scenes=self.ENDING))
+        fallen = next(k for k, s in enumerate(base) if self.curtain(s) > 0)
+        opened = [k for k, s in enumerate(base) if Climax.paper(s) > 0.6]
+        self.assertTrue(opened and opened[-1] < fallen, "the README's zoom opens before the curtain falls")
+        shown = [k for k, s in enumerate(base[:fallen]) if self.gif(s) > 0.2]
+        self.assertTrue(shown and opened[0] < shown[0], "then its GIF fills the zoom")
+        self.assertFalse(all(same(base[k], other[k]) for k in shown), "showing the film's title")
+        down = next(k for k, s in enumerate(plain) if self.curtain(s) > 0)
+        self.assertFalse(any(self.gif(s) > 0.2 for s in plain[:down]), "only where the README embeds the film")
+
+    def test_the_curtain_falls_last_carrying_the_end_card(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            other = self.frames(out, variant(out, "other.toml", ("BSD-2-Clause", "MIT"), scenes=self.ENDING))
+        cover = [self.curtain(s) for s in base]
+        self.assertEqual(cover[0], 0, "the stage is open as the scene starts")
+        self.assertGreater(cover[-1], 0.8, "closed by its end")
+        fallen = next(k for k, c in enumerate(cover) if c > 0)
+        self.assertEqual(cover[fallen:], sorted(cover[fallen:]), "it falls and stays down")
+        self.assertFalse(same(base[-1], other[-1]), "with the end card on it")
+
+
 def tree_film(directory, folded=2, opened=2, new="new.md"):
     """Two scenes: r/ with a/ holding folded files and b/ holding opened files, then a new file
     carried into b/, which opens b/'s branch and folds a/."""
@@ -643,9 +708,10 @@ class Reproducible(unittest.TestCase):
 
 def one_scene(path, scene_id="A", uses=(), beats=(), caption="A plain caption.", cast=("sub:x",),
               props=("story.md",), terminal="$ claude", title=None, credits=(), presenter=None, chapter=None,
-              video=1, called=(), zoom=None, zoom_rows=(), badge=None):
+              video=1, called=(), zoom=None, zoom_rows=(), badge=None, end_card=()):
     """Write a scene file: one scene with the given text, then a plain one."""
     curtain = f'curtain = "closed"\ntitle = "{title}"\ncredits = {json.dumps(list(credits))}\n' if title else ""
+    curtain += f'curtain = "closed"\nend_card = {json.dumps(list(end_card))}\n' if end_card else ""
     curtain += f'presenter = "{presenter}"\n' if presenter else ""
     curtain += f'chapter = "{chapter}"\n' if chapter else ""
     curtain += f'called = {json.dumps(list(called))}\n' if called else ""
@@ -757,6 +823,14 @@ class ScrubCheck(unittest.TestCase):
         self.assertRefused(elsewhere, "S11", "props", "hostname or URL")
         self.assertRefused(elsewhere, "S11", "props", "email")
 
+    def test_the_end_card_is_scrubbed_and_lets_the_url_contact_and_date_through_on_s12_only(self):
+        card = dict(end_card=["numbers as of 2026-12-04", "{end_card.repo_url}", "questions: {end_card.contact}"],
+                    uses=["end_card.repo_url", "end_card.contact"], props=())
+        self.assertRendered(self.render_scene(scene_id="S12", **card))
+        elsewhere = self.render_scene(scene_id="S11", **card)
+        for kind in ("hostname or URL", "email", "timestamp"):
+            self.assertRefused(elsewhere, "S11", "end_card", kind)
+
     def test_other_urls_and_emails_fail_on_the_end_card(self):
         for kind, text in (("hostname or URL", "https://github.com/other/repo"),
                            ("email", "bob@botrefugium.com")):
@@ -831,8 +905,11 @@ class RealSceneFile(NoCut, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.scenes = tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"]
+        values = tomllib.loads((MOVIE / "values.toml").read_text())
         with tempfile.TemporaryDirectory() as out:
-            render(out, "--preview", scenes=MOVIE / "scenes.toml", values=MOVIE / "values.toml")
+            identity = pathlib.Path(out) / "identity.toml"  # stands in for git: the repo's own origin
+            identity.write_text(f'username = "Fixture Person"\norigin = "{values["end_card"]["repo_url"]}"\n')
+            render(out, "--preview", scenes=MOVIE / "scenes.toml", values=MOVIE / "values.toml", identity=identity)
             with Image.open(pathlib.Path(out) / "preview.gif") as im:
                 cls.size, cls.total_ms = im.size, 0
                 for i in range(im.n_frames):
@@ -850,6 +927,14 @@ class RealSceneFile(NoCut, unittest.TestCase):
         self.assertEqual(self.size, (540, 675))
         self.assertEqual(self.total_ms // 100, round(sum(s["video"] for s in self.scenes) * 10))
         self.assertNoCut(self.frames, scene_ends(MOVIE / "scenes.toml"))
+
+    def test_every_sub_agent_comes_back_for_the_bow(self):
+        called = {c for s in self.scenes for c in s.get("called", [])}
+        self.assertTrue(called, "the film calls sub-agents")
+        self.assertLessEqual(called, set(self.scenes[-1]["cast"]))
+
+    def test_deliver_plays_no_role_in_the_film(self):
+        self.assertNotIn("/deliver", json.dumps(self.scenes))
 
     def test_the_film_runs_about_8_minutes_or_longer(self):
         total = sum(s["video"] for s in self.scenes)
