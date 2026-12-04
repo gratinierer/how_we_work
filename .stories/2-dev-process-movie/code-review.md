@@ -16,6 +16,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-04T21:10Z | code-review | 04, 05 @ 556ae18..e846075 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5, merges by claude-haiku-5-5) | 11 new: 6 standards, 5 spec, 0 security (10 advisory) | auto round 1, caller mode (implement-story), commit filter (#2); reviewers same family as the author (weaker independence) |
 | 2026-12-04T21:10Z | check | @ e846075 | scripts/check | — | skeleton, nothing checked (baseline at run start, supplied by implement-story) |
 | 2026-12-04T21:20Z | walkthrough | 04, 05 @ 18dae9c | claude-opus-5-5 (auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass |
+| 2026-12-04T21:35Z | code-review | 04, 05 @ e846075..e992690 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5, fix by the orchestrator claude-opus-5-5) | 2 new: 2 standards, 0 spec, 0 security (2 advisory) | auto round 2, fix commits only, caller mode (implement-story), commit filter (#2); reviewers same family as author and orchestrator (weaker independence) |
 
 ## Findings
 
@@ -32,3 +33,5 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | C9 | advisory | spec | 05, movie/render.py:172 | The "finding texts" class matches only IDs and trailer/label markers, not free-text finding wording. failed test: no leaking input named; any approach is heuristic. | 2026-12-04: found. |
 | C10 | advisory | spec | 04, movie/tests/test_render.py | No test asserts the spec's "the GIF stays within 60 s and 8 MB". failed test: not in 04's acceptance criteria and it holds today (58 s, 512 KB); ticket 13 owns the GIF cut. | 2026-12-04: found. |
 | C11 | advisory | spec | 05, movie/render.py:164 | The hostname class uses a fixed TLD list, so a rarer TLD or a bare machine name passes. failed test: documented in the code, no input in the real files fails. | 2026-12-04: found. |
+| C12 | advisory | standards | 04, movie/render.py:398 | Possible Duplicated Code: the C1 guard repeats the `gif != "dropped"` test found elsewhere, patching the one call site instead of letting `write_gif` handle an empty selection. failed test: no rule cited and nothing breaks, since `write_gif` has a single caller. | 2026-12-04: found. |
+| C13 | advisory | standards | 04, movie/tests/test_render.py:112 | The new C1 test does not assert the stderr notice that `movie.gif` was not written. failed test: the standards require outputs to be tested, not every diagnostic. | 2026-12-04: found. |
