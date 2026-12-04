@@ -14,6 +14,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | Date | Kind | Reviewed | By | Findings | Notes |
 |---|---|---|---|---|---|
 | 2026-12-04T15:30Z | review | 06f99a9f9a | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 7 new (3 advisory) | full: first review; auto round 1; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR, rules axis ran nothing |
+| 2026-12-04T15:45Z | walkthrough | 5898ee979d | claude-opus-5-5 (auto) | 0 new, 2 resolved, 2 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
