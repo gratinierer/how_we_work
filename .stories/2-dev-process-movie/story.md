@@ -340,3 +340,43 @@ Grill round (recommendation → answer):
 4. Ticket 21 reworks the opening with all of the above, then another
    opening checkpoint (22) before S10 and the rest? → recorded as the
    same path as extension 7's, by the user's go-ahead to "try it".
+
+**Story extension 9: the third opening verdict** (2026-12-05, the user's
+verdict on ticket 21's reworked opening, closing 22):
+
+> we have to improve the terminal: it has to be more dialogue looking: it must bet clear, what claude asks and what te human answers. skills muss be distiguished, so claude can say: "i see you started the skill. i will wakeup the agent". and always one ointerction after the other in the terminal. always clear the terminal after every answer. the questions must be shorts but well formulated: "e.g. should I create .gitignore?"
+
+> leave the most top badge, it has to be selfexplaining. show the title more like a great movie in the beginng. give the agents cooler but meanigful nicknames
+
+Grill round (recommendation → answer):
+
+1. Who speaks: each turn starts with a coloured speaker label, `Claude`
+   and `You`, like a script? → **Yes (speaker labels).**
+2. A skill the human starts shows as a badge (`[ /frame ]`), and Claude
+   answers naming it and what it does next ("I see you started /frame.
+   I'll wake up the Spec Keeper.")? → **Yes (badge and reply).**
+3. One exchange per screen: a question and its answer, or a skill and
+   Claude's reply, stand alone, and the terminal clears after each answer,
+   replacing "never cleared"? → **Yes.** Questions are short and well
+   formed ("Should I create .gitignore?").
+4. The top banner: drop it, or keep it self-explaining? → **"2 + give it
+   look like a chapter title in a book with a short meaningful pase
+   description"**: kept, styled as a book's chapter title with a short
+   phase description that explains itself.
+5. Nicknames that keep the role in the name? → **"spec is just to lame,
+   maybe 'The Specauthor' or something like that, keep the mening in the
+   name"**, then the set: The Conductor (Main), The Standard Bearer
+   (Standards), The Spec Keeper (Spec), The Security Sheriff (Security),
+   The Codesmith (Implementer), The Merge Master (Merger), The Risk Scouts
+   (the de-risk sub-agents). **Yes.**
+6. The title like a great film: a dark stage, a short "presents" card,
+   then the title fades in large across the curtain with a slow light
+   sweep, then the starring credits? → **"1 is fine, but not claude
+   presents, but gratinierer presents"**.
+7. "gratinierer presents" breaks SECURITY_RULES.md rule 3 (no usernames or
+   GitHub owner names in published videos and GIFs): a studio name, a
+   waiver, or no presenter card? → **Waive rule 3 for it** (R40): this one
+   name, on the presenter card only.
+8. Is that the whole verdict? → **Yes, record it.** The length (9:08),
+   the greying and the credits stay as they are; ticket 23 reworks the
+   opening, 24 is the next checkpoint.

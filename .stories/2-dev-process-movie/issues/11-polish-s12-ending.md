@@ -1,5 +1,5 @@
 Label: ready-for-agent
-Blocked by: 07, 22
+Blocked by: 07, 24
 
 # 11: Polish S12 and the video ending
 

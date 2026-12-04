@@ -104,7 +104,10 @@ sequencing):
    entrances, half speed, the new title) and checked again (20, story
    extension 7), then reworked once more (21: banner on top, isometric
    stage, the cast credits on the curtain, one active half at a time) and
-   checked again (22, story extension 8); then S10 (the climax) and the rest.
+   checked again (22, story extension 8), then reworked once more (23:
+   the dialogue terminal, chapter-title banner, the film's title opening,
+   the nicknames) and checked again (24, story extension 9); then S10 (the
+   climax) and the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
 5. **Last ticket (15),** in the last `implement-story` run (13–15), after
@@ -134,7 +137,8 @@ terminal's columns).
 **One stage** (story extension 4). The film is one continuous take on one
 set, never cut. A scene is a stretch of time on that stage: its caption
 fades or types over the previous one, and the terminal is one shell session
-that scrolls on and is never cleared. The conductor stays on stage all film;
+that is cleared after every exchange (story extension 9, see "Dialogue
+terminal"; it was "scrolls on and is never cleared"). The conductor stays on stage all film;
 sub-agents walk in from the wings when spawned, stay on their dotted line
 while they work and walk off when done; files and props stay on the set and
 pile up as the story grows; the human is off stage, present only through
@@ -151,6 +155,19 @@ extension 8); the curtain lifts on an empty stage, the conductor walks on,
 and `/setup-project` runs in S0a; and it falls again after the
 bow at the end (story extension 5). The curtain's title, and the film's
 claim, is "How to get your work done with agents" (story extension 7).
+
+**Nicknames** (story extension 9). Each agent has a nickname that keeps
+its role in the name, shown on its credit card and its name card with the
+one-line role: The Conductor (Main), The Standard Bearer (Standards), The
+Spec Keeper (Spec, also the `review-story` reviewer), The Security Sheriff
+(Security), The Codesmith (Implementer), The Merge Master (Merger), The
+Risk Scouts (the de-risk sub-agents).
+
+**Title opening** (story extension 9). The film opens like a great film:
+a dark stage, a short card "gratinierer presents" (R40, a waiver of rule 3
+for this one card), then the title "How to get your work done with
+agents" fades in large across the closed curtain with a slow light sweep;
+then the starring credits.
 
 **Cast on stage** (story extension 7). A sub-agent is on stage only while it
 has work: it walks in when the conductor calls it, its name card and a
@@ -170,6 +187,16 @@ the newly active half waits 0.5 s before anything moves in it.
 tree, drawn like the `tree` command's output, not a shelf of boxes: bots
 carry a file to its place in the tree; only the branch being worked on is
 open, the rest fold to `…`, so the tree never fills the stage.
+
+**Dialogue terminal** (story extension 9). The terminal reads as a
+dialogue: every turn starts with a coloured speaker label, `Claude` or
+`You`, so it is always clear what Claude asks and what the human answers.
+A skill the human starts shows as a badge (`[ /frame ]`), and Claude
+answers naming it and what it does next ("I see you started /frame. I'll
+wake up the Spec Keeper."). One exchange at a time: a question and its
+answer, or a skill and Claude's reply, stand alone on the screen, and the
+terminal clears after each answer. Claude's questions are short and well
+formed ("Should I create .gitignore?").
 
 **Terminal colours** (story extension 7). One colour per kind of line: the
 `$ ` prompt dim grey, the human's typing bright white, the agent's
@@ -236,7 +263,9 @@ extension 2; finer pixel art by story extension 7, replacing 216×270) and
 upscale by an integer: ×2 for the video, ×1 for the GIF.
 
 **Look** (01, layout changed by story extension 2). One portrait 4:5
-layout for every cut, stacked top to bottom: the caption band, the
+layout for every cut, stacked top to bottom: the caption band (styled as
+a book's chapter title, "Chapter 2 · Agreeing on the scope", with a short
+phase description that explains itself, story extension 9), the
 workshop and the terminal (banner on top by story extension 8), in the
 proportions of the first split (26/140/104 of 270), at 540×675 (story
 extension 7); larger bitmap fonts keep the caption
@@ -274,10 +303,14 @@ allowed only on the video's end card (rule 3); the owner stays forbidden
 everywhere else. Finding rows inside a file-zoom overlay are exempt from
 the "finding texts" class (story extension 5): short one-line paraphrases
 held in the values file, never verbatim log text; every other class still
-applies to them. Allowed: skill and file names, shortened ticket titles, `#2`,
+applies to them. The presenter name `gratinierer`, held in the values
+file, is exempt only on the title opening's presenter card (R40, a waiver
+of rule 3, story extension 9); the username stays forbidden everywhere
+else. Allowed: skill and file names, shortened ticket titles, `#2`,
 model family names, the bare `$ ` prompt. The username and the GitHub owner
 are read at render time by the scrub check alone, from `git config
-user.name` and the `origin` remote's owner, so they never enter the repo;
+user.name` and the `origin` remote's owner, so they never enter the repo
+(the presenter name of R40 aside, held in the values file);
 drawing never uses them, so frames stay identical on every machine. Tests
 pass a fixture list instead (R11, the user's decision).
 
@@ -331,6 +364,10 @@ links to it.
 - Committing the MP4.
 
 ## Further Notes
+
+Exceptions:
+
+- R40: rule 3, 2026-12-05, the user wants the film to open with "gratinierer presents" and waived rule 3 for that one presenter card
 
 Frame impact carried from the closed uncertainty tickets:
 
