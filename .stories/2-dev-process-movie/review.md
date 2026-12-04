@@ -31,6 +31,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T19:05Z | walkthrough | ec2e81827d | claude-opus-5-5 (auto) | 0 new, 0 resolved, 3 still open | auto walkthrough, not a review pass |
 | 2026-12-04T19:40Z | walkthrough | 29d02166c2 | claude-opus-5-5 with the user | 0 new, 3 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-04T20:00Z | review | 382c40cf74 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 3 new (2 advisory), 0 resolved, 1 open | delta: R17–R19 fixes and story extension 3 in story.md, spec.md, 04, 05, 11, 14; closure audit: R17, R18, R19 hold; mixed commits 382c40c, b7b740a also touch SECURITY_RULES.md; auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
+| 2026-12-04T20:05Z | walkthrough | 2956b9a447 | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
