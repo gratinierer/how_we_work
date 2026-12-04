@@ -106,8 +106,10 @@ sequencing):
    stage, the cast credits on the curtain, one active half at a time) and
    checked again (22, story extension 8), then reworked once more (23:
    the dialogue terminal, chapter-title banner, the film's title opening,
-   the nicknames) and checked again (24, story extension 9); then S10 (the
-   climax) and the rest.
+   the nicknames) and checked again (24, story extension 9), then reworked
+   once more (25: the real flow, meaningful answers, two terminal fonts,
+   the clearer prologue line) and checked again (26, story extension 10);
+   then S10 (the climax) and the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
 5. **Last ticket (15),** in the last `implement-story` run (13–15), after
@@ -119,14 +121,16 @@ sequencing):
 
 **Scenes.** The storyboard's S0–S12 plus **S0a** between the title card and
 S1 (story extension, answers 2–3): the curtain has lifted on an empty
-stage, the conductor walks on and runs `/setup-project` alone: no
+stage, the conductor walks on and runs `/setup-project` alone, once for
+the repo, not before every story (story extension 10): no
 sub-agent works in setup, and each file it writes (`AGENTS.md`,
 `docs/agents/*`, `scripts/check`) is carried by the conductor into the
 tree (story extension 8, replacing the earlier "each file lights a bot
 up"; the cast is introduced on the curtain instead). S1's "zzz → wakes up"
 becomes "the main bot looks up, ready", and S1 doesn't type `$ claude` again:
-the session started in S0a (story extension 5). The human taps "y" through the
-setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
+the session started in S0a (story extension 5). The human answers each setup
+section the skill really asks in a few meaningful words (story extension
+10, replacing the tapped "y"); the repo shows as `how_we_work`. S0a takes 10 s in the
 video and 3 s in the GIF (totals ~2:38 and ~58 s). Scene numbers are not
 renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
 and caption from this description, in the storyboard's style, and the
@@ -197,6 +201,17 @@ wake up the Spec Keeper."). One exchange at a time: a question and its
 answer, or a skill and Claude's reply, stand alone on the screen, and the
 terminal clears after each answer. Claude's questions are short and well
 formed ("Should I create .gitignore?").
+
+**Real flow** (story extension 10). Every exchange in every scene is one
+the skill shown really has, checked against its `SKILL.md`, `AGENTS.md`
+and `docs/agents/issue-tracker.md`: only the questions it really asks, in
+its order, shortened to fit; nothing invented. The human never answers
+with a bare "y": each answer is short but meaningful (it names what the
+human decides). The human's lines and Claude's lines are drawn in two
+different bitmap faces: Claude keeps Spleen, the human's lines use a
+second, clearly different face. A skill badge a bot carries shows the
+whole skill name. S0's description reads "A real story run, filmed from
+the human's chair: the human decides, the agents build."
 
 **Terminal colours** (story extension 7). One colour per kind of line: the
 `$ ` prompt dim grey, the human's typing bright white, the agent's
@@ -276,7 +291,7 @@ bots with one silhouette per role: conductor main agent, Standards, Spec
 Merger (with the shorter, chunkier heads asked for in 01's verdict).
 Sub-agents are half size on dotted lines from the conductor's baton; the
 bots are redrawn with more detail for the finer canvas (story extension 7).
-The human appears only as the typing in the terminal: no keyboard hands (story extension 4, R23). Spleen bitmap fonts, in larger sizes for the 540×675 canvas.
+The human appears only as the typing in the terminal: no keyboard hands (story extension 4, R23). Spleen bitmap fonts, in larger sizes for the 540×675 canvas; the human's terminal lines in a second bitmap face (story extension 10), vendored under `movie/fonts/` with its licence, and credited next to Spleen wherever Spleen is credited.
 
 **In-between action** (01 addendum). Every phase shows agents working
 between milestones: reading files, running checks, weighing a finding,

@@ -380,3 +380,33 @@ Grill round (recommendation → answer):
 8. Is that the whole verdict? → **Yes, record it.** The length (9:08),
    the greying and the credits stay as they are; ticket 23 reworks the
    opening, 24 is the next checkpoint.
+
+**Story extension 10: the fourth opening verdict** (2026-12-05, the user's
+verdict on ticket 23's reworked opening, closing 24):
+
+> looks fine now, but there are some little issues i the flow:
+> * the skill never asks, if 5 roles should be used
+> * the main agtent takes "/setup-proje" not "/setup-project"
+> * setup-project is not necessary before any story, but once
+> * check the real flow in the skills and the Agents.MD and issu_tracker.md don't invent anything. there is no need for it
+> * who types, and who does the work can be misunderstood. make this clearer
+> * the human should not answer  with yes, let the human give short but meaningful answers
+> * also in the terminal: use another font for human and claude
+
+Grill round (recommendation → answer):
+
+1. Two fonts: Claude keeps Spleen, the human gets a second, clearly
+   different bitmap face, vendored with its licence like Spleen? →
+   **Yes (two bitmap faces).**
+2. The Prologue line "who types, and who does the work": which wording? →
+   **"A real story run, filmed from the human's chair: the human decides,
+   the agents build."**
+3. How far the "real flow only" rule reaches: every scene's exchanges
+   checked against the skills' `SKILL.md`, `AGENTS.md` and
+   `docs/agents/issue-tracker.md`, only questions a skill really asks, in
+   its order, shortened, nothing invented? → **Every scene.**
+4. How to go on: ticket 25 reworks the flow, 26 is a fifth opening
+   checkpoint, and S10 and the rest wait for it? → **Yes (rework, then
+   checkpoint).** The dialogue terminal, chapter banner, title opening and
+   nicknames stand ("looks fine now").
+
