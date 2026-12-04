@@ -29,6 +29,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-05T10:21Z | check | @ 4b385de | scripts/check | — | loop end check: green |
 | 2026-12-05T13:40Z | code-review | 21 @ 4b385de..e5c6e4f | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5, merge by claude-haiku-5-5) | 8 new: 4 standards, 4 spec, 0 security (7 advisory) | auto round 1, caller mode (implement-story), commit filter (#2); reviewers same family as author and orchestrator (weaker independence); C30 is C24 now material, the comment was rewritten in the range |
 | 2026-12-05T13:40Z | check | @ e5c6e4f | scripts/check | — | green (baseline at run start, supplied by implement-story) |
+| 2026-12-05T13:50Z | walkthrough | 21 @ 1bcba47 | claude-opus-5-5 (auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
