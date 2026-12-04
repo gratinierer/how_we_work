@@ -368,6 +368,7 @@ links to it.
 Exceptions:
 
 - R40: rule 3, 2026-12-05, the user wants the film to open with "gratinierer presents" and waived rule 3 for that one presenter card
+- R41: rule 5, 2026-12-05, ok here
 
 Frame impact carried from the closed uncertainty tickets:
 
