@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 20
 
 # 21: Rework the opening: banner on top, isometric stage, cast credits, one active half
