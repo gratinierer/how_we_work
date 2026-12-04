@@ -17,6 +17,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-04T21:10Z | check | @ e846075 | scripts/check | — | skeleton, nothing checked (baseline at run start, supplied by implement-story) |
 | 2026-12-04T21:20Z | walkthrough | 04, 05 @ 18dae9c | claude-opus-5-5 (auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass |
 | 2026-12-04T21:35Z | code-review | 04, 05 @ e846075..e992690 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5, fix by the orchestrator claude-opus-5-5) | 2 new: 2 standards, 0 spec, 0 security (2 advisory) | auto round 2, fix commits only, caller mode (implement-story), commit filter (#2); reviewers same family as author and orchestrator (weaker independence) |
+| 2026-12-04T21:40Z | check | @ e992690 | scripts/check | — | loop end check: green |
 
 ## Findings
 
