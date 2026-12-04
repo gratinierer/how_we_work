@@ -25,7 +25,13 @@ HERE = pathlib.Path(__file__).resolve().parent
 MOVIE = HERE.parent
 FIXTURES = HERE / "fixtures"
 
-# Fixture durations in seconds (fixtures/scenes.toml): video A 1, B 2, C 1; GIF A 1, B dropped, C 2.
+# Fixture durations in seconds (fixtures/scenes.toml): A 1, B 2, C 1.
+W, H, WORKSHOP_H, TERM_Y = 216, 270, 140, 166
+# A hard cut between two fixture scenes, as 04's animatic drew it, changed 3.7 % to 9.2 % of the
+# canvas (9.5 % on the real film). On one stage a boundary frame differs from the one before only
+# by what moves on: bots' first steps, the scene id, a beat label, the cursor. 1.5 % leaves that
+# room and stays well under the smallest cut.
+CUT = 0.015
 
 
 def run_render(out, *args, scenes=FIXTURES / "scenes.toml", values=FIXTURES / "values.toml",
@@ -52,6 +58,38 @@ def gif_frames(path):
             total_ms += im.info["duration"]
             frames.append(im.convert("RGB"))
     return size, total_ms, frames
+
+
+def film(path):
+    """The preview GIF as its logical 10 fps frames (a stored frame repeats for its duration)."""
+    with Image.open(path) as im:
+        out = []
+        for i in range(im.n_frames):
+            im.seek(i)
+            out += [im.convert("RGB")] * (im.info["duration"] // 100)
+    return out
+
+
+def scene_ends(scenes):
+    """The index of each scene's last frame in the preview."""
+    ends, n = [], 0
+    for scene in tomllib.loads(pathlib.Path(scenes).read_text())["scene"]:
+        n += round(scene["video"] * 10)
+        ends.append(n - 1)
+    return ends
+
+
+def changed(a, b):
+    """The fraction of the canvas's pixels that differ between two frames."""
+    return ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v else 0).histogram()[255] / (W * H)
+
+
+def reordered(directory):
+    """The fixture film with its scenes reordered C, A, B: a block move in the scene file."""
+    path = pathlib.Path(directory) / "reordered.toml"
+    blocks = (FIXTURES / "scenes.toml").read_text().split("[[scene]]")
+    path.write_text("[[scene]]".join([blocks[0], blocks[3], blocks[1], blocks[2]]))
+    return path
 
 
 def mp4_frames(path):
@@ -93,10 +131,8 @@ class FullMode(unittest.TestCase):
         self.assertEqual(meta["fps"], 30)
         self.assertEqual(len(video), (1 + 2 + 1) * 30)
 
-    def test_gif_is_648x810_at_10_fps_over_the_gif_durations_without_dropped_scenes(self):
-        size, total_ms, _ = gif_frames(self.out / "movie.gif")
-        self.assertEqual(size, (648, 810))
-        self.assertEqual(total_ms // 100, (1 + 2) * 10)
+    def test_the_full_render_makes_the_mp4_only(self):
+        self.assertEqual([p.name for p in self.out.iterdir()], ["movie.mp4"])
 
 
 class SceneFilter(unittest.TestCase):
@@ -109,34 +145,58 @@ class SceneFilter(unittest.TestCase):
         self.assertEqual(only_b // 100, 2 * 10)
         self.assertEqual(a_and_c // 100, (1 + 1) * 10)
 
-    def test_a_full_render_of_only_gif_dropped_scenes_writes_the_video_and_no_gif(self):
-        with tempfile.TemporaryDirectory() as out:
-            render(out, "--scene", "B")
-            meta, video = mp4_frames(pathlib.Path(out) / "movie.mp4")
-            self.assertEqual(len(video), 2 * 30)
-            self.assertFalse((pathlib.Path(out) / "movie.gif").exists())
-
     def test_an_unknown_scene_fails(self):
         with tempfile.TemporaryDirectory() as out, self.assertRaises(AssertionError):
             render(out, "--preview", "--scene", "Z")
 
 
 class ContactSheet(unittest.TestCase):
-    def last_preview_frame(self, out, scene_id, scenes):
-        render(out, "--preview", "--scene", scene_id, scenes=scenes)
-        return gif_frames(pathlib.Path(out) / "preview.gif")[2][-1]
-
-    def test_one_tile_per_scene_in_scene_file_order(self):
+    def test_one_tile_per_scene_in_scene_file_order_showing_its_last_frame(self):
         with tempfile.TemporaryDirectory() as out:
-            reordered = pathlib.Path(out) / "scenes.toml"
-            blocks = (FIXTURES / "scenes.toml").read_text().split("[[scene]]")
-            reordered.write_text("[[scene]]".join([blocks[0], blocks[3], blocks[1], blocks[2]]))
-            render(out, "--contact-sheet", scenes=reordered)
+            scenes = reordered(out)
+            render(out, "--contact-sheet", scenes=scenes)
+            render(out, "--preview", scenes=scenes)
             sheet = Image.open(pathlib.Path(out) / "contact-sheet.png").convert("RGB")
-            self.assertEqual(sheet.size, (3 * 216, 270))
-            for k, scene_id in enumerate(["C", "A", "B"]):
-                tile = sheet.crop((k * 216, 0, (k + 1) * 216, 270))
-                self.assertTrue(same(tile, self.last_preview_frame(out, scene_id, reordered)), scene_id)
+            frames = film(pathlib.Path(out) / "preview.gif")
+            self.assertEqual(sheet.size, (3 * W, H))
+            for k, end in enumerate(scene_ends(scenes)):
+                tile = sheet.crop((k * W, 0, (k + 1) * W, H))
+                self.assertTrue(same(tile, frames[end]), ["C", "A", "B"][k])
+
+
+class NoCut:
+    def assertNoCut(self, frames, ends):
+        for end in ends[:-1]:
+            with self.subTest(boundary=end):
+                self.assertLess(changed(frames[end], frames[end + 1]), CUT)
+        for a, b in zip(ends, ends[1:]):  # not vacuous: the stage does change from scene to scene
+            self.assertGreater(changed(frames[a], frames[b]), CUT)
+
+
+class OneTake(NoCut, unittest.TestCase):
+    """The film is one take on one stage: no frame cuts, and every scene goes on from the last."""
+
+    def test_no_scene_boundary_is_a_cut_also_after_reordering_the_scenes(self):
+        with tempfile.TemporaryDirectory() as out:
+            for scenes in (FIXTURES / "scenes.toml", reordered(out)):
+                render(out, "--preview", scenes=scenes)
+                self.assertNoCut(film(pathlib.Path(out) / "preview.gif"), scene_ends(scenes))
+
+    def test_the_first_scenes_end_state_is_on_stage_from_the_first_frame(self):
+        with tempfile.TemporaryDirectory() as out:
+            render(out, "--preview")
+            frames = film(pathlib.Path(out) / "preview.gif")
+        stage = (0, 0, W, WORKSHOP_H - 12)  # the workshop above the beat line
+        self.assertTrue(same(frames[0].crop(stage), frames[scene_ends(FIXTURES / "scenes.toml")[0]].crop(stage)))
+
+    def test_the_terminal_is_one_session_that_is_never_cleared(self):
+        with tempfile.TemporaryDirectory() as out:
+            render(out, "--preview")
+            frames = film(pathlib.Path(out) / "preview.gif")
+        first_line = (0, TERM_Y, W, TERM_Y + 8)  # scene A's "$ claude"
+        a_end = frames[scene_ends(FIXTURES / "scenes.toml")[0]].crop(first_line)
+        self.assertGreater(len(a_end.getcolors()), 1, "scene A's first terminal line is drawn")
+        self.assertTrue(same(frames[-1].crop(first_line), a_end))
 
 
 class Reproducible(unittest.TestCase):
@@ -145,23 +205,19 @@ class Reproducible(unittest.TestCase):
             render(one)
             render(two)
             one, two = pathlib.Path(one), pathlib.Path(two)
-            self.assertEqual((one / "movie.gif").read_bytes(), (two / "movie.gif").read_bytes())
             self.assertEqual(mp4_frames(one / "movie.mp4")[1], mp4_frames(two / "movie.mp4")[1])
 
 
-def one_scene(path, scene_id="A", gif=1, uses=(), beats=(), caption="A plain caption.",
-              workshop="   [o_o]", terminal="$ claude"):
-    """Write a scene file: one scene with the given text, then a plain one (so the GIF is never empty)."""
+def one_scene(path, scene_id="A", uses=(), beats=(), caption="A plain caption.", cast=("sub:x",),
+              props=("story.md",), terminal="$ claude"):
+    """Write a scene file: one scene with the given text, then a plain one."""
     path.write_text(f"""[[scene]]
 id = "{scene_id}"
 video = 1
-gif = {json.dumps(gif)}
-frame = "animatic"
 values = {json.dumps(list(uses))}
 caption = '''{caption}'''
-workshop = '''
-{workshop}
-'''
+cast = {json.dumps(list(cast))}
+props = {json.dumps(list(props))}
 terminal = '''
 {terminal}
 '''
@@ -170,13 +226,11 @@ beats = {json.dumps(list(beats))}
 [[scene]]
 id = "Z"
 video = 1
-gif = 1
-frame = "animatic"
 caption = "A plain scene."
 """)
 
 
-END_CARD = dict(workshop="{end_card.repo_url}\nquestions: {end_card.contact}\nnumbers as of 2026-12-04",
+END_CARD = dict(props=["{end_card.repo_url}", "questions: {end_card.contact}", "numbers as of 2026-12-04"],
                 uses=["end_card.repo_url", "end_card.contact"])
 
 
@@ -217,61 +271,61 @@ class ScrubCheck(unittest.TestCase):
         cases = [
             ("username", "caption", "Thanks, fixture person!"),
             ("username", "terminal", "> Fixture\n  Person"),
-            ("GitHub owner", "workshop", "   made by FX-Owner"),
+            ("GitHub owner", "props", ["made by FX-Owner"]),
+            ("username", "cast", ["R:Fixture Person"]),
             ("email", "terminal", "$ mail bob@example.org"),
             ("account ID or ARN", "caption", "account 123456789012"),
             ("account ID or ARN", "terminal", "arn:aws:s3:::bucket"),
-            ("hostname or URL", "workshop", "   see build.example.com"),
+            ("hostname or URL", "props", ["build.example.com"]),
             ("hostname or URL", "terminal", "$ curl http://10.0.0.7/x"),
             ("absolute path", "terminal", "$ cat /home/someone/notes"),
-            ("absolute path", "workshop", "   ## ~/notes"),
+            ("absolute path", "props", ["~/notes"]),
             ("commit hash", "terminal", "fixed in 5ef1a74"),
             ("finding text", "caption", "C3: the caption overflows."),
             ("finding text", "terminal", "Co-Authored-By: a bot"),
             ("timestamp", "terminal", "round 1 2026-12-04T15:30Z"),
             ("timestamp", "caption", "Reviewed at 15:30."),
-            ("timestamp", "workshop", "   numbers as of 2026-12-04"),
+            ("timestamp", "props", ["as of 2026-12-04"]),
+            ("email", "terminal", "> mail bob@example.org"),  # also what the conductor carries
         ]
         for kind, field, text in cases:
             with self.subTest(kind=kind, text=text):
                 self.assertRefused(self.render_scene(**{field: text}), "A", field, kind)
 
-    def test_a_forbidden_value_in_a_frame_or_a_beat_fails(self):
+    def test_a_forbidden_value_in_a_prop_or_a_beat_fails(self):
         values = self.dir / "values.toml"
         values.write_text('[repo]\nsource = "logs"\nas_of = 2026-12-04\nname = "bob@example.org"\n')
-        self.assertRefused(self.render_scene(values=values, workshop="   [o_o] {repo.name}", uses=["repo.name"]),
-                           "A", "workshop", "email")
+        self.assertRefused(self.render_scene(values=values, props=["{repo.name}"], uses=["repo.name"]),
+                           "A", "props", "email")
         self.assertRefused(self.render_scene(beats=["reading example.com"]), "A", "beats", "hostname or URL")
 
     def test_the_allowed_set_passes(self):
         self.assertRendered(self.render_scene(
             caption="Opus writes, Sonnet reviews #2: 7 findings.",
-            workshop="   /start-story > /review-code > /deliver\n   ## AGENTS.md docs/agents/ scripts/check\n"
-                     "   .stories/2-dev-process-movie/\n   issues/done/\n   [04]--->[15]  base..HEAD",
+            cast=["R:Sonnet", "I:04", "M:merge", "sub:mockup"],
+            props=["/deliver", "AGENTS.md", "docs/agents/", "scripts/check", ".stories/2-dev-process-movie/",
+                   "issues/done/", "issues/04..15", "base..HEAD"],
             terminal="$ claude\n> /implement-story 2\n 05 Scrub check\n     Blocked by: 04\n"
                      "round 1: 7 findings\nGrill 4/6: cap the GIF at 60 s?",
             beats=["reading spec.md", "red, green: tdd"]))
 
-    def test_the_repo_url_and_contact_pass_on_the_video_end_card_only(self):
-        self.assertRendered(self.render_scene(scene_id="S12", gif="dropped", **END_CARD))
-        self.assertRendered(self.render_scene("--preview", scene_id="S12", gif=1, **END_CARD))
-        # Elsewhere, and in the GIF cut of the end card, they are forbidden.
-        elsewhere = self.render_scene(scene_id="S11", gif="dropped", **END_CARD)
-        self.assertRefused(elsewhere, "S11", "workshop", "hostname or URL")
-        self.assertRefused(elsewhere, "S11", "workshop", "email")
-        self.assertRefused(self.render_scene(scene_id="S12", gif=1, **END_CARD), "S12", "workshop", "email")
+    def test_the_repo_url_and_contact_pass_on_the_end_card_only(self):
+        self.assertRendered(self.render_scene(scene_id="S12", **END_CARD))
+        self.assertRendered(self.render_scene("--preview", scene_id="S12", **END_CARD))
+        elsewhere = self.render_scene(scene_id="S11", **END_CARD)
+        self.assertRefused(elsewhere, "S11", "props", "hostname or URL")
+        self.assertRefused(elsewhere, "S11", "props", "email")
 
     def test_other_urls_and_emails_fail_on_the_end_card(self):
         for kind, text in (("hostname or URL", "https://github.com/other/repo"),
                            ("email", "bob@botrefugium.com")):
             with self.subTest(text=text):
-                self.assertRefused(self.render_scene(scene_id="S12", gif="dropped", workshop=text),
-                                   "S12", "workshop", kind)
+                self.assertRefused(self.render_scene(scene_id="S12", props=[text]), "S12", "props", kind)
 
     def test_the_repo_url_fails_when_it_is_not_the_origin_remote(self):
         identity = self.identity(username="Fixture Person", origin="https://github.com/someone/fx-repo")
-        self.assertRefused(self.render_scene(scene_id="S12", gif="dropped", identity=identity, **END_CARD),
-                           "S12", "workshop", "hostname or URL")
+        self.assertRefused(self.render_scene(scene_id="S12", identity=identity, **END_CARD),
+                           "S12", "props", "hostname or URL")
 
     def test_an_unreadable_username_or_owner_fails_and_the_other_classes_still_run(self):
         for entries, says in (({"origin": "https://github.com/fx-owner/fx-repo"}, "cannot read the username"),
@@ -282,15 +336,17 @@ class ScrubCheck(unittest.TestCase):
                 self.assertIn(says, done.stderr)
 
 
-class RealSceneFile(unittest.TestCase):
-    def test_the_real_film_renders_in_preview(self):
+class RealSceneFile(NoCut, unittest.TestCase):
+    def test_the_real_film_renders_in_preview_as_one_take(self):
         scenes = tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"]
         with tempfile.TemporaryDirectory() as out:
             render(out, "--preview", scenes=MOVIE / "scenes.toml", values=MOVIE / "values.toml")
             size, total_ms, _ = gif_frames(pathlib.Path(out) / "preview.gif")
+            frames = film(pathlib.Path(out) / "preview.gif")
         self.assertEqual([s["id"] for s in scenes], ["S0", "S0a"] + [f"S{n}" for n in range(1, 13)])
         self.assertEqual(size, (216, 270))
         self.assertEqual(total_ms // 100, round(sum(s["video"] for s in scenes) * 10))
+        self.assertNoCut(frames, scene_ends(MOVIE / "scenes.toml"))
 
 
 if __name__ == "__main__":
