@@ -20,4 +20,4 @@ its own recursion?
 Builds on `../01-look-and-feel-mockup/storyboard.md` (scenes, layout A,
 runtimes).
 
-**Verdict: pending.**
+**Verdict: accepted 2026-12-04**, approach (C) with the recommended details. See `issues/done/03-recursion-scripting.md`.
