@@ -50,6 +50,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-05T14:00Z | walkthrough | 3efa99480d | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-05T14:10Z | review | 80bac9fcb9 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 0 new, 0 resolved, 0 open | delta: the R41 Exceptions line in spec.md; closure audit: R41 waiver holds (dated user reason, matching Exceptions line for rule 5); reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 | 2026-12-05T15:40Z | review | 958a5aa95b | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 3 new (3 advisory), 0 resolved, 0 open | delta: story extension 10 (fourth opening verdict), spec "Order of work", "Scenes" S0a, new "Real flow", "Look"; new tickets 25 and 26; 07, 09-12, 14 re-blocked or credit added; 23 and 24 closed (closures follow the tracker); ticket 25's /setup-project claim verified against its SKILL.md; R33, R36 still advisory; the reviewer skipped MATERIALITY.md and rules-axis.md (classified from the brief), weaker pass; auto round 1, stop clean; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
+| 2026-12-05T16:50Z | review | 4024e56707 | the user (no review pass run) | 0 new, 0 resolved, 0 open | marked reviewed by the user at their own risk ("mark the review as done now, my risk"); no model examined the changes since 958a5aa95b (issue 25 closed, the C44 fix in S8); not independent evidence |
 
 ## Findings
 
