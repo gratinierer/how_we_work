@@ -1,6 +1,6 @@
-# Small fixture opening for the render tests: a closed curtain on a dark stage, the curtain
-# lifting while files wake the bots, which leave once they have put them down, then the
-# animatic taking over.
+# Small fixture opening for the render tests: the cast introduces itself on the closed curtain,
+# the curtain lifts on an empty stage, the conductor walks on and carries the files in, then
+# the animatic takes over.
 
 [[scene]]
 id = "O0"
@@ -8,10 +8,10 @@ video = 2
 drawing = "polished"
 curtain = "closed"
 title = "A fixture film"
-lights = "off"
 caption = "Fixture opening, curtain closed."
 values = []
-cast = ["R:std", "I:impl"]
+credits = ["main", "R:std", "I:impl"]
+cast = []
 props = []
 terminal = """
 """

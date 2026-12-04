@@ -26,7 +26,7 @@ MOVIE = HERE.parent
 FIXTURES = HERE / "fixtures"
 
 # Fixture durations in seconds (fixtures/scenes.toml): A 1, B 2, C 1.
-W, H, WORKSHOP_H, TERM_Y = 540, 675, 350, 415
+W, H, BAND_H, WORKSHOP_H, TERM_Y = 540, 675, 65, 350, 415
 # On one stage a boundary frame differs from the one before only by what moves on: bots' first
 # steps, the scene id, a beat label, the cursor: at most 0.6 % of the 540x675 canvas on the
 # fixtures (0.2 % on the real film), while two scenes' end states differ by 1.1 % or more (2.7 %
@@ -164,6 +164,96 @@ class ContactSheet(unittest.TestCase):
                 self.assertTrue(same(tile, frames[end]), ["C", "A", "B"][k])
 
 
+class Layout(unittest.TestCase):
+    """Every mode stacks the caption band on top, then the workshop, then the terminal, in the
+    proportions 26/140/104 of 270: 65/350/260 rows of the native 540x675 canvas."""
+
+    BANDS = {"caption": (0, 65), "props": (65, 415), "terminal": (415, 675)}
+
+    def last_frames(self, out, field, value, video=False):
+        """Scene A's last frame in each mode, as (mode, scale, image), with one field changed."""
+        path = pathlib.Path(out) / f"{field}.toml"
+        one_scene(path, **{"cast": (), "terminal": "Ready."} | {field: value})  # typing nothing: the same half ends active
+        mode_out = pathlib.Path(out) / field
+        render(mode_out, "--preview", "--scene", "A", scenes=path)
+        render(mode_out, "--contact-sheet", "--scene", "A", scenes=path)
+        frames = [("preview", 1, film(mode_out / "preview.gif")[-1]),
+                  ("contact sheet", 1, Image.open(mode_out / "contact-sheet.png").convert("RGB"))]
+        if video:  # an MP4 is slow to encode: the caption alone shows its bands are the same
+            render(mode_out, "--scene", "A", scenes=path)
+            frames.append(("video", 2, Image.frombytes("RGB", (2 * W, 2 * H), mp4_frames(mode_out / "movie.mp4")[1][-1])))
+        return frames
+
+    def test_each_part_changes_only_its_own_band_in_every_mode(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.last_frames(out, "caption", "A plain caption.", video=True)
+            for field, value in (("caption", "Another caption here."), ("props", ("spec.md",)),
+                                 ("terminal", "Something else.")):
+                for (mode, scale, a), (_, _, b) in zip(base, self.last_frames(out, field, value, field == "caption")):
+                    with self.subTest(field=field, mode=mode):
+                        box = ImageChops.difference(a, b).convert("L").point(lambda v: 255 if v > 40 else 0).getbbox()
+                        top, bottom = self.BANDS[field]
+                        self.assertIsNotNone(box, "the change shows")
+                        self.assertGreaterEqual(box[1], top * scale)
+                        self.assertLessEqual(box[3], bottom * scale)
+
+    def test_the_bands_meet_at_rows_65_and_415(self):
+        with tempfile.TemporaryDirectory() as out:
+            for mode, _, frame in self.last_frames(out, "caption", "A plain caption.")[:2]:
+                edge = [frame.getpixel((0, y)) for y in range(H)]  # the left edge: no text reaches it
+                with self.subTest(mode=mode):
+                    self.assertEqual(len(set(edge[:65])), 1, "the band is one colour")
+                    self.assertEqual(len(set(edge[415:])), 1, "the terminal is one colour")
+                    self.assertFalse({edge[0], edge[415]} & set(edge[65:415]), "the workshop is neither")
+
+
+def luminance(colour):
+    """WCAG relative luminance of an sRGB colour."""
+    lin = [(c / 255 / 12.92) if c <= 10 else ((c / 255 + 0.055) / 1.055) ** 2.4 for c in colour]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast(a, b):
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+class Floor(unittest.TestCase):
+    """The stage is a light floor with a 30-degree isometric grid (mock-up H), the set legible on it."""
+
+    def last(self, out, **scene):
+        path = pathlib.Path(out) / "floor.toml"
+        one_scene(path, cast=(), **scene)
+        render(out, "--preview", "--scene", "A", scenes=path)
+        return film(pathlib.Path(out) / "preview.gif")[-1]
+
+    def test_the_floor_is_light_with_a_grid_at_30_degrees(self):
+        with tempfile.TemporaryDirectory() as out:
+            floor = self.last(out, props=()).crop((0, BAND_H + 180, W, TERM_Y - 10))  # below the conductor
+        counts = sorted(floor.getcolors(), reverse=True)
+        (n_floor, colour), (n_grid, grid) = counts[:2]
+        self.assertEqual(n_floor + n_grid, floor.width * floor.height, "only the floor and its grid lines")
+        self.assertGreater(luminance(colour), 0.7, "a light floor")
+        self.assertTrue(0.03 < n_grid / (n_floor + n_grid) < 0.3, "a grid, not a fill")
+        px = floor.load()
+        lines = {(x, y) for x in range(floor.width) for y in range(floor.height) if px[x, y] == grid}
+        # 30 px along a 30-degree line is (26, +-15): a grid pixel goes on along one of its two lines
+        inner = [(x, y) for x, y in lines if x + 27 < floor.width and 16 <= y < floor.height - 16]
+        on = [p for p in inner if any((p[0] + 26 + dx, p[1] + s * 15 + dy) in lines
+                                      for s in (1, -1) for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
+        self.assertGreater(len(on), 0.95 * len(inner))
+        self.assertFalse(all((x + 22, y) in lines for x, y in inner), "not upright stripes")
+
+    def test_the_file_tree_reads_on_the_floor_and_its_grid(self):
+        with tempfile.TemporaryDirectory() as out:
+            frame = self.last(out, props=("story.md",))
+        tree = frame.crop((0, BAND_H + 172, 8 * 8 + 8, BAND_H + 188))
+        ink = min((c for _, c in tree.getcolors()), key=luminance)
+        floor = frame.crop((0, BAND_H + 220, W, TERM_Y - 10))  # empty floor below the tree
+        for _, ground in floor.getcolors():
+            self.assertGreaterEqual(contrast(ink, ground), 4.5)
+
+
 class NoCut:
     def assertNoCut(self, frames, ends):
         for end in ends[:-1]:
@@ -186,7 +276,7 @@ class OneTake(NoCut, unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             render(out, "--preview")
             frames = film(pathlib.Path(out) / "preview.gif")
-        stage = (0, 0, W, WORKSHOP_H - 12)  # the workshop above the beat line
+        stage = (0, BAND_H, W, TERM_Y - 12)  # the workshop above its bottom line
         self.assertTrue(same(frames[0].crop(stage), frames[scene_ends(FIXTURES / "scenes.toml")[0]].crop(stage)))
 
     def test_the_terminal_is_one_session_that_is_never_cleared(self):
@@ -211,16 +301,17 @@ def variant(directory, name, *edits, scenes=FIXTURES / "opening.toml"):
 
 
 def workshop(frame):
-    return frame.crop((0, 0, W, WORKSHOP_H))
+    return frame.crop((0, BAND_H, W, TERM_Y))
 
 
-def brightness(frame):
-    return ImageStat.Stat(workshop(frame).convert("L")).mean[0]
+def brightness_of(part):
+    return ImageStat.Stat(part.convert("L")).mean[0]
 
 
 class Opening(NoCut, unittest.TestCase):
-    """The film opens on a closed curtain over a dark stage; the curtain lifts, the files wake
-    the bots, and the polished opening hands over to the animatic."""
+    """The film opens on a closed curtain; the cast introduces itself in front of it one by one,
+    the curtain lifts on an empty stage, the conductor walks on, and the polished opening hands
+    over to the animatic."""
 
     def frames(self, out, scenes, *args):
         render(out, "--preview", *args, scenes=scenes)
@@ -234,7 +325,7 @@ class Opening(NoCut, unittest.TestCase):
     def test_a_closed_curtain_hides_the_stage_and_carries_the_title(self):
         with tempfile.TemporaryDirectory() as out:
             closed = self.frames(out, FIXTURES / "opening.toml", "--scene", "O0")
-            behind = self.frames(out, variant(out, "behind.toml", ('cast = ["R:std", "I:impl"]\nprops = []',
+            behind = self.frames(out, variant(out, "behind.toml", ('cast = []\nprops = []',
                                                                    'cast = ["M:merge"]\nprops = ["frame"]')),
                                  "--scene", "O0")
             titled = self.frames(out, variant(out, "titled.toml", ("A fixture film", "Another title")),
@@ -242,15 +333,29 @@ class Opening(NoCut, unittest.TestCase):
         self.assertTrue(same(workshop(closed[-1]), workshop(behind[-1])), "the curtain hides the stage")
         self.assertFalse(same(workshop(closed[-1]), workshop(titled[-1])), "the curtain shows the title")
 
-    def test_the_stage_is_dark_until_the_lights_come_on(self):
+    def test_the_cast_steps_in_front_of_the_closed_curtain_one_by_one_and_off_again(self):
+        credits = 'credits = ["main", "R:std", "I:impl"]'
         with tempfile.TemporaryDirectory() as out:
-            dark = self.frames(out, variant(out, "dark.toml", ('curtain = "closed"\n', "")), "--scene", "O0")
-            lit = self.frames(out, variant(out, "lit.toml", ('curtain = "closed"\n', ""), ('lights = "off"\n', "")),
-                              "--scene", "O0")
-            opening = self.frames(out, FIXTURES / "opening.toml")
-        self.assertLess(brightness(dark[-1]), 0.6 * brightness(lit[-1]))
-        lifted = opening[scene_ends(FIXTURES / "opening.toml")[1]]  # the stage at the end of O1
-        self.assertGreater(brightness(lifted), 0.9 * brightness(lit[-1]))
+            shown = self.frames(out, FIXTURES / "opening.toml", "--scene", "O0")
+            bare = self.frames(out, variant(out, "bare.toml", (credits, "credits = []")), "--scene", "O0")
+            other = self.frames(out, variant(out, "other.toml", (credits, 'credits = ["main", "M:merge", "I:impl"]')),
+                                "--scene", "O0")
+        curtain = workshop(bare[-1])
+        on = [k for k, f in enumerate(shown) if not same(workshop(f), curtain)]
+        self.assertTrue(on, "the credits show in front of the curtain")
+        self.assertTrue(same(workshop(shown[-1]), curtain), "and leave it bare by the scene's end")
+        self.assertTrue(any(not same(workshop(a), workshop(b)) for a, b in zip(shown, other)), "each its own bot")
+
+    def test_the_curtain_lifts_on_an_empty_stage_then_the_conductor_walks_on(self):
+        opening = FIXTURES / "opening.toml"
+        with tempfile.TemporaryDirectory() as out:
+            frames = self.frames(out, opening)
+            bare = self.frames(out, variant(out, "bare.toml", ('credits = ["main", "R:std", "I:impl"]', "credits = []")))
+        o0, o1 = scene_ends(opening)[:2]
+        floor_only = [k for k in range(o0 + 1, o1 + 1) if len(workshop(frames[k]).getcolors()) == 2]
+        self.assertTrue(floor_only, "the curtain is up and nothing stands on the stage")
+        self.assertGreater(len(workshop(frames[o1]).getcolors()), 2, "the conductor is on by the end")
+        self.assertTrue(all(same(a, b) for a, b in zip(frames[o0 + 1:], bare[o0 + 1:])), "the credits leave no trace")
 
 
 def tree_film(directory, folded=2, opened=2, new="new.md"):
@@ -320,9 +425,9 @@ class Reproducible(unittest.TestCase):
 
 
 def one_scene(path, scene_id="A", uses=(), beats=(), caption="A plain caption.", cast=("sub:x",),
-              props=("story.md",), terminal="$ claude", title=None):
+              props=("story.md",), terminal="$ claude", title=None, credits=()):
     """Write a scene file: one scene with the given text, then a plain one."""
-    curtain = f'curtain = "closed"\ntitle = "{title}"\n' if title else ""
+    curtain = f'curtain = "closed"\ntitle = "{title}"\ncredits = {json.dumps(list(credits))}\n' if title else ""
     path.write_text(f"""[[scene]]
 id = "{scene_id}"
 video = 1
@@ -443,6 +548,8 @@ class ScrubCheck(unittest.TestCase):
     def test_tree_lines_and_name_cards_are_scrubbed(self):
         self.assertRefused(self.render_scene(props=["notes/build.example.com"]), "A", "tree", "hostname or URL")
         self.assertRefused(self.render_scene(cast=["sub:fixture person"]), "A", "cards", "username")
+        self.assertRefused(self.render_scene(title="Starring", credits=["main", "sub:fixture person"]),
+                           "A", "cards", "username")
 
     def test_an_unreadable_username_or_owner_fails_and_the_other_classes_still_run(self):
         for entries, says in (({"origin": "https://github.com/fx-owner/fx-repo"}, "cannot read the username"),
@@ -453,21 +560,78 @@ class ScrubCheck(unittest.TestCase):
                 self.assertIn(says, done.stderr)
 
 
+def stage(frame):
+    return workshop(frame)
+
+
+def terminal(frame):
+    return frame.crop((0, TERM_Y, W, H))
+
+
+def greyed(part):
+    """Whether a part of a frame is drawn in greys only (a lit stage or terminal never is)."""
+    return ImageChops.difference(part, part.convert("L").convert("RGB")).getbbox() is None
+
+
 class RealSceneFile(NoCut, unittest.TestCase):
-    def test_the_real_film_renders_in_preview_as_one_take(self):
-        scenes = tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"]
+    """The real scene file, rendered once in preview."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.scenes = tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"]
         with tempfile.TemporaryDirectory() as out:
             render(out, "--preview", scenes=MOVIE / "scenes.toml", values=MOVIE / "values.toml")
-            size, total_ms, _ = gif_frames(pathlib.Path(out) / "preview.gif")
-            frames = film(pathlib.Path(out) / "preview.gif")
-        self.assertEqual([s["id"] for s in scenes], ["S0", "S0a"] + [f"S{n}" for n in range(1, 13)])
-        self.assertEqual(size, (540, 675))
-        self.assertEqual(total_ms // 100, round(sum(s["video"] for s in scenes) * 10))
-        self.assertNoCut(frames, scene_ends(MOVIE / "scenes.toml"))
+            with Image.open(pathlib.Path(out) / "preview.gif") as im:
+                cls.size, cls.total_ms = im.size, 0
+                for i in range(im.n_frames):
+                    im.seek(i)
+                    cls.total_ms += im.info["duration"]
+            cls.frames = film(pathlib.Path(out) / "preview.gif")
+        # each frame's stage and terminal: (pixels, greyed out), computed once per stored frame
+        seen = {}
+        cls.halves = [seen.get(id(f)) or seen.setdefault(id(f), tuple((part(f).tobytes(), greyed(part(f)))
+                                                                       for part in (stage, terminal)))
+                      for f in cls.frames]
 
-    def test_the_film_runs_about_7_to_8_minutes(self):
-        total = sum(s["video"] for s in tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"])
-        self.assertTrue(7 * 60 <= total <= 8 * 60, total)
+    def test_the_real_film_renders_in_preview_as_one_take(self):
+        self.assertEqual([s["id"] for s in self.scenes], ["S0", "S0a"] + [f"S{n}" for n in range(1, 13)])
+        self.assertEqual(self.size, (540, 675))
+        self.assertEqual(self.total_ms // 100, round(sum(s["video"] for s in self.scenes) * 10))
+        self.assertNoCut(self.frames, scene_ends(MOVIE / "scenes.toml"))
+
+    def test_the_film_runs_about_8_minutes_or_longer(self):
+        total = sum(s["video"] for s in self.scenes)
+        self.assertTrue(7 * 60 <= total <= 10 * 60, total)
+
+    def test_the_stage_and_the_terminal_never_change_at_once(self):
+        both = [k for k in range(1, len(self.halves))
+                if all(a[0] != b[0] for a, b in zip(self.halves[k - 1], self.halves[k]))]
+        self.assertEqual(both, [])
+
+    def test_the_inactive_half_is_greyed_out_at_about_a_third_of_its_brightness(self):
+        for k in range(1, len(self.halves)):
+            for (before, _), (now, grey), (_, other_grey) in zip(self.halves[k - 1], self.halves[k],
+                                                                 reversed(self.halves[k])):
+                if before != now and not grey:  # one half at work: the other is greyed out
+                    self.assertTrue(other_grey, k)
+        dimmed = 0
+        for k in range(1, len(self.halves)):
+            for h, part in enumerate((stage, terminal)):
+                if not self.halves[k - 1][h][1] and self.halves[k][h][1]:
+                    dimmed += 1
+                    ratio = brightness_of(part(self.frames[k])) / brightness_of(part(self.frames[k - 1]))
+                    self.assertTrue(0.2 < ratio < 0.45, (k, ratio))
+        self.assertGreater(dimmed, len(self.scenes))
+
+    def test_after_a_switch_the_newly_active_half_holds_still_for_half_a_second(self):
+        switches = 0
+        for k in range(1, len(self.halves) - 5):
+            for h in (0, 1):
+                if self.halves[k - 1][h][1] and not self.halves[k][h][1]:
+                    switches += 1
+                    held = {self.halves[i][h][0] for i in range(k, k + 5)}  # 0.5 s at 10 fps
+                    self.assertEqual(len(held), 1, k)
+        self.assertGreater(switches, 2 * len(self.scenes))
 
 
 if __name__ == "__main__":

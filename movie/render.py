@@ -14,12 +14,13 @@ Run from the repo root:
   uv run --locked --no-python-downloads movie/render.py --contact-sheet  # out/contact-sheet.png
   ... --scene S10 [--scene S0a]                                           # only the named scenes, any mode
 
-Every frame is drawn on the native 540x675 canvas (workshop on top, caption band, terminal
-below) with Pillow, no antialiasing, in the Spleen bitmap fonts, then integer-upscaled.
+Every frame is drawn on the native 540x675 canvas (the caption band on top, the workshop, the
+terminal below) with Pillow, no antialiasing, in the Spleen bitmap fonts, then integer-upscaled.
 The film is one take on one stage: each scene states its end state (cast and props), and
 its start animates the change from the previous scene's end state; nothing cuts. A scene is
 drawn as the animatic (labelled boxes) or polished (the HD pixel bots of sprites.py, with a
-curtain and stage lights); where the drawing changes, the bots dissolve from one to the other.
+curtain); where the drawing changes, the bots dissolve from one to the other. The stage and the
+terminal take turns: only one half is active at a time, the other greyed out.
 The props are files, drawn as a file tree like `tree` prints it, only the branch being worked
 on open. A sub-agent is on stage only while it has work, its name card shown as it enters.
 Before anything is written, the scrub check refuses any string to be drawn that holds a
@@ -43,9 +44,9 @@ import sprites
 HERE = pathlib.Path(__file__).resolve().parent
 
 W, H = 540, 675
-WORKSHOP_H, BAND_H, TERM_H = 350, 65, 260  # 140/26/104 of 270
-BAND_Y = WORKSHOP_H
-TERM_Y = WORKSHOP_H + BAND_H
+BAND_H, WORKSHOP_H, TERM_H = 65, 350, 260  # 26/140/104 of 270, stacked in this order
+WORKSHOP_Y = BAND_H
+TERM_Y = BAND_H + WORKSHOP_H
 CW, LH = 8, 16  # the stage's font (spleen-8x16): boxes, chips, the file tree, name cards
 TCW, TLH = 12, 24  # the terminal's and the caption's font (spleen-12x24)
 COLS = W // TCW  # 45
@@ -59,19 +60,24 @@ TREE_ROWS = (WORKSHOP_H - TREE_Y) // LH  # 11
 CHIP_DY = LH + 3  # in the animatic, a carried prop hangs just below its bot
 FLOOR = 160  # polished: the bots stand on the floor above the file tree
 STAGE = (W // 2, FLOOR)  # polished: the conductor's spot
-# Seconds, at half the pace of ticket 17's opening: a walk, the curtain lifting, a bot lighting
-# up, its spark, a name card, typing (characters a second), the caption's fade.
-WALK, LEG, LIFT, GLOW, SPARK, CARD, TYPE, FADE = 3.2, 1.8, 4.8, 1.2, 1.2, 4.0, 7, 1.2
+# Seconds, at half the pace of ticket 17's opening: a walk, a leg of a carry, the curtain lifting,
+# a name card, typing (characters a second), an output line, the caption's fade.
+WALK, LEG, LIFT, CARD, TYPE, LINE, FADE = 3.2, 1.8, 4.8, 4.0, 7, 1.2, 1.2
+# A switch of the active half: the handover (one half greys out, then the other lights up), then
+# the pause before anything in the newly active half moves.
+HANDOVER, PAUSE = 0.15, 0.5
+CREDIT_Y = WORKSHOP_H - 14  # the credits: where the cast stands, in front of the curtain's fringe
 
 BG = (251, 250, 246)
 BAND = (239, 233, 220)
-INK = (43, 43, 58)
-DOT = (122, 122, 138)
+FLOOR_BG, GRID = (233, 236, 242), (207, 213, 226)  # mock-up H: the floor, its lines (rgba(70,90,140,0.16) on it)
+INK = (28, 35, 51)  # text and outlines on the floor
+DOT = (91, 100, 119)  # muted: dotted lines, rails, a card's role
 TERM_BG = (43, 43, 58)
 TERM_FG = (243, 238, 226)
 WHITE = (255, 255, 255)
 COLOURS = {  # terminal colours, by kind of line
-    "prompt": DOT, "typing": WHITE, "answer": (98, 222, 120), "question": (92, 208, 230),
+    "prompt": (122, 122, 138), "typing": WHITE, "answer": (98, 222, 120), "question": (92, 208, 230),
     "file": (240, 206, 92), "result": (222, 130, 230), "error": (240, 96, 96), "output": (200, 196, 186),
 }
 CURTAIN = ((112, 22, 38), (160, 34, 54), (198, 62, 76))  # velvet: dark, base, light
@@ -80,7 +86,7 @@ SPRITES = {  # cast entry, or else its role: the sprite of 01's sheet; sub-agent
     "main": "conductor", "R:std": "standards", "R:sec": "security", "R": "spec",
     "I": "implementer", "M": "merger", "sub": "conductor",
 }
-LOOKS = {"drawing": ("animatic", "polished"), "curtain": ("open", "closed"), "lights": ("on", "off")}
+LOOKS = {"drawing": ("animatic", "polished"), "curtain": ("open", "closed")}
 BOTS = {  # cast role: box colour
     "main": (139, 124, 246),
     "sub": (122, 122, 138),
@@ -208,6 +214,8 @@ def end_state(s, values):
     else:
         slots, home = [(x + box_w(b) // 2, y + LH) for b, (x, y) in
                        zip(labels, flow(labels, CAST_Y, 2, 24, 8, "cast", s["id"], True))], HOME
+    if s.get("curtain") == "closed":  # the conductor waits in the wing until the curtain lifts
+        home = wing(s.get("drawing", LOOKS["drawing"][0]), "main", "main", (0, home[1]))
     layout(props, props[-1] if props else None, s["id"])  # the end state's tree must fit
     return dict(home=home, cast=dict(zip(cast, slots)), props=props)
 
@@ -290,7 +298,14 @@ def load_scenes(path, values, only):
         for k, allowed in LOOKS.items():
             if look[k] not in allowed:
                 raise SystemExit(f"scene {s['id']}: {k} must be one of {', '.join(allowed)}")
+        credits = [fill(c, s, values) for c in s.get("credits", [])]
+        if credits and look["curtain"] != "closed":
+            raise SystemExit(f"scene {s['id']}: credits pass in front of the curtain: they need curtain = \"closed\"")
+        for c in credits:
+            if c != "main" and (c.partition(":")[0] not in BOTS or c.startswith("main:") or not c.partition(":")[2]):
+                raise SystemExit(f"scene {s['id']}: credits {c!r} must be main or role:label")
         out.append(dict(id=s["id"], video=s["video"], beats=beats, caption=caption_lines(s, "caption", values),
+                        credits=credits,
                         title=caption_lines(s, "title", values, 3), **look,
                         terminal=text_block(s, "terminal", TERM_ROWS, values), **end_state(s, values)))
     return [s for s in out if not only or s["id"] in only]
@@ -343,7 +358,7 @@ def drawn(scene):
         yield field, "\n".join(scene[field])
     yield "terminal", "\n".join(chip for _, chip in typed(scene["terminal"]))
     yield "tree", "\n".join(name_of(p) for p in scene["props"])
-    yield "cards", "\n".join("\n".join(card(c)) for c in ["main", *scene["cast"]])
+    yield "cards", "\n".join("\n".join(card(c)) for c in ["main", *scene["cast"], *scene["credits"]])
 
 
 def scrub(scenes, values, ident):
@@ -424,22 +439,12 @@ def typed(lines):
     return [(i, line[:2] + line[2:].strip()[:12]) for i, line in enumerate(lines) if line.startswith(("> ", "$ "))]
 
 
-def line_start(i, n, dur):
-    """When the scene's terminal line i starts: one step in, so the boundary frame scrolls nothing."""
-    return (i + 1) * 0.6 * dur / (n + 1)
-
-
-def typed_by(lines, i, dur):
-    """When the human has typed the scene's terminal line i."""
-    return line_start(i, len(lines), dur) + len(lines[i]) / TYPE
-
-
 def role(bot):
     return SPRITES.get(bot) or SPRITES[bot.partition(":")[0]]
 
 
-def sprite(bot, carry=False, awake=True):
-    return sprites.sprite(role(bot), half=bot != "main", carry=carry, awake=awake)
+def sprite(bot, carry=False):
+    return sprites.sprite(role(bot), half=bot != "main", carry=carry)
 
 
 def card(bot):
@@ -474,40 +479,44 @@ def wing(drawing, bot, label, slot):
     return (-off, slot[1]) if slot[0] < W // 2 else (W + off, slot[1])
 
 
-def plan(scene, prev, active):
-    """The change from prev's end state to the scene's, at the scene's start.
+def plan(scene, prev, active, half, line_kinds):
+    """The change from prev's end state to the scene's, in turns of one active half at a time.
 
-    Sub-agents the scene calls walk in from the wings; those it doesn't walk off once their
-    work is done. Every file is carried by a bot to its line in the tree (active is the file
-    worked on last, whose branch is open): a new one by a sub-agent on stage (in turn) or else
-    the conductor, which also carries files off the tree and fetches each line the human
-    types. When the lights come on, the bots wake: the conductor as it fetches the first typed
-    line, a sub-agent as the conductor hands it a new file to carry (a leftover one near the
-    end). A bot's name card shows as it walks in or wakes. The curtain lifts once the first
-    line is typed into the session ("> "), or falls at once.
-    Returns each bot's start and moves [(t0, t1, from, to, chip)], each file's spans in the
-    tree [(path, shown from, shown until)], the new files, each bot's wake time, card time
-    and drawing, and the curtain.
+    First the stage: the curtain lifts on an empty stage and the conductor walks on after it
+    (or the curtain falls and the conductor walks off), the credits pass in front of a closed
+    curtain, sub-agents the scene calls walk in from the wings, their name cards shown, those
+    it doesn't walk off, and the conductor carries files off the tree. Then the terminal's
+    lines, in runs: after a run that ends in what the human typed, the conductor fetches each
+    typed line. Last, every new file is carried to its line in the tree (active is the file
+    worked on last, whose branch is open) by a sub-agent on stage, in turn, or else the conductor.
+    Each half keeps its own clock, which runs only in its turns. On a switch the active half
+    greys out, then the other lights up and waits PAUSE before anything in it moves; half is the
+    half active as the scene starts. A crowded scene runs faster, pauses and all.
+    Returns each bot's start and moves [(t0, t1, from, to, chip)], each file's spans in the tree
+    [(path, shown from, shown until)], the cards and the credits in stage time, the terminal
+    lines' starts in terminal time, and the turns [(half, film time, clock from, clock to)] with
+    the switches [(film time, the half lit from then, or None)] in film time.
     """
     dur, inf = scene["video"], math.inf
-    polished = scene["drawing"] == "polished"
-    walk = min(WALK if polished else 0.75 * WALK, 0.25 * dur)
+    walk, leg = (WALK, LEG) if scene["drawing"] == "polished" else (0.75 * WALK, 0.75 * LEG)
     label = {c: c.partition(":")[2] for c in [*prev["cast"], *scene["cast"]]} | {"main": "main"}
     look = {c: scene["drawing"] if c == "main" or c in scene["cast"] else prev["drawing"] for c in label}
-    # a job: (earliest, its legs [(to, chip)], marks [(entry, field, leg, 0 its start | 1 its end)]);
-    # earliest may be an entry, [time], that a job scheduled before it fills in
-    start, jobs, leave = {"main": prev["home"]}, {"main": [(0, [(scene["home"], None)], [])]}, {}
+    # a job: (bot, delay into its turn, the span of each leg, its legs [(to, chip)],
+    # marks [(shelf entry, field, leg, 0 its start | 1 its end)])
+    curtain_moves, redrawn = prev["curtain"] != scene["curtain"], prev["drawing"] != scene["drawing"]
+    start, setup = {"main": prev["home"]}, []
+    if scene["home"] != prev["home"] or redrawn:
+        setup.append(("main", LIFT if curtain_moves and scene["curtain"] == "open" else 0, walk,
+                      [(scene["home"], None)], []))
     for c in label:
         if c == "main":
             continue
         start[c] = prev["cast"].get(c) or wing(look[c], c, label[c], scene["cast"][c])
-        if c in scene["cast"]:
-            jobs[c] = [(0, [(scene["cast"][c], None)], [])]
-        else:  # off to the wing once its work is done
-            jobs[c], leave[c] = [], wing(look[c], c, label[c], prev["cast"][c])
-    back = lambda bot: [] if bot in leave else [(scene["cast"].get(bot, scene["home"]), None)]
+        to = scene["cast"].get(c) or wing(look[c], c, label[c], prev["cast"][c])  # off once its work is done
+        if to != start[c]:
+            setup.append((c, 0, walk, [(to, None)], []))
     put_at = lambda bot, prop, slot: above(scene["drawing"], bot, label[bot], name_of(prop), slot)
-    shelf, subs = [], list(scene["cast"])
+    shelf = []
     old = layout(prev["props"], active, prev["id"])
     for prop in prev["props"]:
         if prop in scene["props"]:
@@ -515,81 +524,91 @@ def plan(scene, prev, active):
             continue
         gone = [prop, 0, None]  # out of the tree as the conductor picks it up, off to the wing
         at = put_at("main", prop, line_of(old, prop))
-        legs = [(at, None), ((W - 12, at[1]), name_of(prop)), (scene["home"], None)]
         shelf.append(gone)
-        jobs["main"].append((walk, legs, [(gone, 2, 1, 0)]))
+        setup.append(("main", 0, leg, [(at, None), ((W - 12, at[1]), name_of(prop)), (scene["home"], None)],
+                      [(gone, 2, 1, 0)]))
+    credits = [(c, k * (walk + CARD)) for k, c in enumerate(scene["credits"])]
+    least = max([LIFT if curtain_moves else 0, walk if redrawn else 0] + [t + 2 * walk + CARD for _, t in credits])
+    turns = [("stage", setup, least)]
     lines, n = scene["terminal"], len(scene["terminal"])
-    waking = prev["lights"] == "off" and scene["lights"] == "on"
-    on = -inf if scene["lights"] == "on" and not waking else inf
-    wake = {c: [on] for c in label}
-    asleep = list(prev["cast"]) if waking else []
-    lift = prev["curtain"] == "closed" and scene["curtain"] == "open"
-    last = min(0.95 * dur, dur - 0.15)  # the end state stands by the last frame, at 10 fps too
-    lifting = min(LIFT, 0.5 * last)
-    curtain_at = min(next((typed_by(lines, i, dur) for i, _ in typed(lines) if lines[i].startswith("> ")), 0),
-                     last - lifting) if lift else 0
+    fetch = (scene["home"][0], WORKSHOP_H - 2 if scene["drawing"] == "polished" else WORKSHOP_H - CHIP_DY)
+    run = []
+    for i in range(n):
+        run.append(i)
+        if i == n - 1 or (line_kinds[i] in HUMAN and line_kinds[i + 1] not in HUMAN):
+            turns += [("terminal", run, 0), ("stage", [("main", 0, leg, [(fetch, None), (scene["home"], chip)], [])
+                                                       for j, chip in typed(lines) if j in run], 0)]
+            run = []
     keep = [p for p in prev["props"] if p in scene["props"]]
     new = [p for p in scene["props"] if p not in prev["props"]]
-    lit = curtain_at + lifting if lift else walk  # the first file is handed over once the stage shows
+    subs, files = list(scene["cast"]), []
     for k, prop in enumerate(new):
         put = [prop, None, inf]
         shelf.append(put)
         slot = line_of(layout(keep + new[:k + 1], prop, scene["id"]), prop)
-        if k < len(asleep):  # the conductor hands it to a dark bot, which lights up and puts it down
-            bot = asleep[k]
-            spot = prev["cast"][bot]
-            side = 1 if spot[0] < scene["home"][0] else -1
-            beside = (spot[0] + side * (half_width(scene["drawing"], bot, label[bot])
-                                        + half_width(scene["drawing"], "main", "main") + 2), spot[1])
-            earliest = lit + k * max(0.75 * dur - lit, 0) / len(new)
-            jobs["main"].append((earliest, [(beside, name_of(prop)), (scene["home"], None)], [(wake[bot], 0, 0, 1)]))
-            jobs[bot].append((wake[bot], [(put_at(bot, prop, slot), name_of(prop))] + back(bot), [(put, 1, 0, 1)]))
-            continue
         bot = subs[k % len(subs)] if subs else "main"
-        jobs[bot].append((walk, [(put_at(bot, prop, slot), name_of(prop))] + back(bot), [(put, 1, 0, 1)]))
-    for k, bot in enumerate(asleep[len(new):]):  # no file for it: it lights up near the end
-        wake[bot][0] = (0.7 + 0.05 * k) * dur
-    fetch = (scene["home"][0], WORKSHOP_H - 2 if polished else WORKSHOP_H - CHIP_DY)
-    for k, (i, chip) in enumerate(typed(lines)):
-        woken = [(wake["main"], 0, 0, 1)] if waking and k == 0 else []
-        jobs["main"].append((typed_by(lines, i, dur), [(fetch, None), (scene["home"], chip)], woken))
-    if waking and not typed(lines):
-        wake["main"][0] = 0
-    legs = max(sum(len(j[1]) for j in js if j[0] != 0) + (bot in leave) for bot, js in jobs.items())
-    leg = min(LEG if polished else 0.75 * LEG, (0.9 * dur - walk) / max(legs, 1))
-    moves = {}
-    for bot, js in jobs.items():  # the conductor first: its marks fill in the others' earliest
-        t, pos, moves[bot] = 0.0, start[bot], []
-        for earliest, path, marks in sorted(js, key=lambda j: j[0][0] if isinstance(j[0], list) else j[0]):
-            t = max(t, earliest[0] if isinstance(earliest, list) else earliest)
-            first = len(moves[bot])
-            for to, chip in path:
-                span = walk if earliest == 0 else leg
-                moves[bot].append([t, t + span, pos, to, chip])
-                t, pos = t + span, to
-            for entry, field, i, end in marks:
-                entry[field] = moves[bot][first + i][end]
-        if bot in leave:
-            t = max(t, wake[bot][0] + GLOW if abs(wake[bot][0]) < inf else 0)
-            moves[bot].append([t, t + walk, pos, leave[bot], None])
-    end = max([m[1] for ms in moves.values() for m in ms] + [w[0] + GLOW for w in wake.values() if abs(w[0]) < inf] + [0])
-    if end > last:  # a crowded scene: everything faster
-        squeeze = last / end
-        for m in (m for ms in moves.values() for m in ms):
-            m[0], m[1] = m[0] * squeeze, m[1] * squeeze
-        for entry in shelf:
-            entry[1], entry[2] = entry[1] * squeeze, entry[2] * squeeze
-        for w in wake.values():
-            w[0] *= squeeze
-    wake = {c: w[0] for c, w in wake.items()}
-    # a name card as a bot walks in (once it is in the frame) or wakes
-    cards = {c: 0.5 * walk for c in scene["cast"] if c not in prev["cast"]}
-    cards |= {c: max(wake[c], curtain_at + lifting if lift else 0) for c in ["main", *asleep] if abs(wake[c]) < inf}
-    cards = {c: (t, min(t + CARD, last)) for c, t in cards.items()}  # gone by the scene's end state
+        files.append((bot, 0, leg, [(put_at(bot, prop, slot), name_of(prop)), (scene["cast"].get(bot, scene["home"]), None)],
+                      [(put, 1, 0, 1)]))
+    turns.append(("stage", files, 0))
+    pos, free, moves, cards = dict(start), {c: 0.0 for c in label}, {c: [] for c in label}, {}
+    stage_t, term_t, starts, timed = 0.0, 0.0, [0.0] * n, []
+    for which, work, least in turns:
+        if which == "terminal":
+            t0 = term_t
+            for i in work:
+                starts[i] = term_t
+                term_t += len(lines[i]) / TYPE if line_kinds[i] in HUMAN else LINE
+            timed.append(("terminal", t0, term_t))
+            continue
+        end = stage_t + least
+        for bot, delay, span, legs, marks in work:
+            t, first = max(free[bot], stage_t + delay), len(moves[bot])
+            for to, chip in legs:
+                moves[bot].append([t, t + span, pos[bot], to, chip])
+                t, pos[bot] = t + span, to
+            for entry, field, i, at in marks:
+                entry[field] = moves[bot][first + i][at]
+            free[bot], end = t, max(end, t)
+            if bot in scene["cast"] and bot not in prev["cast"] and bot not in cards:  # it walks in: its card
+                cards[bot] = (moves[bot][first][0] + 0.5 * walk, moves[bot][first][0] + 0.5 * walk + CARD)
+                end = max(end, cards[bot][1])
+        timed.append(("stage", stage_t, end))
+        stage_t = end
+    timed = [x for x in timed if x[2] > x[1]]
+    switches = sum(a != b for a, b in zip([half] + [h for h, _, _ in timed], [h for h, _, _ in timed]))
+    natural = sum(b - a for _, a, b in timed) + switches * (2 * HANDOVER + PAUSE)
+    last = min(0.95 * dur, dur - 0.15)  # the end state stands by the last frame, at 10 fps too
+    rate = min(1.0, last / natural) if natural else 1.0  # a crowded scene: everything faster
+    f, now, segs, lit = 0.0, half, [], []
+    for which, a, b in timed:
+        if which != now:  # the switch: the active half greys out, then the other lights up and waits
+            lit += [(f + HANDOVER * rate, None), (f + 2 * HANDOVER * rate, which)]
+            f, now = f + (2 * HANDOVER + PAUSE) * rate, which
+        segs.append((which, f, a, b))
+        f += (b - a) * rate
     closed = lambda s: 1.0 if s["curtain"] == "closed" else 0.0
     return dict(start=start, moves=moves, label=label, shelf=shelf, new=set(new), active=active, look=look,
-                walk=walk, wake=wake, cards=cards,
-                curtain=(closed(prev), closed(scene), curtain_at, lifting if lift else 1 / 30))
+                walk=walk, cards=cards, credits=credits, starts=starts, segs=segs, rate=rate, half=half,
+                lit=lit, end_half=now, stage_end=stage_t, term_end=term_t,
+                curtain=(closed(prev), closed(scene), LIFT))
+
+
+def clock(take, half, t):
+    """Where the half's own clock stands at film time t: it runs only in the half's turns."""
+    out = 0.0
+    for which, f, a, b in take["plan"]["segs"]:
+        if which == half and t >= f:
+            out = min(a + (t - f) / take["plan"]["rate"], b)
+    return out
+
+
+def lit(take, half, t):
+    """Whether the half is the active one at film time t, or greyed out."""
+    now = take["plan"]["half"]
+    for at, which in take["plan"]["lit"]:
+        if t >= at:
+            now = which
+    return now == half
 
 
 def where(take, bot, t):
@@ -674,15 +693,19 @@ def draw_tree(d, take, t):
             ellipsis(d, x + len(line[:-1]) * CW, y, DOT)
 
 
-def draw_card(d, drawing, bot, label, pos):
-    """A name card over the bot's head, in the frame: its name in bold and its role."""
+def card_size(bot):
+    """A name card's width and height, and its role wrapped to its lines."""
     name, role_line = card(bot)
     lines = textwrap.wrap(role_line, 24)
-    w, h = max(len(x) for x in [name, *lines]) * CW + 8, (1 + len(lines)) * LH + 6
-    top = pos[1] - (LH + 1 if drawing == "animatic" else sprite(bot)[1]["feet"][1])
-    x, y = min(max(pos[0] - w // 2, 2), W - 2 - w), max(top - h - 4, 2)
+    return max(len(x) for x in [name, *lines]) * CW + 8, (1 + len(lines)) * LH + 6, lines
+
+
+def draw_card(d, bot, x, y):
+    """A name card with its top left at (x, y), kept in the frame: its name in bold and its role."""
+    w, h, lines = card_size(bot)
+    x, y = min(max(x, 2), W - 2 - w), max(y, 2)
     d.rectangle([x, y, x + w - 1, y + h - 1], fill=WHITE, outline=INK)
-    text(d, (x + 4, y + 3), [(name, INK, True)])
+    text(d, (x + 4, y + 3), [(card(bot)[0], INK, True)])
     for i, line in enumerate(lines):
         text(d, (x + 4, y + 3 + (i + 1) * LH), [(line, DOT, False)])
 
@@ -697,7 +720,7 @@ def anchor(drawing, bot, label, pos, carrying):
     return pos[0] + mark[0] - marks["feet"][0], pos[1] + mark[1] - marks["feet"][1]
 
 
-def draw_bot(img, d, drawing, bot, label, pos, carried, step, awake):
+def draw_bot(img, d, drawing, bot, label, pos, carried, step):
     if drawing == "animatic":
         box(d, (pos[0] - box_w(label) // 2, pos[1] - LH), label, BOTS[bot.partition(":")[0]], WHITE)
         if carried:
@@ -706,10 +729,21 @@ def draw_bot(img, d, drawing, bot, label, pos, carried, step, awake):
     pos = (pos[0], pos[1] - step)
     if carried:
         chip(d, chip_at(drawing, bot, label, pos, carried), carried)
-    image, marks = sprite(bot, carry=bool(carried), awake=awake)
+    image, marks = sprite(bot, carry=bool(carried))
     img.paste(image, (pos[0] - marks["feet"][0], pos[1] - marks["feet"][1]), image)
 
 
+def isometric_floor():
+    """The stage's floor: two families of 1 px lines, at 30 and 150 degrees, every 22 rows."""
+    img = Image.new("RGB", (W, WORKSHOP_H), FLOOR_BG)
+    d, rise = ImageDraw.Draw(img), round((W - 1) * math.tan(math.radians(30)))
+    for y in range(-rise, WORKSHOP_H + rise, 22):
+        d.line([(0, y), (W - 1, y + rise)], fill=GRID)
+        d.line([(0, y), (W - 1, y - rise)], fill=GRID)
+    return img
+
+
+FLOOR_IMG = isometric_floor()
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 DISSOLVE = Image.new("L", (W, WORKSHOP_H))
 DISSOLVE.putdata([BAYER[y % 4][x % 4] for y in range(WORKSHOP_H) for x in range(W)])
@@ -723,23 +757,10 @@ def dissolve(img, old, new, u):
         img.paste(layer, (0, 0), ImageChops.multiply(layer.getchannel("A"), mask))
 
 
-def light(take, t):
-    """How lit the stage is, 0 dark to 1 lit, in eighths: each awake bot adds its share."""
-    wake = take["plan"]["wake"].values()
-    return round(sum(min(max((t - w) / GLOW, 0), 1) if abs(w) < math.inf else float(w < 0) for w in wake)
-                 / len(wake) * 8) / 8
-
-
-def darken(img, level):
-    if level < 1:
-        stage = img.crop((0, 0, W, WORKSHOP_H))
-        img.paste(Image.blend(Image.new("RGB", stage.size, sprites.DARK), stage, 0.1 + 0.9 * level ** 1.5), (0, 0))
-
-
 def draw_curtain(d, take, t):
     """The velvet curtain, closed over the whole workshop, its title on it; it lifts as a whole."""
-    was, now, at, span = take["plan"]["curtain"]
-    closed = lerp(was, now, ease((t - at) / span))
+    was, now, span = take["plan"]["curtain"]
+    closed = lerp(was, now, ease(t / span))
     if closed <= 0:
         return
     bottom = round(closed * (WORKSHOP_H + 10)) - 10  # the fringe goes out of sight too
@@ -757,45 +778,61 @@ def draw_curtain(d, take, t):
         text(d, (x, top + i * TLH), [(line, GOLD, True)], TFONT, TCW)
 
 
+def draw_credits(img, d, take, t):
+    """The cast passes in front of the closed curtain one by one, full size, like a film's
+    "starring" credits: in from the left, a stop mid-stage with its card beside it, off right."""
+    walk = take["plan"]["walk"]
+    for bot, t0 in take["plan"]["credits"]:
+        u = t - t0
+        if not 0 < u < 2 * walk + CARD:
+            continue
+        image, marks = sprites.sprite(role(bot))
+        x = round(lerp(-image.width, W // 2, ease(u / walk)) if u < walk else
+                  lerp(W // 2, W + image.width, ease((u - walk - CARD) / walk)))
+        img.paste(image, (x - marks["feet"][0], CREDIT_Y - marks["feet"][1]), image)
+        if walk <= u < walk + CARD:
+            _, h, _ = card_size(bot)
+            draw_card(d, bot, x + image.width // 2 + 10, CREDIT_Y - (image.height + h) // 2)
+
+
 def draw_workshop(img, d, take, t):
+    """The stage at stage time t."""
     scene, plan_ = take["scene"], take["plan"]
-    d.rectangle([0, 0, W - 1, WORKSHOP_H - 1], fill=BG)
+    img.paste(FLOOR_IMG)
     if scene["drawing"] == "animatic":
         d.text((W - 1 - len(scene["id"]) * CW, 1), scene["id"], font=FONT, fill=DOT)
-        if scene["beats"]:  # in-between beats: captioned placeholders, one after another
-            beat = scene["beats"][min(int(t / scene["video"] * len(scene["beats"])), len(scene["beats"]) - 1)]
-            d.text((1, 1), f"~ {beat} ~", font=FONT, fill=DOT)
+        if scene["beats"]:  # in-between beats: captioned placeholders, one after another as the stage works
+            k = int(t / plan_["stage_end"] * len(scene["beats"])) if plan_["stage_end"] else 0
+            d.text((1, 1), f"~ {scene['beats'][min(k, len(scene['beats']) - 1)]} ~", font=FONT, fill=DOT)
     draw_tree(d, take, t)
-    darken(img, light(take, t))
     bots = {c: where(take, c, t) for c in plan_["label"]}
-    awake = {c: t >= plan_["wake"][c] for c in bots}
     label, look = plan_["label"], plan_["look"]
     conductor, held, _ = bots["main"]
     for c, (pos, carried, _) in bots.items():  # sub-agents in the frame hang on their dotted line
-        if c != "main" and awake[c] and -half_width(look[c], c, label[c]) < pos[0] < W + half_width(look[c], c, label[c]):
+        if c != "main" and -half_width(look[c], c, label[c]) < pos[0] < W + half_width(look[c], c, label[c]):
             dotted(d, anchor(look[c], "main", "main", conductor, bool(held)), anchor(look[c], c, label[c], pos, bool(carried)))
     changing = take["prev"]["drawing"] != scene["drawing"] and t < plan_["walk"]
     for c, (pos, carried, step) in bots.items():
         if changing and c in take["prev"]["cast"] | {"main": 0} and look[c] == scene["drawing"]:
             old, new = (Image.new("RGBA", (W, WORKSHOP_H)) for _ in range(2))
             for layer, drawing in ((old, take["prev"]["drawing"]), (new, scene["drawing"])):
-                draw_bot(layer, ImageDraw.Draw(layer), drawing, c, label[c], pos, carried, step, awake[c])
+                draw_bot(layer, ImageDraw.Draw(layer), drawing, c, label[c], pos, carried, step)
             dissolve(img, old, new, ease(t / plan_["walk"]))
         else:
-            draw_bot(img, d, look[c], c, label[c], pos, carried, step, awake[c])
-        if look[c] == "polished" and 0 <= t - plan_["wake"][c] < SPARK:  # a bot lights up: a spark
-            x, y = anchor("polished", c, label[c], pos, bool(carried))
-            for dx, dy in ((0, -8), (0, -12), (-4, -10), (4, -10), (0, -10)):
-                d.rectangle([x + dx - 1, y + dy - 1, x + dx, y + dy], fill=GOLD)
+            draw_bot(img, d, look[c], c, label[c], pos, carried, step)
     for c, (shown, until) in plan_["cards"].items():
         if shown <= t < until:
-            draw_card(d, look[c], c, label[c], bots[c][0])
+            pos = bots[c][0]
+            w, h, _ = card_size(c)
+            top = pos[1] - (LH + 1 if look[c] == "animatic" else sprite(c)[1]["feet"][1])
+            draw_card(d, c, pos[0] - w // 2, top - h - 4)
     draw_curtain(d, take, t)
+    draw_credits(img, d, take, t)
 
 
 def draw_band(d, lines, ink=INK):
-    d.rectangle([0, BAND_Y, W - 1, TERM_Y - 1], fill=BAND)
-    top = BAND_Y + (BAND_H - len(lines) * TLH) // 2
+    d.rectangle([0, 0, W - 1, BAND_H - 1], fill=BAND)
+    top = (BAND_H - len(lines) * TLH) // 2
     for i, line in enumerate(lines):
         d.text(((W - len(line) * TCW) // 2, top + i * TLH), line, font=TFONT, fill=ink)
 
@@ -812,54 +849,73 @@ def draw_caption(d, take, t, fade=FADE):
 
 
 def draw_terminal(d, take, t, typing):
-    """One shell session: the earlier scenes' lines stay and scroll up, never cleared."""
+    """One shell session at terminal time t: the earlier scenes' lines stay and scroll up, never cleared."""
     d.rectangle([0, TERM_Y, W - 1, H - 1], fill=TERM_BG)
-    lines, dur = take["scene"]["terminal"], take["scene"]["video"]
+    lines, starts = take["scene"]["terminal"], take["plan"]["starts"]
     shown = list(take["history"])
-    for i, (line, kind) in enumerate(zip(lines, take["kinds"])):
-        start = line_start(i, len(lines), dur)
-        if t < start:
+    for line, kind, start in zip(lines, take["kinds"], starts):
+        if t <= start:
             break
         shown.append((line[: 2 + int((t - start) * TYPE)] if typing and kind in HUMAN else line, kind))
     shown = shown[-TERM_ROWS:]
     for row, (line, kind) in enumerate(shown):
         text(d, (1, TERM_Y + row * TLH), segments(line, kind), TFONT, TCW)
     cursor = (1 + len(shown[-1][0]) * TCW, TERM_Y + (len(shown) - 1) * TLH) if shown else (1, TERM_Y)
-    if int((take["t0"] + t) * 2) % 2 == 0 and cursor[0] + TCW <= W:
+    if int((take["term0"] + t) * 2) % 2 == 0 and cursor[0] + TCW <= W:
         d.rectangle([cursor[0], cursor[1], cursor[0] + TCW - 2, cursor[1] + TLH - 1], fill=TERM_FG)
 
 
+def grey(part):
+    """A half greyed out: in greys, at a third of its brightness, in steps of 4 (the GIF's
+    palette lookup tells colours apart only 4 levels a channel apart)."""
+    return part.convert("L").point(lambda v: v // 3 & ~3).convert("RGB")
+
+
 def frame(take, t, mode):
+    """The frame at film time t: the caption band, the stage and the terminal, each half at its
+    own clock, the inactive one greyed out."""
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    draw_workshop(img, d, take, t)
+    stage = Image.new("RGB", (W, WORKSHOP_H))
+    draw_workshop(stage, ImageDraw.Draw(stage), take, clock(take, "stage", t))
+    img.paste(stage if lit(take, "stage", t) else grey(stage), (0, WORKSHOP_Y))
     draw_caption(d, take, t)
-    draw_terminal(d, take, t, MODES[mode]["typing"])
+    draw_terminal(d, take, clock(take, "terminal", t), MODES[mode]["typing"])
+    if not lit(take, "terminal", t):
+        img.paste(grey(img.crop((0, TERM_Y, W, H))), (0, TERM_Y))
     return img
 
 
 def takes(scenes):
     """The film as one take: each scene starts from the previous scene's end state (the first
-    from its own), with the shell session so far, the file worked on last and its start time
-    in the film. All planned before a frame is drawn, so a scene that can't be staged fails
-    before anything is written."""
-    out, history, prev, active, t0 = [], [], scenes[0], None, 0
+    from its own, the stage active), with the shell session so far, the file worked on last,
+    the half active and the terminal time so far. All planned before a frame is drawn, so a
+    scene that can't be staged fails before anything is written."""
+    out, history, prev, active, half, term0 = [], [], scenes[0], None, "stage", 0.0
     for scene in scenes:
         line_kinds = kinds(scene["terminal"], history[-1][1] if history else "output")
         take = dict(scene=scene, prev=prev, history=history[-TERM_ROWS:], kinds=line_kinds,
-                    plan=plan(scene, prev, active), t0=t0)
+                    plan=plan(scene, prev, active, half, line_kinds), term0=term0)
         out.append(take)
         history = history + list(zip(scene["terminal"], line_kinds))
         put = [(a, p) for p, a, _ in take["plan"]["shelf"] if p in take["plan"]["new"]]
-        prev, active, t0 = scene, max(put)[1] if put else active, t0 + scene["video"]
+        prev, active = scene, max(put)[1] if put else active
+        half, term0 = take["plan"]["end_half"], term0 + take["plan"]["term_end"]
     return out
 
 
 def frames(scenes, mode):
+    """Every frame in order; while nothing moves (both clocks stand, no switch, no fade), the
+    same image again."""
     fps = MODES[mode]["fps"]
     for take in takes(scenes):
+        state = img = None
         for i in range(round(take["scene"]["video"] * fps)):
-            yield frame(take, i / fps, mode)
+            t = i / fps
+            now = [min(t, FADE)] + [f(take, half, t) for f in (clock, lit) for half in ("stage", "terminal")]
+            if now != state:
+                state, img = now, frame(take, t, mode)
+            yield img
 
 
 # ---------- outputs ----------
@@ -867,7 +923,7 @@ def write_gif(scenes, out):
     m = MODES["preview"]
     runs = []  # [native frame, frame count]: identical frames in a row are stored once
     for f in frames(scenes, "preview"):
-        if runs and runs[-1][0].tobytes() == f.tobytes():
+        if runs and (runs[-1][0] is f or runs[-1][0].tobytes() == f.tobytes()):
             runs[-1][1] += 1
         else:
             runs.append([f, 1])

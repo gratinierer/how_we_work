@@ -34,8 +34,6 @@ RAMPS = {
     "d": ("#3a3a4a", "#2b2b3a", "#1c1c26"),  # boots, brim
 }
 SOLID = {"K": "#2b2b3a", "R": "#ff9aa8", "g": "#8a8f9a"}
-DARK = (24, 24, 38)  # what a switched-off bot fades towards
-ASLEEP = 0.6  # how far it fades
 
 
 def rgb(key):
@@ -46,11 +44,10 @@ def rgb(key):
 class Canvas:
     """Shapes are given in cells and return the set of native pixels (x, y) they cover."""
 
-    def __init__(self, k, awake=True):
+    def __init__(self, k):
         self.k = k
         self.cells = {}
         self.marks = {}
-        self.awake = awake
 
     def area(self, x0, y0, x1, y1, inside):
         """The pixels whose centres, in cells, lie in the box (x0, y0)-(x1, y1) and inside."""
@@ -123,16 +120,13 @@ class Canvas:
             self.cells[p] = key
 
     def face(self, cx, cy, w, h, plate=True):
-        """Eyes with a shine (shut while switched off), cheeks and a smile, on a plate or not."""
+        """Eyes with a shine, cheeks and a smile, on a plate or not."""
         if plate:
             self.part(self.rect(cx - w // 2, cy - h // 2, w, h, 2), "W", outline=False)
         ex = max(2, w // 4)
         for x in (cx - ex, cx + ex):
-            if self.awake:
-                self.px(self.ellipse(x, cy - 1, 1.0, 1.3), "K")
-                self.px(self.ellipse(x - 0.35, cy - 1.5, 0.35, 0.35), "W")
-            else:
-                self.px(self.stroke([(x - 1.1, cy - 0.6), (x, cy - 0.2), (x + 1.1, cy - 0.6)], 0.5), "K")
+            self.px(self.ellipse(x, cy - 1, 1.0, 1.3), "K")
+            self.px(self.ellipse(x - 0.35, cy - 1.5, 0.35, 0.35), "W")
         for x in (cx - ex - 2, cx + ex + 2):
             self.px(self.ellipse(x, cy + 1.5, 1.0, 0.55), "R")
         self.px(self.stroke([(cx - 1.6, cy + 1.4), (cx - 0.6, cy + 2.4), (cx + 0.6, cy + 2.4), (cx + 1.6, cy + 1.4)],
@@ -313,11 +307,11 @@ ROLES = {"conductor": conductor, "standards": standards, "spec": spec, "security
 
 
 @functools.cache
-def sprite(role, half=False, carry=False, awake=True):
+def sprite(role, half=False, carry=False):
     """The bot as an RGBA image, with its marks in image coordinates: "feet" (its bottom centre),
     "grip" (carry pose: where the carried thing's bottom edge sits), "top" (its head's top
     centre) and, for the conductor at rest, "tip" (its baton). Sub-agents are half size."""
-    c = Canvas(SCALE / 2 if half else SCALE, awake)
+    c = Canvas(SCALE / 2 if half else SCALE)
     ROLES[role](c, carry)
     cells = c.cells
     marks = {k: (math.floor(x * c.k), math.floor(y * c.k)) for k, (x, y) in c.marks.items()}
@@ -325,10 +319,7 @@ def sprite(role, half=False, carry=False, awake=True):
     w, h = max(x for x, _ in cells) - x0 + 1, max(y for _, y in cells) - y0 + 1
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     for (x, y), key in cells.items():
-        colour = rgb(key)
-        if not awake:
-            colour = tuple(round(v + (d - v) * ASLEEP) for v, d in zip(colour, DARK))
-        img.putpixel((x - x0, y - y0), colour + (255,))
+        img.putpixel((x - x0, y - y0), rgb(key) + (255,))
     marks = {k: (x - x0, y - y0) for k, (x, y) in marks.items()}
     marks["feet"] = (w // 2, h)
     marks["top"] = (w // 2, min(y for (x, y) in cells if x == w // 2 + x0) - y0)
