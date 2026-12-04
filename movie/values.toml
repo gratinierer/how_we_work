@@ -15,6 +15,17 @@ issue = "#1"
 labels = "default"
 gitignore = "Python"
 
+[grill]  # S3's file zoom: story.md's grill round, short paraphrases of the answers
+source = "logs"
+as_of = 2026-12-04
+row_journal = "Grill round: recommendation -> answer"
+a1 = "1. /deliver stays out -> yes"
+a2 = "2. four human beats -> partly: the human's view, lovely bots"
+a3 = "3. sub-agents spawn as the climax -> yes"
+a4 = "4. cap the GIF -> changed: a real video and a short GIF"
+a5 = "5. embed in the README -> yes"
+a6 = "6. scripted text only -> changed: this story is the plot"
+
 [tickets]  # S7, from issues/NN-*.md; titles shortened to <= 22 columns
 source = "logs"
 as_of = 2026-12-04

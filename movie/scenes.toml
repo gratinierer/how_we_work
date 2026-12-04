@@ -19,19 +19,23 @@
 #               and the terminal take turns, one active, the other greyed out: first the
 #               stage's entrances, then the lines in runs, each run that ends in typing
 #               followed by the conductor fetching it, last the new files carried in
-#   beats       in-between action, shown one after another as captioned placeholders
+#   beats       in-between action, shown one after another as captioned placeholders; polished,
+#               what the conductor thinks in a bubble while the stage works and its hands are
+#               free (a scene that calls sub-agents draws them as the crew's work instead)
 #   drawing     "animatic" (labelled boxes; the default) or "polished" (the HD pixel bots)
 #   curtain     "open" (the default) or "closed", over the workshop; it lifts at the start
 #               of the next scene that is open, on an empty stage, and the conductor walks on
 #   title       what the closed curtain shows, large
 #   presenter   with the curtain closed: the film opens on a dark stage with a "<presenter>
 #               presents" card, then the title fades in on the curtain, then the credits
-#   called      the sub-agents the conductor calls in turn after the terminal's first exchange,
-#               as role:label: each walks in, its name card shown, takes the code, works, carries
-#               its report card back and walks off (not in cast: gone by the scene's end)
+#   called      the sub-agents the conductor calls in turn before the terminal's last exchange,
+#               as role:label: each walks in, its name card shown, takes its question (sub) or
+#               the code (R), works, carries its report card back and walks off (not in cast:
+#               gone by the scene's end)
 #   zoom        a file among the scene's props that grows out of the tree into an overlay
 #   zoom_rows   the zoom's rows: its journal row as it opens, then one row per called sub-agent
-#               as it hands in its card; a row ending "open" reads "resolved" once the fix lands
+#               as it hands in its card, or, with none called, the rows the conductor writes in
+#               one by one; a row ending "open" reads "resolved" once the fix lands
 #   badge       a model badge on the stage while the called sub-agents are on ("Sonnet reviews Opus's code")
 #   credits     with the curtain closed: who steps in front of it, one by one, full size, with
 #               its name card, as main or role:label, like a film's "starring" credits
@@ -90,6 +94,7 @@ beats = []
 [[scene]]
 id = "S1"
 video = 36
+drawing = "polished"
 chapter = "Chapter 1 · An idea"
 caption = "A human has an idea and starts a story with one command."
 values = ["setup.repo"]
@@ -108,6 +113,7 @@ beats = ["reading the idea", "opening the story"]
 [[scene]]
 id = "S2"
 video = 30
+drawing = "polished"
 chapter = "Chapter 2 · Agreeing on the scope"
 caption = "Claude drafts what is in and what is out. The human corrects it."
 values = ["setup.repo"]
@@ -127,9 +133,14 @@ beats = ["reading the idea", "drafting the frame"]
 [[scene]]
 id = "S3"
 video = 48
+drawing = "polished"
 chapter = "Chapter 3 · The grilling"
 caption = "Claude asks one question at a time. Every answer goes into story.md."
-values = ["setup.repo"]
+values = ["setup.repo", "grill.row_journal", "grill.a1", "grill.a2", "grill.a3", "grill.a4", "grill.a5",
+          "grill.a6"]
+zoom = "{setup.repo}/.stories/2-dev-process-movie/story.md"
+zoom_rows = ["{grill.row_journal}", "{grill.a1}", "{grill.a2}", "{grill.a3}", "{grill.a4}", "{grill.a5}",
+             "{grill.a6}"]
 cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
@@ -156,10 +167,12 @@ beats = ["weighing an answer", "writing story.md"]
 [[scene]]
 id = "S4"
 video = 42
+drawing = "polished"
 chapter = "Chapter 4 · Scouting the risks"
 caption = "One sub-agent per open question tries it out, side by side."
 values = ["setup.repo"]
-cast = ["sub:mockup", "sub:spike"]
+called = ["sub:mockup", "sub:spike"]
+cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
@@ -181,6 +194,7 @@ beats = ["sketching frames", "timing a render", "reporting back"]
 [[scene]]
 id = "S5"
 video = 24
+drawing = "polished"
 chapter = "Chapter 5 · The verdict"
 caption = "The human picks from what the scouts found. Claude records it."
 values = ["setup.repo"]

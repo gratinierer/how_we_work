@@ -444,6 +444,49 @@ class Climax(unittest.TestCase):
         self.assertFalse(all(same(a, b) for a, b in zip(base, other)), "while the reviewers are on")
 
 
+class EarlyScenes(unittest.TestCase):
+    """The early scenes, polished: the conductor writes the grill answers into story.md's file
+    zoom by itself, calls the Risk Scouts, which report back and leave, and thinks its beats."""
+
+    GRILL = FIXTURES / "grill.toml"
+
+    def frames(self, out, scenes=GRILL, scene=1):
+        """The stages of one scene of the fixture, from its first frame to its last."""
+        render(out, "--preview", scenes=scenes)
+        ends = scene_ends(scenes)
+        return [workshop(f) for f in film(pathlib.Path(out) / "preview.gif")[ends[scene - 1] + 1:ends[scene] + 1]]
+
+    def test_story_md_fills_with_the_answers_row_by_row_and_shrinks_back(self):
+        with tempfile.TemporaryDirectory() as out:
+            stages = self.frames(out)
+        cover = [Climax.paper(s) for s in stages]
+        opened = [k for k, c in enumerate(cover) if c > 0.6]
+        self.assertTrue(opened, "an overlay over the tree")
+        self.assertLess(cover[-1], 0.1, "gone by the scene's end")
+        shown = [stages[k].crop((0, 172, W, WORKSHOP_H)).tobytes() for k in opened]
+        rows = [a for k, a in enumerate(shown) if k == 0 or a != shown[k - 1]]
+        self.assertGreaterEqual(len(set(rows)), 4, "the journal row, then one row per answer")
+
+    def test_the_scouts_walk_in_when_called_and_off_when_done(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out, scene=2)
+            none = self.frames(out, variant(out, "none.toml", ('called = ["sub:mockup", "sub:spike"]', "called = []"),
+                                            scenes=self.GRILL), scene=2)
+        self.assertFalse(all(same(a, b) for a, b in zip(base, none)), "they come on")
+        self.assertTrue(same(base[-1], none[-1]), "and are gone by the scene's end")
+
+    def test_the_conductor_thinks_its_beats_in_a_polished_scene(self):
+        beats = 'beats = ["weighing an answer", "writing story.md"]'
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            other = self.frames(out, variant(out, "other.toml", (beats, 'beats = ["reading", "writing story.md"]'),
+                                             scenes=self.GRILL))
+            bare = self.frames(out, variant(out, "bare.toml", (beats, "beats = []"), scenes=self.GRILL))
+        self.assertFalse(all(same(a, b) for a, b in zip(base, other)), "each beat drawn as it is")
+        self.assertFalse(all(same(a, b) for a, b in zip(base, bare)), "a beat shows on the stage")
+        self.assertTrue(same(base[-1], bare[-1]), "and not in the scene's end state")
+
+
 def tree_film(directory, folded=2, opened=2, new="new.md"):
     """Two scenes: r/ with a/ holding folded files and b/ holding opened files, then a new file
     carried into b/, which opens b/'s branch and folds a/."""
