@@ -60,7 +60,7 @@ TREE_ROWS = (WORKSHOP_H - TREE_Y) // LH  # 11
 CHIP_DY = LH + 3  # in the animatic, a carried prop hangs just below its bot
 FLOOR = 160  # polished: the bots stand on the floor above the file tree
 STAGE = (W // 2, FLOOR)  # polished: the conductor's spot
-# Seconds, at half the pace of ticket 17's opening: a walk, a leg of a carry, the curtain lifting,
+# Seconds, slow enough to follow every move: a walk, a leg of a carry, the curtain lifting,
 # a name card, typing (characters a second), an output line, the caption's fade.
 WALK, LEG, LIFT, CARD, TYPE, LINE, FADE = 3.2, 1.8, 4.8, 4.0, 7, 1.2, 1.2
 # A switch of the active half: the handover (one half greys out, then the other lights up), then
