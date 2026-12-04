@@ -36,6 +36,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T22:10Z | review | 7a978f7cd9 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 6 new (4 advisory), 0 resolved, 2 open | delta: story extension 4 and addendum, spec "One stage", tickets 06, 07, 13, 16, 04 and 05 closed; closure audit: R20 holds; R13, R21, R22 still advisory; mixed commits 18dae9c (movie/render.py, movie/tests/test_render.py), 5ccbf5d (SECURITY_RULES.md); auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 | 2026-12-04T22:20Z | walkthrough | 490703e77f | claude-opus-5-5 (auto) | 0 new, 1 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-04T22:35Z | review | a9cddf6e7c | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 3 new (3 advisory), 0 resolved, 1 still open | delta: the R24 fix in 16 and spec "Order of work"; closure audit: R24 holds; R28 still advisory; auto round 2; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
+| 2026-12-04T22:40Z | walkthrough | 816904b742 | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
