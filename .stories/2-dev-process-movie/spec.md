@@ -66,7 +66,7 @@ stays watchable at every step.
 23. As the maintainer, I want the render to need no system packages and no browser, so that it runs in the devcontainer as is.
 24. As the maintainer, I want real values (ticket titles, finding counts, review rounds) read from one committed data file, never from live logs, so that a re-render gives the same movie.
 25. As the maintainer, I want values that do not exist yet marked as plan values, so that the movie can be built before the story closes.
-26. As the maintainer, I want one refresh commit after close that swaps plan values for real ones, so that the final movie is honest about this story's own run.
+26. As the maintainer, I want one refresh commit, once every other ticket is done, that swaps plan values for real ones, so that the final movie is honest about this story's own run.
 27. As the maintainer, I want the render to fail on forbidden patterns in the data and captions, so that no username, email, owner, account ID, path, hash or timestamp is ever published.
 28. As the maintainer, I want the GIF's scene cut fixed only after the video is settled, so that I don't maintain two cuts while the film still changes.
 29. As the maintainer, I want the rendered GIF committed and the MP4 left out of git, so that the README embed works and the repo stays small.
@@ -92,8 +92,10 @@ sequencing):
    bots and real motion: S10 (the climax) and S0a first, then the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
-5. **After close:** the refresh commit with real values, one more
-   `/review-code` on it, a re-render, then the README GIF commit (03).
+5. **Last ticket:** once every other ticket is done, the refresh commit
+   with real values, one more `/review-code` on it, a re-render, then the
+   README GIF commit (03, moved from "after close" to the story's last
+   ticket by the user).
 
 **Scenes.** The storyboard's S0–S12 plus **S0a** between the title card and
 S1 (story extension, answers 2–3): `/setup-project` lifts the curtain on a
