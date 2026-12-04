@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 04, 05
 
 # 16: Continuous-stage animatic: one take, bots enter and leave
