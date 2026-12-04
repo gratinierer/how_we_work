@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 21
 
 # 22: Third opening verdict: judge the reworked opening, decide how to go on
