@@ -9,7 +9,7 @@ The opening scene: the human types `/setup-project` and taps "y" through its sec
 
 ## Acceptance criteria
 
-- [ ] The curtain lifts and the workshop goes from dark to lit
+- [ ] The film opens on a closed curtain carrying S0's title (story extension 5); in S0a the curtain lifts and the workshop goes from dark to lit
 - [ ] Each written file (`AGENTS.md`, `docs/agents/*`, `scripts/check`) lands on the workshop side and brings a bot to life
 - [ ] The repo shows as `how_we_work`, without an owner; values come from the values file (issue #1)
 - [ ] S1's "zzz → wakes up" becomes "the main bot looks up, ready"

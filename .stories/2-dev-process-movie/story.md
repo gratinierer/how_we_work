@@ -211,3 +211,47 @@ a bot's hands. A bot picks it up, carries it, works on it and hands it on:
 files, tickets, findings, report cards, and what the human types, which a
 bot takes from the terminal. Nothing appears on the set or slides in by
 itself.
+
+**Story extension 5: the animatic verdict** (2026-12-04, the user's verdict on
+ticket 16's continuous-stage animatic, closing 06):
+
+> better! look at 2:08, in this phases something happens, but we don't see
+> what. we just see many file, but not the content. i would like to have a
+> overlay ober the file-rectangles, where the content of the code-review.md
+> is growing in this phase, it should look like we are zooming into
+> code-review.md and see it filling.
+
+Grill round (recommendation → answer):
+
+1. In S10, `code-review.md` grows out of its shelf box into a large overlay
+   over the shelf, the bots still visible above; its table fills row by row
+   as each reviewer hands in a card (journal row, one row per finding, a
+   status flipping from `open` to `resolved` when the fix lands), and it
+   shrinks back at the scene's end. The camera stays fixed; the overlay only
+   looks like a zoom? → **Yes.**
+2. The rows show short one-line paraphrases held in the values file (such as
+   `C1 standards open: crash when every scene is dropped`); the scrub check
+   allows finding rows from the values file inside the overlay only;
+   verbatim log text stays forbidden and the other classes still apply?
+   → **Yes (b).**
+3. The same file zoom for `story.md` filling with the grill answers (S3),
+   `review.md` filling with the plan review (S8), and the ending's mirror
+   wink into the README and its GIF? → **Yes.**
+4. Built in 07 with S10, then used by 09 (S3), 10 (S8) and 11 (the ending);
+   no new animatic round first? → **Yes.**
+5. The rest of the verdict:
+   - a) Open on an empty dark stage, the crew walking in during S0?
+     → **"i need a curtian in end and beginning"**: the film opens on a
+     closed curtain (S0's title on it), `/setup-project` lifts it in S0a,
+     and the curtain falls again after the bow at the end.
+   - b) S1's repeated `$ claude` goes? → **Yes.**
+   - c) The S10 report cards stay; S12's bow and the `/deliver` card stay?
+     → **"why /deliver? teh deliver skill should not play a role here"**:
+     `/deliver` leaves the film entirely, no card and no mention; the
+     report cards and the bow stay.
+   - d) Order, durations and captions stay (~2:38)? → **"slower, it's hard
+     to follow, the film can be longer without a problem."**: order and
+     captions stay; every scene slows down so each move can be followed,
+     about 1.5× as a start (~4 min), settled at the video verdict (12).
+   - e) The `~ beat ~` labels become drawn in-between actions in polish?
+     → **Yes.**

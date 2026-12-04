@@ -75,7 +75,7 @@ stays watchable at every step.
 30. As the maintainer, I want the Spleen font credited in the README and on the end card, so that its BSD-2-Clause licence is honoured.
 31. As the maintainer, I want the render's tests to run in `scripts/check`, so that reviews and CI catch a broken movie build.
 32. As a LinkedIn viewer on a phone, I want the video in portrait 4:5 at 1080×1350, so that it fills the feed uncropped and stays sharp.
-33. As a viewer of the video, I want the ending mirror wink (the README appears, the camera zooms into its GIF), so that the recursion lands.
+33. As a viewer of the video, I want the ending mirror wink (the README appears, a file zoom into its GIF), so that the recursion lands.
 34. As a viewer of the GIF, I want the closing file card "Made the way it shows.", so that I get the recursion in the short cut too.
 35. As a phone viewer, I want the bots on top, the captions in the middle and the shell below, so that I can follow both without turning the phone.
 
@@ -111,7 +111,8 @@ sequencing):
 S1 (story extension, answers 2–3): `/setup-project` lifts the curtain on a
 dark workshop of switched-off bots, and each file it writes (`AGENTS.md`,
 `docs/agents/*`, `scripts/check`) lights a bot up. S1's "zzz → wakes up"
-becomes "the main bot looks up, ready". The human taps "y" through the
+becomes "the main bot looks up, ready", and S1 doesn't type `$ claude` again:
+the session started in S0a (story extension 5). The human taps "y" through the
 setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
 video and 3 s in the GIF (totals ~2:38 and ~58 s). Scene numbers are not
 renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
@@ -132,7 +133,24 @@ film's concept, story extension 4 addendum): a bot picks it up, carries it,
 works on it and hands it on (files, tickets, findings, report cards, and
 what the human types, taken from the terminal); nothing appears on the set
 or slides in by itself. The camera is fixed on the one set that fits the frame; camera
-moves may come later as polish.
+moves may come later as polish. The film opens on a closed curtain carrying
+S0's title, `/setup-project` lifts it in S0a, and it falls again after the
+bow at the end (story extension 5).
+
+**File zoom** (story extension 5). Where a file is where the work happens,
+it grows out of its shelf box into a large overlay over the shelf, the bots
+still visible above, fills line by line as the bots hand in their work, and
+shrinks back into its box at the scene's end. It is an overlay, not a camera
+move. Used for `story.md` filling with the grill answers (S3), `review.md`
+filling with the plan review (S8), `code-review.md` in the climax (S10: the
+journal row, one row per finding as each reviewer hands in a card, a status
+flipping from `open` to `resolved` when the fix lands) and the ending's
+mirror wink into the README and its GIF. Its content comes from the values
+file, like every drawn value.
+
+**Pace** (story extension 5). Slow enough to follow every move: about 1.5×
+the animatic's durations as a start (~4 min), settled at the video verdict
+(12); the film may be longer.
 
 **Scene file.** One committed data file is the single source of the film's
 structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
@@ -145,7 +163,9 @@ stretching a scene is an edit to this file only. GIF durations, "dropped"
 and GIF wording are added by 13, once the video is settled.
 
 **Values data file** (03, approach C). About 20 real values (ticket titles,
-per-axis finding counts, review rounds, S0a's setup answers from issue #1)
+per-axis finding counts, review rounds, S0a's setup answers from issue #1,
+and the file-zoom content: the grill answers, the plan review's and the
+climax's journal and finding rows as short paraphrases)
 in one small committed file, each with `source: plan` or `source: logs` and
 an `as_of` date. The render never reads `.stories/` logs, and draws from
 nothing but the scene and values files; only the scrub check reads git
@@ -206,15 +226,19 @@ card (rule 3): the contact address `watchdog@botrefugium.com`, and this
 repo's URL, held in the values file (so frames stay
 identical), checked at render time to equal the `origin` remote's URL, and
 allowed only on the video's end card (rule 3); the owner stays forbidden
-everywhere else. Allowed: skill and file names, shortened ticket titles, `#2`,
+everywhere else. Finding rows inside a file-zoom overlay are exempt from
+the "finding texts" class (story extension 5): short one-line paraphrases
+held in the values file, never verbatim log text; every other class still
+applies to them. Allowed: skill and file names, shortened ticket titles, `#2`,
 model family names, the bare `$ ` prompt. The username and the GitHub owner
 are read at render time by the scrub check alone, from `git config
 user.name` and the `origin` remote's owner, so they never enter the repo;
 drawing never uses them, so frames stay identical on every machine. Tests
 pass a fixture list instead (R11, the user's decision).
 
-**Endings** (03). Video: the mirror wink (README appears, zoom into its
-GIF, whose first frame is S0) and an end card with "numbers as of <date>",
+**Endings** (03). Video: the bow, the mirror wink (README appears, a file
+zoom into its GIF, whose first frame is S0), the curtain falls, and an end
+card with "numbers as of <date>",
 this repo's URL, the contact address for questions
 (`watchdog@botrefugium.com`), the Spleen credit as font, author and licence without a
 URL ("Spleen by Frederic Cambus, BSD-2-Clause"), and the note that the last
@@ -251,7 +275,8 @@ links to it.
 
 ## Out of Scope
 
-- `/deliver` beyond at most a closing title card.
+- `/deliver`: it plays no role in the film, not even a closing card (story
+  extension 5, the user's verdict).
 - Narration, voice-over or music.
 - Embedding on the botrefugium.com website; the LinkedIn posting itself.
 - Separate scenes for each sub-skill (`grilling`, `decision-form`,
