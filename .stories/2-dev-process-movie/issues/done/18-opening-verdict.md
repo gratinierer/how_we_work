@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 17
 
 # 18: Opening verdict: judge the first ~20 seconds, decide how to go on
