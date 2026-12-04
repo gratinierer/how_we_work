@@ -1,0 +1,16 @@
+Label: ready-for-agent
+Blocked by: 06
+
+# 07: Polish S10, the review-code climax, with the HD bot sprites
+
+## What to build
+
+S10 becomes the first polished scene: the three reviewer bots spawn in parallel from the conductor, work, and report back, drawn as the HD pixel-art sprites (spec: "Order of work" step 3, "Look"; 01 answer).
+
+## Acceptance criteria
+
+- [ ] Sprites for every role from 01's HD sheet: conductor, Standards, Spec, Security (police), Implementer, Merger with the shorter, chunkier heads
+- [ ] Sub-agents are half size on dotted lines from the conductor's baton
+- [ ] S10 shows the three reviewers spawning, working and reporting back, with the in-between beats settled in 06
+- [ ] Model badges "Sonnet reviews Opus's code"
+- [ ] The rest of the film still renders with placeholders; tests stay green

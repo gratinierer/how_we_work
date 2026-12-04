@@ -1,0 +1,14 @@
+Label: ready-for-agent
+Blocked by: 07
+
+# 11: Polish S12 and the video ending
+
+## What to build
+
+The video ends with its end card and the mirror wink (spec: "Endings"; 03 answer).
+
+## Acceptance criteria
+
+- [ ] End card: "numbers as of <date>" from the values file, the Spleen credit, and the note that the refresh commit's own review is the one the movie doesn't show
+- [ ] Mirror wink: the README appears and the camera zooms into its GIF, whose first frame is S0
+- [ ] `/deliver` at most as a closing title card

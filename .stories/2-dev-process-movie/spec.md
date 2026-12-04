@@ -1,0 +1,225 @@
+# 2-dev-process-movie: spec
+
+Settled from `story.md` (frame, clarifications and the S0a story extension),
+the `## Answer`s of tickets 01–03, and their artifacts:
+`artifacts/01-look-and-feel-mockup/` (storyboard, layouts, HD bot sheet),
+`artifacts/02-rendering-pipeline-spike/` and
+`artifacts/03-recursion-scripting/script.md`.
+
+## Problem Statement
+
+Many people hear "agentic development" but can't picture what it is: who
+types what, what the agents actually do, where the human still decides, and
+what the process leaves behind. This repo has a concrete, skill-driven
+workflow (`setup-project → start-story → de-risk → to-spec → to-tickets →
+review-story → implement-story → close`), but it only exists as prose in
+`docs/agents/issue-tracker.md` and the skills. An outsider has nothing to
+watch.
+
+Making a movie of it is costly to get right: scene order, pacing and the
+in-between action are only judged well once you can watch them, and
+polishing pixel-art scenes that later get cut or reordered is wasted work.
+
+## Solution
+
+A short movie of this very story's run, told from the human's point of
+view: a terminal on the left where the human types skills and answers at the
+doors, and a workshop on the right where pixel-art bots (the agents and
+sub-agents) do most of the work. It opens with `/setup-project` lifting the
+curtain and bringing the bots to life, and climaxes with three parallel
+`review-code` reviewer bots.
+
+It comes in two cuts from one reproducible source: a detailed video (MP4,
+captions, no audio) first, and a stripped-down looping README GIF derived
+from the settled video afterwards.
+
+The work starts with a rough **animatic**: every scene on the real timeline
+with its caption, placeholder bots and the storyboard's frames, cheap to
+make and to re-render. The user decides the scenes and their orchestration
+on the animatic. Only then are scenes polished one by one, and the film
+stays watchable at every step.
+
+## User Stories
+
+1. As an outsider who heard "agentic development", I want to watch a short movie of a real agentic workflow, so that I can picture what it is.
+2. As an outsider, I want to see the process from the human's seat, so that I understand where a person types, answers and decides.
+3. As an outsider, I want the agents shown as distinct, likeable bot characters, so that I can tell who is doing what without reading code.
+4. As an outsider, I want each bot role to differ by silhouette, not only colour, so that the roles read even on a small screen or for colour-blind viewers.
+5. As an outsider, I want the movie to open with `/setup-project` lifting the curtain on a dark workshop, so that I see that the rules come first and bring the agents to life.
+6. As an outsider, I want to see the files each step leaves behind (`AGENTS.md`, `story.md`, `spec.md`, tickets, review records), so that I see the process is concrete and inspectable.
+7. As an outsider, I want to see sub-agents visibly spawn from the main agent and report back, so that parallel agent work becomes tangible.
+8. As an outsider, I want the climax to show three parallel reviewers (Standards, Spec, Security), so that I see that code is checked from several angles.
+9. As an outsider, I want continuous action between the milestones (agents reading, checking, thinking, handing work on), so that it feels like a movie, not a slideshow.
+10. As an outsider, I want captions instead of audio, so that I can watch muted on LinkedIn or in a talk.
+11. As an outsider, I want bad news shown as it happened (a stopped ticket, a finding waiting for the human), so that I trust the movie is honest.
+12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 800 px, so that I get the idea without leaving the page.
+13. As a README visitor, I want the GIF under "How this repo is built" with alt text, so that it is findable and accessible.
+14. As a reader of `docs/agents/issue-tracker.md`, I want a link from "Story workflow" to the movie, so that the prose and the picture meet.
+15. As the maintainer, I want a rough animatic of the whole film first, so that I can decide scenes, order and timing before anyone polishes a scene.
+16. As the maintainer, I want the scenes defined as data in one file (order, duration, caption, frame, values used), so that reordering, cutting or stretching a scene is a one-line edit.
+17. As the maintainer, I want a fast preview mode (native 400×225, 10 fps, GIF only), so that each check of a change comes back almost instantly.
+18. As the maintainer, I want to render a single scene by name, so that I can iterate on one scene without rendering the film.
+19. As the maintainer, I want a contact sheet with one still per scene, so that I can judge the arc at a glance.
+20. As the maintainer, I want to give a verdict on the animatic before polishing starts, so that the expensive work follows a settled plan.
+21. As the maintainer, I want polished scenes to replace placeholder scenes one at a time, starting with S10 and S0a, so that the best value lands first and the film is always complete.
+22. As the maintainer, I want one command to render every output, so that the movie is reproducible by anyone in the devcontainer.
+23. As the maintainer, I want the render to need no system packages and no browser, so that it runs in the devcontainer as is.
+24. As the maintainer, I want real values (ticket titles, finding counts, review rounds) read from one committed data file, never from live logs, so that a re-render gives the same movie.
+25. As the maintainer, I want values that do not exist yet marked as plan values, so that the movie can be built before the story closes.
+26. As the maintainer, I want one refresh commit after close that swaps plan values for real ones, so that the final movie is honest about this story's own run.
+27. As the maintainer, I want the render to fail on forbidden patterns in the data and captions, so that no username, email, owner, account ID, path, hash or timestamp is ever published.
+28. As the maintainer, I want the GIF's scene cut fixed only after the video is settled, so that I don't maintain two cuts while the film still changes.
+29. As the maintainer, I want the rendered GIF committed and the MP4 left out of git, so that the README embed works and the repo stays small.
+30. As the maintainer, I want the Spleen font credited in the README and on the end card, so that its BSD-2-Clause licence is honoured.
+31. As the maintainer, I want the render's tests to run in `scripts/check`, so that reviews and CI catch a broken movie build.
+32. As a LinkedIn viewer, I want the video at 1600×900, so that it looks sharp in the feed.
+33. As a viewer of the video, I want the ending mirror wink (the README appears, the camera zooms into its GIF), so that the recursion lands.
+34. As a viewer of the GIF, I want the closing file card "Made the way it shows.", so that I get the recursion in the short cut too.
+
+## Implementation Decisions
+
+**Order of work** (this session's decision, on top of 02's video-first
+sequencing):
+
+1. **Animatic.** One render of the whole film from the scene file: each
+   scene shows its storyboard ASCII frame (terminal left, workshop right)
+   drawn with the terminal font on the real timeline, its caption, and
+   placeholder bots (labelled boxes that appear or slide). Ships with the
+   scene file, the preview mode, the scene filter and the contact sheet.
+2. **User verdict on the animatic:** scenes, order, durations, captions and
+   in-between beats are settled on it. The scene file records the outcome.
+3. **Polish scene by scene,** replacing placeholders with the HD pixel-art
+   bots and real motion: S10 (the climax) and S0a first, then the rest.
+   Each polished scene lands in the same film; the film stays complete.
+4. **Video settled,** then the GIF cut is derived from it (02).
+5. **After close:** the refresh commit with real values, one more
+   `/review-code` on it, a re-render, then the README GIF commit (03).
+
+**Scenes.** The storyboard's S0–S12 plus **S0a** between the title card and
+S1 (story extension, answers 2–3): `/setup-project` lifts the curtain on a
+dark workshop of switched-off bots, and each file it writes (`AGENTS.md`,
+`docs/agents/*`, `scripts/check`) lights a bot up. S1's "zzz → wakes up"
+becomes "the main bot looks up, ready". The human taps "y" through the
+setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
+video and 3 s in the GIF (totals ~2:38 and ~58 s). Scene numbers are not
+renumbered.
+
+**Scene file.** One committed data file is the single source of the film's
+structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
+video duration, a GIF duration or "dropped", the caption (video and GIF
+wording), which frame or drawing it uses (animatic frame or polished
+drawer), and which data-file values it shows. Reordering, cutting or
+stretching a scene is an edit to this file only.
+
+**Values data file** (03, approach C). About 20 real values (ticket titles,
+per-axis finding counts, review rounds, S0a's setup answers from issue #1)
+in one small committed file, each with `source: plan` or `source: logs` and
+an `as_of` date. The render never reads `.stories/` logs or git.
+
+**Render command.** One `uv run` command (02): Python, Pillow,
+imageio-ffmpeg, versions pinned in the script header and a script lock file;
+no system packages, no browser. Source in a top-level `movie/` folder,
+replacing the spike. Modes:
+
+- full: MP4 1600×900, h264 yuv420p, 30 fps, animated typing; and the GIF
+  800×450, 10 fps, one exact palette, no dithering, lines appear at once;
+- preview: native 400×225, 10 fps, GIF only;
+- scene filter: render only the named scene(s);
+- contact sheet: one PNG with one still per scene, in scene-file order.
+
+All modes draw at the native 400×225 canvas and upscale by an integer.
+
+**Look** (01). Layout A, split screen; warm off-white background; HD pixel
+bots with one silhouette per role: conductor main agent, Standards, Spec
+(also the `review-story` reviewer), Security as a police bot, Implementer,
+Merger (with the shorter, chunkier heads asked for in 01's verdict).
+Sub-agents are half size on dotted lines from the conductor's baton.
+Keyboard hands only in S1 and S3. Spleen 5×8 and 6×12 bitmap fonts.
+
+**In-between action** (01 addendum). Every phase shows agents working
+between milestones: reading files, running checks, weighing a finding,
+handing work on. The animatic marks these beats as captioned placeholders;
+the verdict on the animatic settles them per phase, and the polish tickets
+draw them.
+
+**Recursion and honesty** (03). Scripted beats, real values. S7/S8 values
+are real from the first render; S9–S11 start as plan values. Bad news is
+shown as it happened. Model badges "Sonnet reviews Opus's code" in S8/S10.
+
+**Scrub check** (03). The render fails when the scene file, the data file
+or any caption contains a forbidden pattern: usernames, emails, the GitHub
+owner, account IDs or ARNs, absolute paths, commit hashes, finding texts,
+timestamps. Allowed: skill and file names, shortened ticket titles, `#2`,
+model family names, a bare shell prompt.
+
+**Endings** (03). Video: the mirror wink (README appears, zoom into its
+GIF, whose first frame is S0) and an end card with "numbers as of <date>",
+the Spleen credit, and the note that the refresh commit's own review is the
+one the movie doesn't show. GIF: a file card for the GIF itself, "Made the
+way it shows."
+
+**Outputs.** The GIF is committed (README embed); the MP4 is not committed.
+README gains a "How this repo is built" section with the GIF and alt text,
+and the Spleen credit; `docs/agents/issue-tracker.md`'s "Story workflow"
+links to it.
+
+## Testing Decisions
+
+- **One seam: the render command** (confirmed with the user). Tests run it
+  on a scene file and a values file and check only its outputs; nothing
+  inside the renderer is tested directly, so scenes can move from animatic
+  to polished drawing without touching the tests.
+- What the tests check:
+  - output dimensions per mode (1600×900 MP4, 800×450 GIF, 400×225 preview);
+  - frame count equals the sum of scene durations × fps for the mode;
+  - the scene filter renders only the named scenes;
+  - the contact sheet holds one tile per scene, in scene-file order;
+  - the GIF stays within 60 s and 8 MB;
+  - the scrub check fails the render on each forbidden pattern class and
+    passes on the allowed ones;
+  - a render from the same inputs gives identical frames (reproducibility).
+- Tests use small fixture scene files (two or three short scenes) so they
+  run in seconds; one test renders the real scene file in preview mode.
+- `scripts/check` runs the tests, quiet on success.
+- Prior art: none in this repo yet. The 02 spike (`proto/2-02-rendering-pipeline`)
+  shows the render and measurement approach.
+
+## Out of Scope
+
+- `/deliver` beyond at most a closing title card.
+- Narration, voice-over or music.
+- Embedding on the botrefugium.com website; the LinkedIn posting itself.
+- Separate scenes for each sub-skill (`grilling`, `decision-form`,
+  `address-*` loops).
+- Reading live logs or git at render time.
+- A browser or HTML/SVG capture pipeline.
+- Committing the MP4.
+
+## Further Notes
+
+Frame impact carried from the closed uncertainty tickets:
+
+- **01 (look and feel):** In gains "continuous action between the storyboard
+  milestones: agents shown working, checking and thinking"; the spec must
+  define these in-between beats per phase, and the video length (~2:28) and
+  GIF budget are re-checked against them (the 02 spike allows ~3× its S10
+  motion within 8 MB).
+- **02 (rendering pipeline):** the README GIF becomes a second phase derived
+  from the settled video, not a co-equal cut built alongside it; the spec
+  orders the work video-first and fixes the GIF's scene cut only after the
+  video is settled.
+- **03 (recursion scripting):** In gains the post-close refresh commit and
+  its extra `/review-code`, and the render-time scrub check.
+
+Other notes:
+
+- The in-between beats per phase are defined on the animatic, not in this
+  spec: that is the point of building it first (01's frame impact is met by
+  the animatic verdict). Runtimes ~2:38 / ~58 s are re-checked there.
+- The scope was written in sfa and still names its README section and
+  `issue-tracker.md` link; how_we_work has no `README.md` yet, so the ticket
+  that embeds the GIF creates the README with the "How this repo is built"
+  section.
+- Open choices left by 02: Python is unpinned (`uv python pin` if output
+  must match byte for byte); GIF at 10 fps stays unless the animatic shows a
+  need for 12.
