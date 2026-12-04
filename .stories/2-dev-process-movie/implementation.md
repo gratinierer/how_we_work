@@ -8,3 +8,4 @@
 - 2026-12-05T14:15Z run started at 81fd545a9c855ee68aaa8fec2641e56ca633262b
 - 2026-12-05T15:45Z run started at d92ac3ca34cdbaa26b2d8a67df34cf46cabc6d01
 - 2026-12-05T17:00Z run started at 7a5f56c766f8f350e08d73acb041af028d891306 (the user's go-ahead: story review marked done at their risk, then the 26 verdict)
+- 2026-12-04T21:20Z run started at 8bf988f99d131f99fe24b647d3e550bd4f316b32 (baseline: reused green check at dcbc997, the user's choice)
