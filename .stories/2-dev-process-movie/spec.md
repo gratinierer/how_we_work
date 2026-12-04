@@ -168,8 +168,11 @@ draw them.
 are real from the first render; S9–S11 start as plan values. Bad news is
 shown as it happened. Model badges "Sonnet reviews Opus's code" in S8/S10.
 
-**Scrub check** (03). The render fails when the scene file, the data file
-or any caption contains a forbidden pattern: usernames, emails, the GitHub
+**Scrub check** (03). Before any frame, GIF or MP4 is written, the render
+scans every string it will draw, whatever its source (scene file, values
+file, storyboard frames, code-held cards such as the end card, the file
+card and the mirror-wink README text), and fails, writing nothing, when one
+contains a forbidden pattern (rule 4): usernames, emails, the GitHub
 owner, account IDs or ARNs, hostnames and URLs, absolute paths, commit
 hashes, finding texts, timestamps (rules 3 and 4). One exact string is
 exempt: this repo's URL, held in the values file (so frames stay
