@@ -155,3 +155,13 @@ Grill rounds (recommendation → answer):
    the terminal, below)? → **Yes.**
 8. Record it as a story extension, update spec, tickets 04, 07, 13 and issue
    #2, then re-review the story? → **Yes.**
+
+**Story extension 3: contact address** (2026-12-04, before implementation):
+
+> add watchdog@botrefugium.com as contanct for any questions in the end
+
+Confirmed by the user, including the change to rule 3: the video's end card
+shows `watchdog@botrefugium.com` as the contact for questions. Rule 3 of
+`SECURITY_RULES.md` now allows exactly that address on the end card and in
+the values file that feeds it; the scrub check exempts it there and nowhere
+else. Not on the GIF or in the README.

@@ -177,8 +177,10 @@ file, storyboard frames, code-held cards such as the end card, the file
 card and the mirror-wink README text), and fails, writing nothing, when one
 contains a forbidden pattern (rule 4): usernames, emails, the GitHub
 owner, account IDs or ARNs, hostnames and URLs, absolute paths, commit
-hashes, finding texts, timestamps (rules 3 and 4). One exact string is
-exempt: this repo's URL, held in the values file (so frames stay
+hashes, finding texts, timestamps (rules 3 and 4). Two exact strings are
+exempt, both held in the values file and allowed only on the video's end
+card (rule 3): the contact address `watchdog@botrefugium.com`, and this
+repo's URL, held in the values file (so frames stay
 identical), checked at render time to equal the `origin` remote's URL, and
 allowed only on the video's end card (rule 3); the owner stays forbidden
 everywhere else. Allowed: skill and file names, shortened ticket titles, `#2`,
@@ -190,7 +192,8 @@ pass a fixture list instead (R11, the user's decision).
 
 **Endings** (03). Video: the mirror wink (README appears, zoom into its
 GIF, whose first frame is S0) and an end card with "numbers as of <date>",
-this repo's URL, the Spleen credit as font, author and licence without a
+this repo's URL, the contact address for questions
+(`watchdog@botrefugium.com`), the Spleen credit as font, author and licence without a
 URL ("Spleen by Frederic Cambus, BSD-2-Clause"), and the note that the last
 run's review (tickets 13–15,
 the refresh commit included) is the one the movie doesn't show. GIF: a file card for the GIF itself, "Made the
