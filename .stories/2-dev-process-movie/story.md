@@ -410,3 +410,12 @@ Grill round (recommendation → answer):
    checkpoint).** The dialogue terminal, chapter banner, title opening and
    nicknames stand ("looks fine now").
 
+**Story extension 11: the fifth opening verdict** (2026-12-05, the user's
+verdict on ticket 25's reworked flow, closing 26):
+
+> opening is fine
+
+No changes: the real-flow exchanges, the human's answers, the two terminal
+fonts and the carried badge stand. The polish goes on with S10 (07) and
+the rest (09, 10, 11), as spec "Order of work" step 3 says.
+
