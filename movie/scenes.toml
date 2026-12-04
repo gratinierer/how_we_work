@@ -93,7 +93,7 @@ beats = []
 
 [[scene]]
 id = "S1"
-video = 36
+video = 27
 drawing = "polished"
 chapter = "Chapter 1 · An idea"
 caption = "A human has an idea and starts a story with one command."
@@ -112,7 +112,7 @@ beats = ["reading the idea", "opening the story"]
 
 [[scene]]
 id = "S2"
-video = 30
+video = 21
 drawing = "polished"
 chapter = "Chapter 2 · Agreeing on the scope"
 caption = "Claude drafts what is in and what is out. The human corrects it."
@@ -132,7 +132,7 @@ beats = ["reading the idea", "drafting the frame"]
 
 [[scene]]
 id = "S3"
-video = 48
+video = 61
 drawing = "polished"
 chapter = "Chapter 3 · The grilling"
 caption = "Claude asks one question at a time. Every answer goes into story.md."
@@ -166,7 +166,7 @@ beats = ["weighing an answer", "writing story.md"]
 
 [[scene]]
 id = "S4"
-video = 42
+video = 47
 drawing = "polished"
 chapter = "Chapter 4 · Scouting the risks"
 caption = "One sub-agent per open question tries it out, side by side."

@@ -661,9 +661,7 @@ def plan(scene, prev, active, half, line_kinds):
         zoomed["line"] = line_of(layout(keep, zoom, scene["id"]), zoom)
         crew, base = [("main", 0, ZOOM, [(scene["home"], None)], [(zoomed, "grow", 0, 0)])], ZOOM
     if zoom and not calls:  # the conductor writes the zoom's other rows itself, one by one
-        pen = (scene["home"][0] - 60, scene["home"][1])
-        crew += [("main", 0, leg, [(pen, CHIPS["answer"]), (scene["home"], None)], [(row, 1, 0, 1)])
-                 for row in zoomed["rows"][1:]]
+        crew += [("main", 0, READ, [(scene["home"], CHIPS["answer"])], [(row, 1, 0, 1)]) for row in zoomed["rows"][1:]]
     for k, c in enumerate(calls):
         beside = (scene["home"][0] + (-40 if calls[c][0] < scene["home"][0] else 40), scene["home"][1])
         called, report = base + k * (walk + leg), base + len(calls) * (walk + leg) + WORK + k * (leg + READ)
