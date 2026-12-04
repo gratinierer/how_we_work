@@ -96,10 +96,12 @@ sequencing):
    bots and real motion: S10 (the climax) and S0a first, then the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
-5. **Last ticket:** once every other ticket is done, the refresh commit
-   with real values, one more `/review-code` on it, a re-render, then the
-   README GIF commit (03, moved from "after close" to the story's last
-   ticket by the user).
+5. **Last ticket (15),** in the last `implement-story` run (13–15), after
+   every other ticket is merged: the refresh commit with real values, a
+   re-render and the README GIF commit, all inside the ticket; that run's
+   `/review-code` then covers it. A review fix that changes the scene or
+   values file re-renders and re-commits the GIF in the same fix commit
+   (03, moved from "after close" to the story's last ticket by the user).
 
 **Scenes.** The storyboard's S0–S12 plus **S0a** between the title card and
 S1 (story extension, answers 2–3): `/setup-project` lifts the curtain on a
