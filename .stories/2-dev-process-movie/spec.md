@@ -131,8 +131,11 @@ nothing but the scene and values files; only the scrub check reads git
 (the username and owner, see "Scrub check").
 
 **Render command.** One `uv run` command (02): Python, Pillow,
-imageio-ffmpeg, versions pinned in the script header and a script lock file;
-no system packages, no browser. Source in a top-level `movie/` folder,
+imageio-ffmpeg, versions pinned in the script header and a committed script
+lock file that records hashes, installed only from it (`uv run --locked`);
+Python pinned to `==3.14.*` (the devcontainer's interpreter), with no
+interpreter download (`--no-python-downloads`): a missing 3.14 fails with a
+clear message (rules 6 and 8). No system packages, no browser. Source in a top-level `movie/` folder,
 starting from the spike's code (render script, sprites, fonts, lock file),
 which lives only on the local branch `proto/2-02-rendering-pipeline`, not on
 the story branch. Modes:
@@ -255,6 +258,5 @@ Other notes:
   `issue-tracker.md` link; how_we_work has no `README.md` yet, so the ticket
   that embeds the GIF creates the README with the "How this repo is built"
   section.
-- Open choices left by 02: Python is unpinned (`uv python pin` if output
-  must match byte for byte); GIF at 10 fps stays unless the animatic shows a
+- Open choice left by 02: GIF at 10 fps stays unless the animatic shows a
   need for 12.

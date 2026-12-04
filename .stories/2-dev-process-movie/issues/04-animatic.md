@@ -17,4 +17,4 @@ The scene file lists S0, S0a, S1–S12 in order, each with its video duration, G
 - [ ] The render draws only from the scene file and values file, never from `.stories/` or git (only the scrub check of ticket 05 reads the git username and owner)
 - [ ] Tests drive only the render command: dimensions per mode, frame count = sum of durations × fps, scene filter, contact-sheet tiles, identical frames on a re-render; small fixture scene files keep them fast, plus one preview render of the real scene file
 - [ ] `scripts/check` runs the tests and stays quiet on success
-- [ ] Dependencies pinned in the script header and a script lock file; no system packages, no browser
+- [ ] Dependencies pinned in the script header and a committed script lock file with hashes, installed only from it (`uv run --locked`); Python pinned to `==3.14.*` with no interpreter download (`--no-python-downloads`), failing clearly without it; no system packages, no browser (rules 6 and 8)
