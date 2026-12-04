@@ -102,7 +102,9 @@ sequencing):
    extension 6), which decides how the rest goes on; by that verdict the
    opening is reworked (19: finer canvas, file tree, terminal colours, cast
    entrances, half speed, the new title) and checked again (20, story
-   extension 7); then S10 (the climax) and the rest.
+   extension 7), then reworked once more (21: banner on top, isometric
+   stage, the cast credits on the curtain, one active half at a time) and
+   checked again (22, story extension 8); then S10 (the climax) and the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
 5. **Last ticket (15),** in the last `implement-story` run (13–15), after
@@ -115,7 +117,9 @@ sequencing):
 **Scenes.** The storyboard's S0–S12 plus **S0a** between the title card and
 S1 (story extension, answers 2–3): `/setup-project` lifts the curtain on a
 dark workshop of switched-off bots, and each file it writes (`AGENTS.md`,
-`docs/agents/*`, `scripts/check`) lights a bot up. S1's "zzz → wakes up"
+`docs/agents/*`, `scripts/check`) lights a bot up; by story extension 8
+the cast is introduced on the curtain instead, and the files go into the
+tree. S1's "zzz → wakes up"
 becomes "the main bot looks up, ready", and S1 doesn't type `$ claude` again:
 the session started in S0a (story extension 5). The human taps "y" through the
 setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
@@ -139,7 +143,11 @@ works on it and hands it on (files, tickets, findings, report cards, and
 what the human types, taken from the terminal); nothing appears on the set
 or slides in by itself. The camera is fixed on the one set that fits the frame; camera
 moves may come later as polish. The film opens on a closed curtain carrying
-S0's title, `/setup-project` lifts it in S0a, and it falls again after the
+S0's title; the whole cast, the conductor included, introduces itself in
+front of it one by one, full size, each with a card saying who it is and
+what its work is, like a classic film's "starring" credits (story
+extension 8); the curtain lifts on an empty stage, the conductor walks on,
+and `/setup-project` runs in S0a; and it falls again after the
 bow at the end (story extension 5). The curtain's title, and the film's
 claim, is "How to get your work done with agents" (story extension 7).
 
@@ -149,7 +157,13 @@ one-line role shown each time it enters (Main, the conductor, runs the
 skills; Standards checks the code against the house rules; Spec checks it
 does what was asked; Security is the police bot; Implementer writes the
 code, one ticket at a time; Merger brings finished work home), and it walks
-off when its work is done. The conductor stays on stage all film.
+off when its work is done. The conductor stays on stage all film, from
+the moment it walks on after the curtain lifts (story extension 8).
+
+**One active half** (story extension 8). Things never happen on the stage
+and in the terminal at once: at any moment one half is active and the
+other is greyed out, at about a third of its brightness. On every switch
+the newly active half waits 0.5 s before anything moves in it.
 
 **File tree** (story extension 7). The files on the set are a growing file
 tree, drawn like the `tree` command's output, not a shelf of boxes: bots
@@ -175,7 +189,8 @@ file, like every drawn value.
 
 **Pace** (story extensions 5 and 7). Slow enough to follow every move:
 every walk, carry and line of typing at half the speed of ticket 17's
-opening, scenes stretched to fit, the film about 7–8 min, settled at the
+opening, scenes stretched to fit, plus the 0.5 s pause at each switch of
+the active half (story extension 8), the film about 8 min, settled at the
 video verdict (12); the film may be longer.
 
 **Scene file.** One committed data file is the single source of the film's
@@ -220,11 +235,12 @@ extension 2; finer pixel art by story extension 7, replacing 216×270) and
 upscale by an integer: ×2 for the video, ×1 for the GIF.
 
 **Look** (01, layout changed by story extension 2). One portrait 4:5
-layout for every cut, stacked top to bottom: the workshop, a caption band
-and the terminal, in the proportions of the first split (140/26/104 of
-270), at 540×675 (story extension 7); larger bitmap fonts keep the caption
-and the terminal legible on a phone. This replaces 01's layout A. Warm off-white
-background; HD pixel
+layout for every cut, stacked top to bottom: the caption band, the
+workshop and the terminal (banner on top by story extension 8), in the
+proportions of the first split (26/140/104 of 270), at 540×675 (story
+extension 7); larger bitmap fonts keep the caption
+and the terminal legible on a phone. This replaces 01's layout A. The stage is a light isometric floor, a
+30° grid (mock-up H, story extension 8), not the warm off-white; HD pixel
 bots with one silhouette per role: conductor main agent, Standards, Spec
 (also the `review-story` reviewer), Security as a police bot, Implementer,
 Merger (with the shorter, chunkier heads asked for in 01's verdict).

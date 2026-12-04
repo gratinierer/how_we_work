@@ -313,3 +313,30 @@ Grill round (recommendation → answer):
    README section heading? → **Yes.**
 7. Ticket 19 reworks the opening with all of the above, then another opening
    checkpoint (20) before S10 and the rest? → **Yes.**
+
+**Story extension 8: the second opening verdict** (2026-12-05, the user's
+verdict on ticket 19's reworked opening, closing 20):
+
+> improve
+> * we have the stage up, the banner in the middle und the terminal bottom, put banner to top, and make backgoundcolour different on stage mybe let it look little technical. make some propostions in artifact
+> * we have to inroduce the agents on the curtain, every agents itroduces it self: who am I? whats my work? like the classic starring in old movies. the stage is empty, when curtain goes up
+> * it is hard to concetrate, when thigs happen in terminal and on stage, we have to "grey" out the incactive part. never simultanious things happen, it's always in one of them. if terminal or stage gets active, delay 0,5 sec, before action starts
+
+Grill round (recommendation → answer):
+
+1. Which technical stage background, from nine mock-ups (blueprint,
+   control room, graph paper, circuit board, oscilloscope, server rack,
+   isometric floor, registration marks, night shift)? → **"let's try it
+   with h"**: the isometric floor, a light floor with a 30° grid (H).
+2. The whole cast, the conductor included, introduces itself on the
+   closed curtain before it lifts, one card each, full size: who it is
+   and what its work is, like a classic film's "starring" credits; the
+   stage is empty when the curtain goes up and the conductor walks on
+   after? → **Yes to all.**
+3. Only one half is active at a time: the inactive half (stage or
+   terminal) is greyed out at about a third of its brightness; on each
+   switch the newly active half waits 0.5 s before anything moves; the
+   film grows by roughly 15–20 s? → **Yes.**
+4. Ticket 21 reworks the opening with all of the above, then another
+   opening checkpoint (22) before S10 and the rest? → recorded as the
+   same path as extension 7's, by the user's go-ahead to "try it".
