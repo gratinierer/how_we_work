@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 18
 
 # 19: Rework the opening: finer canvas, file tree, colours, cast entrances, half speed
