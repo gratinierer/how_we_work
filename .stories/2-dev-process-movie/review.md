@@ -22,6 +22,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T16:50Z | walkthrough | e904e492dc | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-04T17:20Z | walkthrough | 8592ea1798 | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-04T17:40Z | review | 59988d1d42 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 6 new (3 advisory), 0 resolved, 3 open | full: `full` keyword; covers story extension 2 (mobile first) and the R8 fix; closure audit: R8 holds; advisories R5–R7, R9 re-checked, still advisory; auto round 1; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR |
+| 2026-12-04T17:55Z | walkthrough | 44b223f8ba | claude-opus-5-5 (auto) | 0 new, 2 resolved, 1 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
