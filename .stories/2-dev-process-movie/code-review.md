@@ -35,6 +35,8 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-05T15:00Z | code-review | 23 @ b50827a..ccd632f | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5) | 6 new: 4 standards, 2 spec, 0 security (6 advisory) | reviewers same family as author and orchestrator (weaker independence); auto round 1, stop clean |
 | 2026-12-05T15:00Z | check | @ ccd632f | scripts/check | — | green (caller baseline from implement-story at 81fd545) |
 | 2026-12-05T15:00Z | check | @ ccd632f | scripts/check | — | loop end check: skipped: fresh green at 81fd545, 0 reviews since, code changed since (6 files) |
+| 2026-12-05T16:10Z | code-review | 25 @ ccd632f..dcbc997 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5) | 6 new: 3 standards, 3 spec, 0 security (5 advisory) | reviewers same family as author and orchestrator (weaker independence); auto round 1 |
+| 2026-12-05T16:10Z | check | @ dcbc997 | scripts/check | — | green (caller baseline from implement-story at 958a5aa) |
 
 ## Findings
 
@@ -83,3 +85,9 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | C41 | advisory | standards | 23, movie/render.py (draw_terminal) | An over-long line in `draw_terminal` unpacks four unrelated lookups (`lines, starts, line_kinds, clears`). failed test: style only, no cited rule. | 2026-12-05: found. |
 | C42 | advisory | spec | 23, movie/render.py:957 | The terminal clears when the next exchange starts, so a scene's last exchange stays on screen into the next scene, against spec "the terminal clears after each answer". failed test: the spec doesn't say whether a final answer clears at once or when the next exchange begins. | 2026-12-05: found. |
 | C43 | advisory | spec | 23, movie/render.py:77 | The presenter card timing (`PRESENT = 4.0`, `TITLE_FADE = 2.0`, `TITLE = 7.0`, quarter-step fade) is chosen by the implementer. failed test: the spec leaves timing open; it is within the title opening. | 2026-12-05: found. |
+| C44 | open | spec | 25, movie/scenes.toml (S8) | S8 has Claude ask "Which model should review it?" and the human answer with the reviewer, which the reviewer reads as invented: `review-story` "Reviewer independence" picks a different model itself and tells the user (spec "Real flow": "nothing invented"). | 2026-12-05: found. |
+| C45 | advisory | standards | 25, movie/render.py:978 | Possible Repeated Switches: `HFONT if kind in (*HUMAN, "you") else TFONT` repeats the human-line test that line 483 already makes as `"you" if kind in HUMAN else "claude"`. failed test: no cited rule and no wrong behaviour named. | 2026-12-05: found. |
+| C46 | advisory | standards | 25, movie/render.py:978 | A ~116-column line, like many in the file. failed test: no cited rule; consistent with the file. | 2026-12-05: found. |
+| C47 | advisory | standards | 25, movie/render.py:492 | `typed()` packs the skill and answer cases into one conditional (`line[2:].split()[0] if line.startswith("> /") else line[2:].strip()[:12]`). failed test: no cited rule and no input found that gives a wrong chip. | 2026-12-05: found. |
+| C48 | advisory | spec | 25, movie/scenes.toml (S9) | S9 has Claude ask "Which model should review the code?"; `implement-story` step 2 settles the reviewers' model up front but doesn't say it asks the human. failed test: the skill text doesn't contradict it. | 2026-12-05: found. |
+| C49 | advisory | spec | 25, movie/scenes.toml (S6) | S6's "to-spec is done. Next: /to-spec 2" is not a verbatim skill line. failed test: it follows the real Next offer; nothing to cite against it. | 2026-12-05: found. |
