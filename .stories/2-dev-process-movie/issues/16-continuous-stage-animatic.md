@@ -1,0 +1,20 @@
+Label: ready-for-agent
+Blocked by: 04, 05
+
+# 16: Continuous-stage animatic: one take, bots enter and leave
+
+## What to build
+
+The animatic becomes one continuous take on one stage, still with placeholder boxes, so the user can judge the film as a movie (spec: "One stage", "Scene file", "Order of work" step 1; story extension 4). No frame ever cuts: the workshop stays on screen, bots walk in and out through the wings, props pile up on the set, captions cross over, and the shell scrolls on.
+
+## Acceptance criteria
+
+- [ ] Each scene in the scene file states its end state: the cast on stage and the props on the set; GIF durations, "dropped" and GIF wording are gone from it
+- [ ] The render animates the change from one scene's end state to the next at the start of the next scene: sub-agent boxes walk in from the wings and off again, props appear on the set; no frame is a hard cut
+- [ ] The conductor box stays on stage all film; sub-agent boxes stay on their dotted line to it while they work
+- [ ] Captions fade or type over the previous one in the caption band
+- [ ] The terminal is one shell session that scrolls on across scenes and is never cleared
+- [ ] The camera is fixed on the one set
+- [ ] The full render makes the MP4 only; `--preview`, `--scene` and `--contact-sheet` keep working, and the scrub check still runs before anything is written
+- [ ] Reordering two scenes in the scene file is a one-line edit and still renders without a cut
+- [ ] Tests through the render command: no two consecutive frames at a scene boundary differ in more than the changing parts (no full-frame cut), frame counts, scene filter, contact sheet, scrub check; `scripts/check` green

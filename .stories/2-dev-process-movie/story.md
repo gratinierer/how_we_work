@@ -165,3 +165,36 @@ shows `watchdog@botrefugium.com` as the contact for questions. Rule 3 of
 `SECURITY_RULES.md` now allows exactly that address on the end card and in
 the values file that feeds it; the scrub check exempts it there and nowhere
 else. Not on the GIF or in the README.
+
+**Story extension 4: one stage, a real movie** (2026-12-04, the user's first
+verdict on the animatic of ticket 04):
+
+> we never shoud hard switch from scene to scene, we have one stage, and
+> everything has to feel like a realy movie - forget that it will become a
+> git later, first we need a great movie, with bots entering and leaving
+> the stage,
+
+Grill round (recommendation → answer):
+
+1. One continuous take: one stage on screen all film, no frame ever cuts; a
+   scene is a stretch of time on that stage, its caption fades or types over
+   the last one, and the terminal is one scrolling shell session, never
+   cleared? → **Yes.**
+2. The conductor stays on stage all film; sub-agents walk in from the wings
+   when spawned, stay on their dotted line while working and walk off when
+   done; files and props stay on the set and pile up; the human is off
+   stage, present only through the terminal? → **Yes.**
+3. A fixed camera on one set that fits the 216×270 frame, no pans or
+   zooms for now; camera moves may come later as polish? → **Yes.**
+4. Each scene in the scene file states who is on stage and which props
+   are on the set at its end; the render animates the change (walk-ins,
+   walk-offs, props appearing) at the start of the next scene, so
+   reordering stays a one-line edit? → **Yes.**
+5. The README GIF waits: GIF durations and GIF captions leave the scene
+   file and the full render makes the MP4 only, until the video is settled
+   (12) and 13 derives the GIF; the `--preview` GIF stays as a quick-look
+   tool? → **Yes.**
+6. A new ticket 16 reworks the animatic into this continuous stage, still
+   with placeholder boxes; 06 stays open for the full verdict (order,
+   durations, captions, which scenes stay, S0a) on its render, and 07–11
+   wait for it? → **Yes.**

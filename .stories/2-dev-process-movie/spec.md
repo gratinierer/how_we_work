@@ -90,6 +90,8 @@ sequencing):
    drawn with the terminal font on the real timeline, its caption, and
    placeholder bots (labelled boxes that appear or slide). Ships with the
    scene file, the preview mode, the scene filter and the contact sheet.
+   Then (story extension 4) the animatic is reworked into one continuous
+   take on one stage (ticket 16), and the verdict is given on that.
 2. **User verdict on the animatic:** scenes, order, durations, captions and
    in-between beats are settled on it. The scene file records the outcome.
 3. **Polish scene by scene,** replacing placeholders with the HD pixel-art
@@ -116,12 +118,25 @@ animatic verdict settles them. The terminal prompt in every scene is the
 bare `$ `, replacing the storyboard's `sfa $` (the old repo; short for the
 terminal's ~43 columns).
 
+**One stage** (story extension 4). The film is one continuous take on one
+set, never cut. A scene is a stretch of time on that stage: its caption
+fades or types over the previous one, and the terminal is one shell session
+that scrolls on and is never cleared. The conductor stays on stage all film;
+sub-agents walk in from the wings when spawned, stay on their dotted line
+while they work and walk off when done; files and props stay on the set and
+pile up as the story grows; the human is off stage, present only through
+the terminal. The camera is fixed on the one set that fits the frame; camera
+moves may come later as polish.
+
 **Scene file.** One committed data file is the single source of the film's
 structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
-video duration, a GIF duration or "dropped", the caption (video and GIF
-wording), which frame or drawing it uses (animatic frame or polished
-drawer), and which data-file values it shows. Reordering, cutting or
-stretching a scene is an edit to this file only.
+video duration, the caption, the cast on stage and the props on the set at
+the scene's end, which drawing it uses (animatic or polished drawer), and
+which data-file values it shows. The render animates the change from one
+scene's end state to the next (walk-ins, walk-offs, props appearing) at the
+start of the next scene (story extension 4). Reordering, cutting or
+stretching a scene is an edit to this file only. GIF durations, "dropped"
+and GIF wording are added by 13, once the video is settled.
 
 **Values data file** (03, approach C). About 20 real values (ticket titles,
 per-axis finding counts, review rounds, S0a's setup answers from issue #1)
@@ -140,8 +155,10 @@ starting from the spike's code (render script, sprites, fonts, lock file),
 which lives only on the local branch `proto/2-02-rendering-pipeline`, not on
 the story branch. Modes:
 
-- full: MP4 1080×1350, h264 yuv420p, 30 fps, animated typing; and the GIF
-  648×810, 10 fps, one exact palette, no dithering, lines appear at once;
+- full: MP4 1080×1350, h264 yuv420p, 30 fps, animated typing; from 13 on
+  also the GIF 648×810, 10 fps, one exact palette, no dithering, lines
+  appear at once (until then the full render makes the MP4 only, story
+  extension 4);
 - preview: native 216×270, 10 fps, GIF only;
 - scene filter: render only the named scene(s);
 - contact sheet: one PNG with one still per scene, in scene-file order.
@@ -211,7 +228,8 @@ links to it.
   inside the renderer is tested directly, so scenes can move from animatic
   to polished drawing without touching the tests.
 - What the tests check:
-  - output dimensions per mode (1080×1350 MP4, 648×810 GIF, 216×270 preview);
+  - output dimensions per mode (1080×1350 MP4, 216×270 preview, and from 13
+    on the 648×810 GIF);
   - frame count equals the sum of scene durations × fps for the mode;
   - the scene filter renders only the named scenes;
   - the contact sheet holds one tile per scene, in scene-file order;

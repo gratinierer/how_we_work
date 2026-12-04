@@ -10,8 +10,8 @@ S10 becomes the first polished scene: the three reviewer bots spawn in parallel 
 ## Acceptance criteria
 
 - [ ] Sprites for every role from 01's HD sheet: conductor, Standards, Spec, Security (police), Implementer, Merger with the shorter, chunkier heads
-- [ ] Sub-agents are half size on dotted lines from the conductor's baton
+- [ ] Sub-agents are half size on dotted lines from the conductor's baton, and walk in from the wings and off again (story extension 4)
 - [ ] The conductor and the three reviewers fit side by side across the 216 px workshop band of the portrait frame
-- [ ] S10 shows the three reviewers spawning, working and reporting back, with the in-between beats settled in 06
+- [ ] S10 shows, on the one stage without a cut, the three reviewers spawning, working and reporting back, with the in-between beats settled in 06
 - [ ] Model badges "Sonnet reviews Opus's code"
 - [ ] The rest of the film still renders with placeholders; tests stay green
