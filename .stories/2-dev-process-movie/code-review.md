@@ -37,6 +37,8 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-05T15:00Z | check | @ ccd632f | scripts/check | — | loop end check: skipped: fresh green at 81fd545, 0 reviews since, code changed since (6 files) |
 | 2026-12-05T16:10Z | code-review | 25 @ ccd632f..dcbc997 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5) | 6 new: 3 standards, 3 spec, 0 security (5 advisory) | reviewers same family as author and orchestrator (weaker independence); auto round 1 |
 | 2026-12-05T16:10Z | check | @ dcbc997 | scripts/check | — | green (caller baseline from implement-story at 958a5aa) |
+| 2026-12-05T16:20Z | walkthrough | @ e8d1ccd | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
+| 2026-12-05T16:20Z | check | @ e8d1ccd | scripts/check | — | loop end check: skipped: fresh green at 958a5aa, 1 reviews since, code changed since (6 files) |
 
 ## Findings
 
