@@ -1,0 +1,94 @@
+# 2-dev-process-movie
+
+Authored: 2026-12-04 by claude-opus-5-5
+
+GitHub issue: [#2](https://github.com/gratinierer/how_we_work/issues/2)
+
+**Goal:** an animated movie of our agentic dev process — a detailed video and
+a README GIF — so people who hear "agentic development" can see what it is.
+
+## Frame
+
+**Reading:** "Agentic development" is a phrase many people hear but can't
+picture. This story produces a short movie showing how this repo actually
+builds software, using its own creation as the plot: from the human's point
+of view, someone types `/start-story` with the idea "visualize our dev
+process", answers the frame and grill questions, gives verdicts and says
+"yes" at the doors. Most of the screen time goes to cute bot characters, the
+agents and sub-agents, working through `de-risk`, `to-spec`, `to-tickets`,
+`review-story`, `implement-story` (one implementer bot per ticket) and the
+three parallel `review-code` reviewer bots. Audience: outsiders — README
+visitors, LinkedIn, talks, colleagues.
+
+**Touches:**
+- FE / BE / infra / data: none
+- security: published assets show only scripted or scrubbed text (no
+  usernames, emails, account IDs or absolute home paths)
+- docs/assets: the video, the GIF, their reproducible source, a README
+  section, a link from `issue-tracker.md`
+
+**In:**
+- A storyboard of this story's own run through `start-story → de-risk →
+  to-spec → to-tickets → review-story → implement-story → close`, filmed from
+  the human's point of view, with the human at four beats: the idea, the
+  frame and grill, a de-risk verdict, and "yes" taps
+- Bot characters for the agents; parallel sub-agents visibly spawn and
+  report back, as the climax
+- Real skill names and the real files each step leaves behind
+- **Detailed cut:** a video (MP4), on-screen captions, no audio
+- **README cut:** a looping GIF, ≤ 60 s, ≤ 8 MB, legible at 800 px wide
+- One reproducible source in the repo that renders both cuts
+- A README embed under "How this repo is built" with alt text, plus a link
+  from "Story workflow" in `docs/agents/issue-tracker.md`
+
+**Out:**
+- `/deliver` (at most a closing title card)
+- Narration, voice-over or music
+- Embedding on the botrefugium.com website; the LinkedIn posting itself
+- Separate scenes for each sub-skill (`grilling`, `decision-form`,
+  `address-*` loops)
+
+**Uncertainties:**
+- Look and feel — what the human's view looks like (terminal on screen,
+  hands, chat) and the bot character design → **mockup** (storyboard stills
+  plus a bot character sheet)
+- Rendering pipeline — what renders both a video and a ≤ 8 MB GIF
+  reproducibly in the devcontainer, where no GIF/video tooling is installed
+  yet → **spike**
+- The recursion problem — the movie shows `implement-story` and
+  `review-code` of this very story, which run while the movie is made:
+  script the late scenes from the plan, or render last and replay the real
+  logs → **freeform** (a scripting decision, settled with the user on the
+  storyboard)
+
+## Clarifications
+
+Framed in-session on 2026-12-04 from the freeform idea:
+
+> I need to visualize our dev process, like we can see in
+> docs/agents/issue-tracker.md in an animated gif. the background: many
+> people hear "agentic development" but can't imagine, what this exactly is.
+> I want to show that. concrete with our skills. the interaction of a human
+> starting with /start-story and being involved with the steps but mainly
+> the agents and subagents work. It should be like a movie.
+
+**Corrections:** the first draft was accepted with no corrections ("nothing").
+
+**Grill round** (recommendation → answer):
+
+1. Keep `/deliver` Out, at most a closing title card? → **Yes.**
+2. Show four human beats (idea, frame+grill, de-risk verdict, "yes" taps),
+   with agent scenes dominating? → **Partly:** show it from an ego
+   perspective — the human typing — but not completely abstract: the agents
+   should be lovely-looking bots working.
+3. Show parallel sub-agents literally spawning and reporting back, as the
+   climax? → **Yes.**
+4. Cap the GIF at ≤ 60 s and ≤ 8 MB? → **Changed:** make a real, detailed
+   video (e.g. for LinkedIn) plus a stripped-down GIF for the README. The
+   caps apply to the GIF; video and audio-free captions moved In.
+5. Embed in `README.md` under "How this repo is built", link from
+   `issue-tracker.md`'s "Story workflow"? → **Yes.**
+6. Scripted or scrubbed text only, whichever story is used? → **Changed
+   scope:** use this story itself, recursively, as the movie's plot.
+   Scrubbing still applies. This replaced the "real vs fictional story"
+   uncertainty with the recursion-problem one.
