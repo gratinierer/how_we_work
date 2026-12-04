@@ -1,0 +1,47 @@
+# Small fixture film for the render tests: three short scenes.
+
+[[scene]]
+id = "A"
+video = 1
+gif = 1
+caption = "Fixture scene A, with a value: {repo.name}."
+frame = "animatic"
+values = ["repo.name"]
+workshop = """
+   [o_o]      ## story.md
+"""
+terminal = """
+$ claude
+> /start-story "an idea"
+"""
+beats = ["reading files"]
+
+[[scene]]
+id = "B"
+video = 2
+gif = "dropped"
+caption = "Fixture scene B is dropped from the GIF."
+frame = "animatic"
+values = []
+workshop = """
+   [o_o] ..... (R)
+"""
+terminal = """
+> y
+"""
+beats = []
+
+[[scene]]
+id = "C"
+video = 1
+gif = 2
+caption = "Fixture scene C."
+frame = "animatic"
+values = []
+workshop = """
+ (I)   (M)
+"""
+terminal = """
+done
+"""
+beats = ["handing work on", "checking"]
