@@ -5,6 +5,8 @@
 .env.*
 .DS_Store
 *.log
+# Claude Code per-machine settings (permissions, local paths)
+.claude/settings.local.json
 
 ### Python (github/gitignore) ###
 # Byte-compiled / optimized / DLL files
