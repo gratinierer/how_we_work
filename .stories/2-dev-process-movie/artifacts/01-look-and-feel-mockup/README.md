@@ -15,6 +15,9 @@ README GIF versus the detailed video.
 - `storyboard.md`: 13 stills (S0 title to S12 end card), drawn in layout A,
   each with its caption, video duration and GIF fate. Video ~2:28, GIF
   ~55 s.
+- `layouts.svg`: the S10 review-code climax drawn as the real 800 × 450
+  frame in layout A, and as three beats in layout B, with the HD sprites
+  (generated from `bots-pixel-hd.svg`; open it in a browser).
 - `layouts.md`: two layouts for the human's-eye view, A (split screen) and
   B (full-screen terminal, camera zooms into the machine), both sketching
   the S10 `review-code` climax.
