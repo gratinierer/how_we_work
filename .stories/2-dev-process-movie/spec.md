@@ -91,7 +91,9 @@ sequencing):
    placeholder bots (labelled boxes that appear or slide). Ships with the
    scene file, the preview mode, the scene filter and the contact sheet.
    Then (story extension 4) the animatic is reworked into one continuous
-   take on one stage (ticket 16), and the verdict is given on that.
+   take on one stage (ticket 16): each scene's end state (cast and props)
+   replaces its storyboard frame, which stays reference only, and the
+   verdict is given on that.
 2. **User verdict on the animatic:** scenes, order, durations, captions and
    in-between beats are settled on it. The scene file records the outcome.
 3. **Polish scene by scene,** replacing placeholders with the HD pixel-art
