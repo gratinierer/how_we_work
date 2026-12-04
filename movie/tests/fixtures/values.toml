@@ -1,0 +1,4 @@
+[repo]
+source = "logs"
+as_of = 2026-12-04
+name = "fixture_repo"

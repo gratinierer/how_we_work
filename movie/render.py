@@ -1,87 +1,155 @@
+#!/usr/bin/env -S uv run --locked --no-python-downloads --script
 # /// script
-# requires-python = ">=3.11"
+# requires-python = "==3.14.*"
 # dependencies = [
 #     "pillow==12.0.0",
 #     "imageio-ffmpeg==0.6.0",
 # ]
 # ///
-"""PROTOTYPE (story 2, ticket 02 spike) - throwaway, not production.
+"""Render the movie "How this repo is built" from the scene file and the values file.
 
-Renders storyboard scene S10 (review-code climax) as both cuts from one source:
-  out/s10.mp4  detailed cut: typing animation, 30 fps, native x4 (1600x900), h264 yuv420p
-  out/s10.gif  README cut: lines appear at once + blinking cursor, 10 fps, native x2 (800x450)
+Run from the repo root:
+  uv run --locked --no-python-downloads movie/render.py                  # full: out/movie.mp4 + out/movie.gif
+  uv run --locked --no-python-downloads movie/render.py --preview        # out/preview.gif, native size
+  uv run --locked --no-python-downloads movie/render.py --contact-sheet  # out/contact-sheet.png
+  ... --scene S10 [--scene S0a]                                           # only the named scenes, any mode
 
-Run from the repo root:  uv run movie/proto-2-02/render.py
-Frames are drawn at a native 400x225 canvas with Pillow (no antialiasing: pixel sprites
-plus the Spleen 5x8 / 6x12 bitmap fonts), then integer-upscaled with nearest neighbour.
+Every frame is drawn on the native 216x270 canvas (workshop on top, caption band, terminal
+below) with Pillow, no antialiasing, in the Spleen bitmap fonts, then integer-upscaled.
 """
+import argparse
 import math
 import pathlib
-import sys
+import re
 import tempfile
-import time
+import textwrap
+import tomllib
 
 import imageio_ffmpeg
 from PIL import BdfFontFile, Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-import sprites as sp  # noqa: E402  (copied from the 01 mockup's HD sprite generator)
 
-W, H = 400, 225
-SPLIT = 200
-CAP_H = 16
+W, H = 216, 270
+WORKSHOP_H, BAND_H, TERM_H = 140, 26, 104
+BAND_Y = WORKSHOP_H
+TERM_Y = WORKSHOP_H + BAND_H
+CW, LH = 5, 8  # cell width and line height of the 5x8 font
+COLS = W // CW  # 43
+WORKSHOP_ROWS, TERM_ROWS = (WORKSHOP_H - 2) // LH, TERM_H // LH  # 17, 13
+CAP_COLS, CAP_ROWS = W // 6, 2  # 36 columns of the 6x12 font, two lines
+
 BG = (251, 250, 246)
+BAND = (239, 233, 220)
+INK = (43, 43, 58)
+DOT = (122, 122, 138)
 TERM_BG = (43, 43, 58)
 TERM_FG = (243, 238, 226)
 TERM_DIM = (150, 150, 168)
-INK = (43, 43, 58)
-DOT = (122, 122, 138)
-AXIS = {"Standards": (74, 144, 226), "Spec": (61, 187, 122), "Security": (243, 156, 52)}
+WHITE = (255, 255, 255)
+BOTS = {  # storyboard token: (label, box colour)
+    "[o_o]": ("main", (139, 124, 246)),
+    "(o_o)": ("sub", (122, 122, 138)),
+    "(R)": ("R", (74, 144, 226)),
+    "(I)": ("I", (242, 201, 76)),
+    "(M)": ("M", (229, 127, 168)),
+}
+BOT_RE = re.compile("|".join(re.escape(token) for token in BOTS))
+VALUE_RE = re.compile(r"\{([A-Za-z0-9_.]+)\}")
+
+MODES = {  # fps, upscale, durations and captions used, typing animation
+    "video": dict(fps=30, scale=5, cut="video", typing=True),
+    "gif": dict(fps=10, scale=3, cut="gif", typing=False),
+    "preview": dict(fps=10, scale=1, cut="video", typing=False),
+}
 
 
 # ---------- fonts ----------
 def load_bdf(name):
-    tmp = pathlib.Path(tempfile.mkdtemp())
-    with open(HERE / "fonts" / f"{name}.bdf", "rb") as fp:
-        BdfFontFile.BdfFontFile(fp).save(str(tmp / name))
-    return ImageFont.load(str(tmp / f"{name}.pil"))
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(HERE / "fonts" / f"{name}.bdf", "rb") as fp:
+            BdfFontFile.BdfFontFile(fp).save(f"{tmp}/{name}")
+        return ImageFont.load(f"{tmp}/{name}.pil")
 
 
 FONT = load_bdf("spleen-5x8")
 CAPFONT = load_bdf("spleen-6x12")
-CW, LH = 5, 9  # terminal cell width, line height
 
 
-# ---------- sprites ----------
-def sprite_img(builder, scale):
-    grid, w, h, marks = builder().cropped()
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    px = img.load()
-    for (x, y), k in grid.items():
-        c = sp.color(k)
-        px[x, y] = (int(c[1:3], 16), int(c[3:5], 16), int(c[5:7], 16), 255)
-    img = img.resize((w * scale, h * scale), Image.NEAREST)
-    return img, {k: (x * scale, y * scale) for k, (x, y) in marks.items()}
+# ---------- the scene file and the values file ----------
+def flatten(table, prefix=""):
+    out = {}
+    for key, value in table.items():
+        if isinstance(value, dict):
+            out |= flatten(value, f"{prefix}{key}.")
+        else:
+            out[f"{prefix}{key}"] = value
+    return out
 
 
-CONDUCTOR, CMARKS = sprite_img(sp.conductor, 2)
-KIDS = [("Standards", sprite_img(sp.standards, 1)[0]),
-        ("Spec", sprite_img(sp.spec, 1)[0]),
-        ("Security", sprite_img(sp.police, 1)[0])]
-C_POS = (262, 4)
-TIP = (C_POS[0] + CMARKS["tip"][0], C_POS[1] + CMARKS["tip"][1])
-KID_X = [228, 300, 372]  # centres
-KID_BOTTOM = 160
+def load_values(path):
+    data = tomllib.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    for group, table in data.items():
+        if table.get("source") not in ("plan", "logs") or "as_of" not in table:
+            raise SystemExit(f"{path}: [{group}] needs source = \"plan\" or \"logs\" and an as_of date")
+    return flatten(data)
 
 
-# ---------- timelines (seconds) ----------
-CUTS = {
-    "video": dict(fps=30, scale=4, spawn=3, read=6, report=6, table=7, typing=True),
-    "gif": dict(fps=10, scale=2, spawn=3, read=4, report=4, table=0, typing=False),
-}
+def fill(text, scene, values):
+    """Put the scene's listed values into its text; a value it doesn't list is an error."""
+    def value(match):
+        key = match.group(1)
+        if key not in scene["values"]:
+            raise SystemExit(f"scene {scene['id']}: uses {{{key}}} but does not list it in values")
+        if key not in values:
+            raise SystemExit(f"scene {scene['id']}: value {key} is not in the values file")
+        return str(values[key])
+    return VALUE_RE.sub(value, text)
 
 
+def text_block(scene, field, rows, values):
+    lines = fill(scene.get(field, ""), scene, values).rstrip("\n").splitlines()
+    if len(lines) > rows or any(len(line) > COLS for line in lines):
+        raise SystemExit(f"scene {scene['id']}: {field} must fit {rows} lines of {COLS} columns")
+    return lines
+
+
+def caption_lines(scene, field, values):
+    lines = textwrap.wrap(fill(scene.get(field, ""), scene, values), CAP_COLS)
+    if len(lines) > CAP_ROWS:
+        raise SystemExit(f"scene {scene['id']}: {field} must fit {CAP_ROWS} lines of {CAP_COLS} columns")
+    return lines
+
+
+def load_scenes(path, values, only):
+    scenes = tomllib.loads(pathlib.Path(path).read_text(encoding="utf-8")).get("scene", [])
+    ids = [s["id"] for s in scenes]
+    for name in only or []:
+        if name not in ids:
+            raise SystemExit(f"--scene {name}: no such scene in {path}")
+    out = []
+    for s in scenes:
+        if s.get("frame") != "animatic":
+            raise SystemExit(f"scene {s['id']}: unknown frame {s.get('frame')!r}")
+        if not (isinstance(s["video"], (int, float)) and s["video"] > 0):
+            raise SystemExit(f"scene {s['id']}: video must be a duration in seconds")
+        if s["gif"] != "dropped" and not (isinstance(s["gif"], (int, float)) and s["gif"] > 0):
+            raise SystemExit(f"scene {s['id']}: gif must be a duration in seconds or \"dropped\"")
+        s.setdefault("values", [])
+        beats = [fill(b, s, values) for b in s.get("beats", [])]
+        if any(len(b) + 4 > COLS for b in beats):
+            raise SystemExit(f"scene {s['id']}: a beat must fit {COLS - 4} columns")
+        out.append(dict(
+            id=s["id"], video=s["video"], gif=s["gif"], beats=beats,
+            workshop=text_block(s, "workshop", WORKSHOP_ROWS, values),
+            terminal=text_block(s, "terminal", TERM_ROWS, values),
+            caption={"video": caption_lines(s, "caption", values),
+                     "gif": caption_lines(s, "gif_caption" if "gif_caption" in s else "caption", values)},
+        ))
+    return [s for s in out if not only or s["id"] in only]
+
+
+# ---------- drawing ----------
 def ease(u):
     u = min(max(u, 0.0), 1.0)
     return u * u * (3 - 2 * u)
@@ -98,169 +166,147 @@ def dotted(d, a, b, upto=1.0, step=4):
         d.rectangle([round(x), round(y), round(x) + 1, round(y) + 1], fill=DOT)
 
 
-def card(d, x, y, col, big=False):
-    w, h = (34, 24) if big else (9, 11)
-    d.rectangle([x, y, x + w, y + h], fill=INK)
-    d.rectangle([x + 1, y + 1, x + w - 1, y + h - 1], fill=(255, 255, 255))
-    if big:
-        for i, c in enumerate(AXIS.values()):
-            d.rectangle([x + 3, y + 4 + i * 6, x + 6, y + 7 + i * 6], fill=c)
-            d.rectangle([x + 9, y + 5 + i * 6, x + 30, y + 6 + i * 6], fill=(200, 200, 210))
-    else:
-        d.rectangle([x + 2, y + 2, x + 6, y + 3], fill=col)
-        d.rectangle([x + 2, y + 6, x + 6, y + 6], fill=(200, 200, 210))
-        d.rectangle([x + 2, y + 8, x + 5, y + 8], fill=(200, 200, 210))
+def draw_workshop(d, scene, t, dur):
+    d.rectangle([0, 0, W - 1, WORKSHOP_H - 1], fill=BG)
+    d.text((W - 1 - len(scene["id"]) * CW, 1), scene["id"], font=FONT, fill=DOT)
+    bots = []
+    for row, line in enumerate(scene["workshop"]):
+        y = 2 + row * LH
+        d.text((1, y), BOT_RE.sub(lambda m: " " * len(m.group()), line), font=FONT, fill=INK)
+        bots += [(m.group(), 1 + m.start() * CW, y) for m in BOT_RE.finditer(line)]
+    # Placeholder bots: labelled boxes that appear one after another; sub-agents slide out
+    # of the first main bot on a dotted line.
+    home = next(((x, y) for token, x, y in bots if token == "[o_o]"), None)
+    gap = min(0.4, 0.5 * dur / max(len(bots), 1))
+    for k, (token, x, y) in enumerate(bots):
+        u = (t - k * gap) / 0.6
+        if u < 0:
+            continue
+        if home and token != "[o_o]":
+            dotted(d, home, (x, y), upto=ease(u))
+            x, y = round(lerp(home[0], x, ease(u))), round(lerp(home[1], y, ease(u)))
+        label, colour = BOTS[token]
+        w = len(token) * CW
+        d.rectangle([x, y - 1, x + w - 1, y + LH], fill=colour, outline=INK)
+        d.text((x + (w - len(label) * CW) // 2, y), label, font=FONT, fill=WHITE)
+    if scene["beats"]:  # in-between beats: captioned placeholders, one after another
+        beat = scene["beats"][min(int(t / dur * len(scene["beats"])), len(scene["beats"]) - 1)]
+        text = f"~ {beat} ~"
+        x, y = W - 2 - len(text) * CW, WORKSHOP_H - LH - 2
+        d.rectangle([x - 2, y - 1, W - 1, WORKSHOP_H - 1], fill=BAND)
+        d.text((x, y), text, font=FONT, fill=DOT)
 
 
-# terminal script: (start-second-key, text, typed-by-human)
-def term_lines(c):
-    s, r, p = c["spawn"], c["read"], c["report"]
-    rows = [
-        (0.0, "sfa $ /review-code since main", True),
-        (0.9, "4 commits since main", False),
-        (1.3, "spawning 3 reviewers in parallel", False),
-        (s + 0.2, "  Standards  reading the diff ...", False),
-        (s + 0.5, "  Spec       reading the diff ...", False),
-        (s + 0.8, "  Security   reading the diff ...", False),
-        (s + r + p - 1.2, "", False),
-        (s + r + p - 1.2, "  Axis       Findings", False),
-        (s + r + p - 1.0, "  Standards  1", False),
-        (s + r + p - 0.8, "  Spec       0", False),
-        (s + r + p - 0.6, "  Security   0", False),
-        (s + r + p - 0.2, "wrote .stories/2-.../code-review.md", False),
-    ]
-    return rows
+def draw_band(d, lines):
+    d.rectangle([0, BAND_Y, W - 1, TERM_Y - 1], fill=BAND)
+    for i, line in enumerate(lines):
+        d.text(((W - len(line) * 6) // 2, BAND_Y + 1 + i * 12), line, font=CAPFONT, fill=INK)
 
 
-def draw_terminal(d, t, c):
-    d.rectangle([0, 0, SPLIT - 1, H - CAP_H - 1], fill=TERM_BG)
-    d.rectangle([0, 0, SPLIT - 1, 8], fill=(60, 60, 78))
-    for i, col in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
-        d.rectangle([4 + i * 6, 3, 6 + i * 6, 5], fill=col)
-    y = 12
-    cursor = None
-    for start, text, human in term_lines(c):
+def draw_terminal(d, scene, t, dur, typing):
+    d.rectangle([0, TERM_Y, W - 1, H - 1], fill=TERM_BG)
+    lines = scene["terminal"]
+    step = 0.6 * dur / max(len(lines), 1)
+    cursor = (1, TERM_Y)
+    for i, line in enumerate(lines):
+        start = i * step
         if t < start:
             break
-        shown = text
-        if c["typing"]:
-            rate = 14 if human else 60  # chars per second
-            shown = text[: int((t - start) * rate)]
-        colour = TERM_FG if human or not text.startswith("  ") else TERM_DIM
-        for key, col in AXIS.items():
-            if text.startswith("  " + key):
-                d.rectangle([4, y + 2, 6, y + 5], fill=col)
-        d.text((4, y), shown, font=FONT, fill=colour)
-        cursor = (4 + len(shown) * CW, y)
-        y += LH
-    if cursor and int(t * 2) % 2 == 0:
-        d.rectangle([cursor[0] + 1, cursor[1], cursor[0] + CW - 1, cursor[1] + 7], fill=TERM_FG)
+        human = line.startswith(("> ", "$ "))
+        shown = line[: 2 + int((t - start) * 14)] if typing and human else line
+        y = TERM_Y + i * LH
+        d.text((1, y), shown, font=FONT, fill=TERM_FG if human else TERM_DIM)
+        cursor = (1 + len(shown) * CW, y)
+    if int(t * 2) % 2 == 0 and cursor[0] + CW <= W:
+        d.rectangle([cursor[0], cursor[1], cursor[0] + CW - 2, cursor[1] + LH - 1], fill=TERM_FG)
 
 
-def draw_workshop(img, d, t, c):
-    s, r, p = c["spawn"], c["read"], c["report"]
-    d.rectangle([SPLIT, 0, W - 1, H - CAP_H - 1], fill=BG)
-    d.rectangle([SPLIT, H - CAP_H - 18, W - 1, H - CAP_H - 1], fill=(239, 233, 220))  # floor
-    for i, (name, kid) in enumerate(KIDS):  # spawn lines first, behind the conductor
-        ui = ease((t - i * 0.4) / (s - 0.8))
-        if ui > 0:
-            dotted(d, TIP, (KID_X[i], KID_BOTTOM - kid.height - 3), upto=min(1, ui * 1.3))
-    img.alpha_composite(CONDUCTOR, C_POS)
-    for i, (name, kid) in enumerate(KIDS):
-        ui = ease((t - i * 0.4) / (s - 0.8))
-        if ui <= 0:
-            continue
-        target = (KID_X[i], KID_BOTTOM - kid.height)
-        cx = lerp(TIP[0], target[0], ui)
-        cy = lerp(TIP[1], target[1], ui)
-        bob = 0
-        if s <= t < s + r:  # reading: bob, out of phase
-            bob = -1 if int(t * 4 + i) % 2 else 0
-        img.alpha_composite(kid, (round(cx - kid.width / 2), round(cy) + bob))
-        if ui >= 1:
-            d.text((KID_X[i] - len(name) * 5 // 2, KID_BOTTOM + 3), name, font=FONT, fill=AXIS[name])
-        if s <= t < s + r:  # thinking dots
-            n = int(t * 3 + i) % 4
-            for k in range(n):
-                d.rectangle([KID_X[i] + 10 + k * 3, target[1] - 6, KID_X[i] + 11 + k * 3, target[1] - 5], fill=DOT)
-        # report card flies back to the conductor
-        tr = (t - s - r - i * 0.5) / (p - 2.0)
-        if 0 < tr:
-            fu = ease(tr)
-            sx, sy = KID_X[i], target[1] - 14
-            ex, ey = C_POS[0] - 20, 70
-            x = lerp(sx, ex, fu)
-            y = lerp(sy, ey, fu) - math.sin(fu * math.pi) * 25
-            if fu < 1:
-                card(d, round(x), round(y), AXIS[name])
-    if t >= s:  # the diff page they all read
-        pu = ease((t - s) / 0.6)
-        x0, y0 = 286, round(lerp(96, 92, pu))
-        d.rectangle([x0, y0, x0 + 26, y0 + 20], fill=INK)
-        d.rectangle([x0 + 1, y0 + 1, x0 + 25, y0 + 19], fill=(255, 250, 240))
-        for k in range(5):
-            col = (61, 187, 122) if k % 2 == 0 else (229, 127, 168)
-            d.rectangle([x0 + 3, y0 + 3 + k * 3, x0 + 3 + (6, 18, 12, 20, 9)[k], y0 + 4 + k * 3], fill=col)
-    if t >= s + r + p - 1.4:  # merged report card + the file it writes
-        card(d, C_POS[0] - 40, 60, None, big=True)
-        d.text((SPLIT + 6, H - CAP_H - 13), "## code-review.md", font=FONT, fill=INK)
-
-
-def caption(d, text):
-    d.rectangle([0, H - CAP_H, W - 1, H - 1], fill=(239, 233, 220))
-    d.text(((W - len(text) * 6) // 2, H - CAP_H + 2), text, font=CAPFONT, fill=INK)
-
-
-def frame(t, c):
-    img = Image.new("RGBA", (W, H), BG + (255,))
+def frame(scene, t, mode):
+    m = MODES[mode]
+    dur = scene[m["cut"]]
+    img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    draw_terminal(d, t, c)
-    draw_workshop(img, d, t, c)
-    caption(d, "The climax: three reviewers at once: standards, spec, security.")
-    return img.convert("RGB")
+    draw_workshop(d, scene, t, dur)
+    draw_band(d, scene["caption"][m["cut"]])
+    draw_terminal(d, scene, t, dur, m["typing"])
+    return img
 
 
-def render(cut, out):
-    c = CUTS[cut]
-    dur = c["spawn"] + c["read"] + c["report"] + c["table"]
-    n = round(dur * c["fps"])
-    frames = [frame(i / c["fps"], c) for i in range(n)]
-    size = (W * c["scale"], H * c["scale"])
-    if cut == "gif":
-        # Every colour is exact (no antialiasing), so one shared palette, no dithering.
-        colours = sorted({col for f in frames for _, col in f.getcolors(256 * 256)})
-        assert len(colours) <= 256, len(colours)
-        pal = Image.new("P", (1, 1))
-        pal.putpalette([v for col in colours for v in col] + [0] * (768 - 3 * len(colours)))
-        pframes = [f.quantize(palette=pal, dither=Image.Dither.NONE).resize(size, Image.NEAREST) for f in frames]
-        pframes[0].save(out, save_all=True, append_images=pframes[1:], duration=1000 // c["fps"],
-                        loop=0, optimize=False, disposal=1)
-        print(f"  gif colours: {len(colours)}")
-    else:
-        w = imageio_ffmpeg.write_frames(str(out), size, fps=c["fps"], codec="libx264",
-                                        pix_fmt_out="yuv420p", macro_block_size=1,
-                                        output_params=["-crf", "20", "-preset", "slow", "-tune", "animation"])
-        w.send(None)
-        for f in frames:
-            w.send(f.resize(size, Image.NEAREST).tobytes())
-        w.close()
-    return dur, frames
+def frames(scenes, mode):
+    m = MODES[mode]
+    for scene in scenes:
+        dur = scene[m["cut"]]
+        if dur == "dropped":
+            continue
+        for i in range(round(dur * m["fps"])):
+            yield frame(scene, i / m["fps"], mode)
+
+
+# ---------- outputs ----------
+def write_gif(scenes, mode, out):
+    m = MODES[mode]
+    runs = []  # [native frame, frame count]: identical frames in a row are stored once
+    for f in frames(scenes, mode):
+        if runs and runs[-1][0].tobytes() == f.tobytes():
+            runs[-1][1] += 1
+        else:
+            runs.append([f, 1])
+    # Every colour is exact (no antialiasing), so one shared palette, no dithering.
+    colours = sorted({c for f, _ in runs for _, c in f.getcolors(W * H)})
+    pal = Image.new("P", (1, 1))
+    pal.putpalette([v for c in colours for v in c] + [0] * (768 - 3 * len(colours)))
+    size = (W * m["scale"], H * m["scale"])
+    pframes = [f.quantize(palette=pal, dither=Image.Dither.NONE).resize(size, Image.NEAREST) for f, _ in runs]
+    pframes[0].save(out, save_all=True, append_images=pframes[1:], loop=0, optimize=False, disposal=1,
+                    duration=[n * 1000 // m["fps"] for _, n in runs])
+
+
+def write_mp4(scenes, out):
+    m = MODES["video"]
+    size = (W * m["scale"], H * m["scale"])
+    w = imageio_ffmpeg.write_frames(str(out), size, fps=m["fps"], codec="libx264", pix_fmt_out="yuv420p",
+                                    macro_block_size=1, ffmpeg_log_level="error",
+                                    output_params=["-crf", "20", "-preset", "slow", "-tune", "animation"])
+    w.send(None)
+    for f in frames(scenes, "video"):
+        w.send(f.resize(size, Image.NEAREST).tobytes())
+    w.close()
+
+
+def write_contact_sheet(scenes, out):
+    fps = MODES["preview"]["fps"]
+    cols = min(len(scenes), 7)
+    sheet = Image.new("RGB", (cols * W, math.ceil(len(scenes) / cols) * H), BG)
+    for k, scene in enumerate(scenes):  # each scene's last preview frame, in scene-file order
+        still = frame(scene, (round(scene["video"] * fps) - 1) / fps, "preview")
+        sheet.paste(still, ((k % cols) * W, (k // cols) * H))
+    sheet.save(out)
 
 
 def main():
-    outdir = HERE / "out"
-    outdir.mkdir(exist_ok=True)
-    print(f"ffmpeg: {imageio_ffmpeg.get_ffmpeg_version()} ({imageio_ffmpeg.get_ffmpeg_exe()})")
-    for cut, name in (("video", "s10.mp4"), ("gif", "s10.gif")):
-        t0 = time.perf_counter()
-        dur, frames = render(cut, outdir / name)
-        el = time.perf_counter() - t0
-        kb = (outdir / name).stat().st_size / 1024
-        print(f"{name}: {dur:.0f} s, {len(frames)} frames, {kb:.0f} KB ({kb / dur:.0f} KB/s), render {el:.1f} s")
-        if cut == "gif":  # stills for a legibility check, at GIF scale
-            for sec in (1.5, 6.0, 10.5):
-                f = frames[int(sec * CUTS["gif"]["fps"])].resize((W * 2, H * 2), Image.NEAREST)
-                f.save(outdir / f"still-{sec:04.1f}s.png")
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--scenes", default=HERE / "scenes.toml", help="the scene file")
+    p.add_argument("--values", default=HERE / "values.toml", help="the values file")
+    p.add_argument("--out", default=HERE / "out", help="output folder")
+    p.add_argument("--scene", action="append", metavar="ID", help="render only this scene (repeatable)")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--preview", action="store_true", help="native 216x270 GIF at 10 fps")
+    mode.add_argument("--contact-sheet", action="store_true", help="one still per scene, one PNG")
+    args = p.parse_args()
+
+    values = load_values(args.values)
+    scenes = load_scenes(args.scenes, values, args.scene)
+    if not scenes:
+        raise SystemExit(f"{args.scenes}: no scenes")
+    out = pathlib.Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    if args.preview:
+        write_gif(scenes, "preview", out / "preview.gif")
+    elif args.contact_sheet:
+        write_contact_sheet(scenes, out / "contact-sheet.png")
+    else:
+        write_mp4(scenes, out / "movie.mp4")
+        write_gif(scenes, "gif", out / "movie.gif")
 
 
 if __name__ == "__main__":
