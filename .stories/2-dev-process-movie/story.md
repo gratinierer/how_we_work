@@ -12,8 +12,9 @@ a README GIF — so people who hear "agentic development" can see what it is.
 **Reading:** "Agentic development" is a phrase many people hear but can't
 picture. This story produces a short movie showing how this repo actually
 builds software, using its own creation as the plot: from the human's point
-of view, someone types `/start-story` with the idea "visualize our dev
-process", answers the frame and grill questions, gives verdicts and says
+of view, someone first types `/setup-project`, which lifts the curtain on a
+dark workshop and brings the bots to life, then types `/start-story` with the
+idea "visualize our dev process", answers the frame and grill questions, gives verdicts and says
 "yes" at the doors. Most of the screen time goes to cute bot characters, the
 agents and sub-agents, working through `de-risk`, `to-spec`, `to-tickets`,
 `review-story`, `implement-story` (one implementer bot per ticket) and the
@@ -28,10 +29,13 @@ visitors, LinkedIn, talks, colleagues.
   section, a link from `issue-tracker.md`
 
 **In:**
-- A storyboard of this story's own run through `start-story → de-risk →
-  to-spec → to-tickets → review-story → implement-story → close`, filmed from
-  the human's point of view, with the human at four beats: the idea, the
-  frame and grill, a de-risk verdict, and "yes" taps
+- A storyboard of this story's own run through `setup-project → start-story →
+  de-risk → to-spec → to-tickets → review-story → implement-story → close`,
+  filmed from the human's point of view, with the human at five beats: the
+  setup answers, the idea, the frame and grill, a de-risk verdict, and "yes"
+  taps
+- An opening scene S0a, between the title card and `start-story`:
+  `/setup-project` lifts the curtain and its files bring the bots to life
 - Bot characters for the agents; parallel sub-agents visibly spawn and
   report back, as the climax
 - Real skill names and the real files each step leaves behind
@@ -92,3 +96,30 @@ Framed in-session on 2026-12-04 from the freeform idea:
    scope:** use this story itself, recursively, as the movie's plot.
    Scrubbing still applies. This replaced the "real vs fictional story"
    uncertainty with the recursion-problem one.
+
+**Story extension** (2026-12-04, after de-risk, before `to-spec`):
+
+> /setup-project is the first step to show. it makes the agents alive or -
+> it removes the curtain
+
+Grill round (recommendation → answer):
+
+1. Use both images: a stage curtain lifts on a dark, empty workshop with
+   switched-off bots; each file `/setup-project` writes (`AGENTS.md`,
+   `docs/agents/*`, `scripts/check`) lights a bot up? → **Yes.**
+2. A new scene **S0a** between the title card (S0) and `start-story` (S1),
+   with no renumbering, so the closed artifacts 01 and 03 keep their
+   references; the spec lists the scenes, S0a included? → **Yes.**
+3. S1's "zzz → wakes up" becomes "the main bot looks up, ready", since the
+   bots come alive in S0a? → **Yes.**
+4. The human types `/setup-project` and taps "y" through its sections
+   (repo, triage labels, `.gitignore` languages); the files land on the
+   workshop side; the repo shows as `how_we_work`, without the owner's
+   username? → **Yes.**
+5. S0a runs 10 s in the video (total ~2:38) and 3 s in the GIF (total
+   ~58 s, within the 60 s cap)? → **Yes.**
+6. S0a's text comes from the real run (issue #1), added to the
+   hand-scrubbed data file decided in ticket 03? → **Yes.**
+7. No new uncertainty ticket: S0a reuses the settled look (01), pipeline
+   (02) and scripting (03), so the story goes straight to `to-spec`?
+   → **Yes.**
