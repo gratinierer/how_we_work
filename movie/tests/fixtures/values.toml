@@ -2,3 +2,9 @@
 source = "logs"
 as_of = 2026-12-04
 name = "fixture_repo"
+
+[end_card]  # what the scrub check lets through on the video's end card only
+source = "plan"
+as_of = 2026-12-04
+repo_url = "https://github.com/fx-owner/fx-repo"
+contact = "watchdog@botrefugium.com"

@@ -16,11 +16,15 @@ Run from the repo root:
 
 Every frame is drawn on the native 216x270 canvas (workshop on top, caption band, terminal
 below) with Pillow, no antialiasing, in the Spleen bitmap fonts, then integer-upscaled.
+Before anything is written, the scrub check refuses any string to be drawn that holds a
+forbidden value; it reads the username and the origin remote from git for that alone.
 """
 import argparse
+import hashlib
 import math
 import pathlib
 import re
+import subprocess
 import tempfile
 import textwrap
 import tomllib
@@ -147,6 +151,86 @@ def load_scenes(path, values, only):
                      "gif": caption_lines(s, "gif_caption" if "gif_caption" in s else "caption", values)},
         ))
     return [s for s in out if not only or s["id"] in only]
+
+
+# ---------- the scrub check (security rules 3-5) ----------
+END_CARD = "S12"  # the video's end card: the only place the repo URL and contact address may show
+# The contact address, kept as a hash so the code itself doesn't carry it (rule 3).
+CONTACT_SHA256 = "f74bf7376f20a95cd236edfad0189639bb483495c48fead744ed3714c366988c"
+DATE = r"(?<!\d)\d{4}-\d{2}-\d{2}"
+TIME = r"(?<!\d)\d{1,2}:\d{2}(?!\d)"
+# shortcut: hostnames are caught by a list of common TLDs; a bare machine name (no dot) or a
+# rarer TLD passes. Upgrade to a full TLD list if a values or scene edit ever needs one.
+TLDS = "com|org|net|io|dev|ai|app|edu|gov|co|uk|de|info|biz|me|cloud|local|internal|lan"
+FORBIDDEN = {  # class: pattern, matched ignoring case
+    "email": r"[\w.+-]+@[\w-]+(\.[\w-]+)+",
+    "account ID or ARN": r"\b\d{12}\b|\barn:",
+    "hostname or URL": rf"\b[a-z][a-z0-9+.-]*://|\bwww\.|\blocalhost\b|\b\d{{1,3}}(\.\d{{1,3}}){{3}}\b"
+                       rf"|\b[a-z0-9-]+(\.[a-z0-9-]+)*\.({TLDS})\b",
+    "absolute path": r"(?<![\w.])/[\w.-]+/|(?<![\w.])/(home|workspaces|Users|root|tmp)\b|(?<!\w)~/|\b[a-z]:\\",
+    "commit hash": r"\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b",
+    "finding text": r"\b[RC]\d+\b|co-authored-by:|assisted-by:|failed test:",
+    "timestamp": rf"{DATE}|{TIME}",
+}
+END_CARD_TIMESTAMP = TIME  # the end card's "numbers as of <date>" may show the date
+
+
+def git(*args):
+    done = subprocess.run(["git", *args], capture_output=True, text=True, cwd=HERE)
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def repo_url(remote):
+    """A remote's URL as https://host/owner/repo and its owner; ("", "") if it isn't one."""
+    m = re.fullmatch(r"(?:[a-z+]+://)?(?:[^@/]+@)?([^/:]+)[/:]([^/]+)/([^/]+?)(?:\.git)?/?", remote)
+    return (f"https://{m[1]}/{m[2]}/{m[3]}", m[2]) if m else ("", "")
+
+
+def identity(path):
+    """The username and the origin remote: read from git here, and only here (rule 5)."""
+    if path:  # the tests' fixture stands in for git
+        return tomllib.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+    return {"username": git("config", "user.name"), "origin": git("remote", "get-url", "origin")}
+
+
+def drawn(scene, cut):
+    """Every string the scene draws in this cut, by field. Text drawn from code (a card) goes here too."""
+    yield "id", scene["id"]
+    for field in ("workshop", "terminal", "beats"):
+        yield field, "\n".join(scene[field])
+    yield "caption" if cut == "video" else "gif_caption", "\n".join(scene["caption"][cut])
+
+
+def scrub(scenes, modes, values, ident):
+    """Fail, before anything is written, if any string to be drawn holds a forbidden value."""
+    problems, forbidden = [], dict(FORBIDDEN)
+    url, owner = repo_url(ident.get("origin", ""))
+    for kind, name, source in (("username", ident.get("username", ""), "the username (git config user.name)"),
+                               ("GitHub owner", owner, "the GitHub owner (the origin remote)")):
+        if name.strip():
+            forbidden[kind] = r"(?<!\w)" + r"\s+".join(map(re.escape, name.split())) + r"(?!\w)"
+        else:
+            problems.append(f"scrub: cannot read {source}, so it can't be checked")
+    exempt = [v for k, v in values.items()
+              if (k == "end_card.repo_url" and url and repo_url(str(v))[0] == url)
+              or (k == "end_card.contact" and hashlib.sha256(str(v).encode()).hexdigest() == CONTACT_SHA256)]
+    for cut in {MODES[mode]["cut"] for mode in modes}:
+        for scene in scenes:
+            if scene[cut] == "dropped":
+                continue
+            end_card = cut == "video" and scene["id"] == END_CARD
+            for field, text in drawn(scene, cut):
+                if end_card:
+                    for allowed in exempt:
+                        text = text.replace(allowed, " ")
+                for kind, pattern in forbidden.items():
+                    if end_card and kind == "timestamp":
+                        pattern = END_CARD_TIMESTAMP
+                    problem = f"scrub: scene {scene['id']} {field}: {kind}"
+                    if re.search(pattern, text, re.IGNORECASE) and problem not in problems:
+                        problems.append(problem)
+    if problems:
+        raise SystemExit("\n".join(problems + ["scrub check failed: nothing was written"]))
 
 
 # ---------- drawing ----------
@@ -288,6 +372,8 @@ def main():
     p.add_argument("--scenes", default=HERE / "scenes.toml", help="the scene file")
     p.add_argument("--values", default=HERE / "values.toml", help="the values file")
     p.add_argument("--out", default=HERE / "out", help="output folder")
+    p.add_argument("--scrub-identity", metavar="FILE",
+                   help="tests only: a TOML file with username and origin, read instead of git")
     p.add_argument("--scene", action="append", metavar="ID", help="render only this scene (repeatable)")
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--preview", action="store_true", help="native 216x270 GIF at 10 fps")
@@ -298,6 +384,8 @@ def main():
     scenes = load_scenes(args.scenes, values, args.scene)
     if not scenes:
         raise SystemExit(f"{args.scenes}: no scenes")
+    modes = ["preview"] if args.preview or args.contact_sheet else ["video", "gif"]
+    scrub(scenes, modes, values, identity(args.scrub_identity))
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     if args.preview:

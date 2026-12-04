@@ -1,0 +1,4 @@
+# Stand-in for what the scrub check reads from git at render time (`git config user.name`
+# and the `origin` remote), so the tests don't depend on the machine's git.
+username = "Fixture Person"
+origin = "git@github.com:fx-owner/fx-repo.git"
