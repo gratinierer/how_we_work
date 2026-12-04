@@ -115,11 +115,12 @@ sequencing):
    (03, moved from "after close" to the story's last ticket by the user).
 
 **Scenes.** The storyboard's S0–S12 plus **S0a** between the title card and
-S1 (story extension, answers 2–3): `/setup-project` lifts the curtain on a
-dark workshop of switched-off bots, and each file it writes (`AGENTS.md`,
-`docs/agents/*`, `scripts/check`) lights a bot up; by story extension 8
-the cast is introduced on the curtain instead, and the files go into the
-tree. S1's "zzz → wakes up"
+S1 (story extension, answers 2–3): the curtain has lifted on an empty
+stage, the conductor walks on and runs `/setup-project` alone: no
+sub-agent works in setup, and each file it writes (`AGENTS.md`,
+`docs/agents/*`, `scripts/check`) is carried by the conductor into the
+tree (story extension 8, replacing the earlier "each file lights a bot
+up"; the cast is introduced on the curtain instead). S1's "zzz → wakes up"
 becomes "the main bot looks up, ready", and S1 doesn't type `$ claude` again:
 the session started in S0a (story extension 5). The human taps "y" through the
 setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
