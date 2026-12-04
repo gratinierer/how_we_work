@@ -2,6 +2,7 @@
 
 Label: ready-for-human
 Type: prototype
+Claimed: yes
 Blocked by: 01
 
 ## Question

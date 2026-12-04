@@ -17,6 +17,7 @@ recursive late scenes are produced, ready for `to-tickets`.
 <!-- one line per closed ticket: [title](issues/done/NN-*.md): gist -->
 
 - [Look and feel: human's-eye view and bot characters](issues/done/01-look-and-feel-mockup.md): HD pixel-art bots with a distinct silhouette per role (conductor main agent, police Security), split-screen layout A, warm palette, ~55 s GIF / ~2:28 video.
+- [Rendering pipeline: one source, a video and a GIF](issues/done/02-rendering-pipeline-spike.md): Python + Pillow + imageio-ffmpeg via `uv`, 400×225 canvas (MP4 1600×900, GIF 800×450), source in `movie/`; video first, GIF derived once the video is settled.
 
 ## Fog
 
