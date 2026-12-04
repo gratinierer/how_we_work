@@ -39,6 +39,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-05T16:10Z | check | @ dcbc997 | scripts/check | — | green (caller baseline from implement-story at 958a5aa) |
 | 2026-12-05T16:20Z | walkthrough | @ e8d1ccd | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-05T16:20Z | check | @ e8d1ccd | scripts/check | — | loop end check: skipped: fresh green at 958a5aa, 1 reviews since, code changed since (6 files) |
+| 2026-12-05T16:40Z | walkthrough | @ e3ee1f3 | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass; movie tests green, scripts/check skipped: fresh green at 958a5aa |
 
 ## Findings
 
