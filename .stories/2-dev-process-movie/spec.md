@@ -1,6 +1,7 @@
 # 2-dev-process-movie: spec
 
-Settled from `story.md` (frame, clarifications and the S0a story extension),
+Settled from `story.md` (frame, clarifications, the S0a story extension and
+story extension 2, mobile first),
 the `## Answer`s of tickets 01–03, and their artifacts:
 `artifacts/01-look-and-feel-mockup/` (storyboard, layouts, HD bot sheet),
 `artifacts/02-rendering-pipeline-spike/` and
@@ -23,9 +24,10 @@ polishing pixel-art scenes that later get cut or reordered is wasted work.
 ## Solution
 
 A short movie of this very story's run, told from the human's point of
-view: a terminal on the left where the human types skills and answers at the
-doors, and a workshop on the right where pixel-art bots (the agents and
-sub-agents) do most of the work. It opens with `/setup-project` lifting the
+view, in one portrait 4:5 frame made for phones: a workshop on top where
+pixel-art bots (the agents and sub-agents) do most of the work, captions
+in a band in the middle, and a terminal below where the human types skills
+and answers at the doors. It opens with `/setup-project` lifting the
 curtain and bringing the bots to life, and climaxes with three parallel
 `review-code` reviewer bots.
 
@@ -110,7 +112,7 @@ renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
 and caption from this description, in the storyboard's style, and the
 animatic verdict settles them. The terminal prompt in every scene is the
 bare `$ `, replacing the storyboard's `sfa $` (the old repo; short for the
-GIF's ~40 columns per half).
+terminal's ~43 columns).
 
 **Scene file.** One committed data file is the single source of the film's
 structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
