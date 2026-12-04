@@ -121,7 +121,9 @@ an `as_of` date. The render never reads `.stories/` logs or git.
 **Render command.** One `uv run` command (02): Python, Pillow,
 imageio-ffmpeg, versions pinned in the script header and a script lock file;
 no system packages, no browser. Source in a top-level `movie/` folder,
-replacing the spike. Modes:
+starting from the spike's code (render script, sprites, fonts, lock file),
+which lives only on the local branch `proto/2-02-rendering-pipeline`, not on
+the story branch. Modes:
 
 - full: MP4 1600×900, h264 yuv420p, 30 fps, animated typing; and the GIF
   800×450, 10 fps, one exact palette, no dithering, lines appear at once;
