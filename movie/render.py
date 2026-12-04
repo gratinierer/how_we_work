@@ -26,7 +26,8 @@ drawn as the animatic (labelled boxes) or polished (the HD pixel bots of sprites
 curtain); where the drawing changes, the bots dissolve from one to the other. The stage and the
 terminal take turns: only one half is active at a time, the other greyed out.
 The props are files, drawn as a file tree like `tree` prints it, only the branch being worked
-on open. A sub-agent is on stage only while it has work, its name card shown as it enters.
+on open. A sub-agent is on stage only while it has work, its name card shown as it enters;
+a scene may call sub-agents in turn, while a file zoom over the tree fills with their reports.
 Before anything is written, the scrub check refuses any string to be drawn that holds a
 forbidden value; it reads the username and the origin remote from git for that alone.
 """
@@ -61,6 +62,8 @@ CAP_ROWS = 2
 HOME, CAST_Y = (W // 2, 60), 100
 TREE_X, TREE_Y, IND = 8, 172, 4 * CW  # the tree's left edge, its top and one level's indent
 TREE_ROWS = (WORKSHOP_H - TREE_Y) // LH  # 11
+ZOOM_BOX = (4, TREE_Y - 4, W - 5, WORKSHOP_H - 5)  # a file zoom's overlay, over the tree
+ZOOM_COLS, ZOOM_ROWS = (W - 18) // CW, TREE_ROWS - 2  # its rows, below the file's name
 CHIP_DY = LH + 3  # in the animatic, a carried prop hangs just below its bot
 FLOOR = 160  # polished: the bots stand on the floor above the file tree
 STAGE = (W // 2, FLOOR)  # polished: the conductor's spot
@@ -70,6 +73,10 @@ WALK, LEG, LIFT, CARD, TYPE, LINE, FADE = 3.2, 1.8, 4.8, 4.0, 7, 1.2, 1.2
 # A switch of the active half: the handover (one half greys out, then the other lights up), then
 # the pause before anything in the newly active half moves.
 HANDOVER, PAUSE = 0.15, 0.5
+# The review climax: a file zoom grows out of its tree line (and shrinks back) in ZOOM seconds;
+# the called reviewers work WORK seconds side by side once the last has its code.
+ZOOM, WORK = 1.2, 3.0
+CHIPS = ("code", "report", "fix")  # what a called reviewer takes, what it hands back, the fix
 # The terminal: the last line of an exchange is read before it clears, then a moment of empty
 # screen before the next exchange.
 READ, GAP = 1.2, 0.6
@@ -218,6 +225,20 @@ def flow(labels, top, rows, row_h, gap, what, scene_id, centred):
     return slots
 
 
+def crew_slots(s, crew):
+    """The slots of the sub-agents crew, as role:label, on the scene's drawing of the set."""
+    for c in crew:
+        role, _, label = c.partition(":")
+        if role not in BOTS or role == "main" or not label:
+            raise SystemExit(f"scene {s['id']}: cast {c!r} must be role:label, role one of "
+                             f"{', '.join(r for r in BOTS if r != 'main')} (the conductor is always on stage)")
+    labels = [c.partition(":")[2] for c in crew]
+    if s.get("drawing") == "polished":
+        return dict(zip(crew, stage_slots(crew)))
+    return dict(zip(crew, [(x + box_w(b) // 2, y + LH) for b, (x, y) in
+                           zip(labels, flow(labels, CAST_Y, 2, 24, 8, "cast", s["id"], True))]))
+
+
 def stage_slots(cast):
     """Polished: the conductor stands mid-floor, its crew in two groups on either side."""
     left = (len(cast) + 1) // 2
@@ -232,21 +253,11 @@ def end_state(s, values):
     for what, names in (("cast", cast), ("props", props)):
         if len(set(names)) < len(names):
             raise SystemExit(f"scene {s['id']}: {what} names must be unique")
-    for c in cast:
-        role, _, label = c.partition(":")
-        if role not in BOTS or role == "main" or not label:
-            raise SystemExit(f"scene {s['id']}: cast {c!r} must be role:label, role one of "
-                             f"{', '.join(r for r in BOTS if r != 'main')} (the conductor is always on stage)")
-    labels = [c.partition(":")[2] for c in cast]
-    if s.get("drawing") == "polished":
-        slots, home = stage_slots(cast), STAGE
-    else:
-        slots, home = [(x + box_w(b) // 2, y + LH) for b, (x, y) in
-                       zip(labels, flow(labels, CAST_Y, 2, 24, 8, "cast", s["id"], True))], HOME
+    home = STAGE if s.get("drawing") == "polished" else HOME
     if s.get("curtain") == "closed":  # the conductor waits in the wing until the curtain lifts
         home = wing(s.get("drawing", LOOKS["drawing"][0]), "main", "main", (0, home[1]))
     layout(props, props[-1] if props else None, s["id"])  # the end state's tree must fit
-    return dict(home=home, cast=dict(zip(cast, slots)), props=props)
+    return dict(home=home, cast=crew_slots(s, cast), props=props)
 
 
 # ---------- the file tree ----------
@@ -335,6 +346,20 @@ def load_scenes(path, values, only):
             if c != "main" and (c.partition(":")[0] not in BOTS or c.startswith("main:") or not c.partition(":")[2]):
                 raise SystemExit(f"scene {s['id']}: credits {c!r} must be main or role:label")
         terminal, breaks = exchanges(s, values)
+        called = [fill(c, s, values) for c in s.get("called", [])]
+        zoom = fill(s.get("zoom", ""), s, values)
+        rows = [fill(r, s, values) for r in s.get("zoom_rows", [])] if zoom else []
+        badge = fill(s.get("badge", ""), s, values)
+        if len(set(called)) < len(called) or set(called) & set(s.get("cast", [])):
+            raise SystemExit(f"scene {s['id']}: called names must be unique and not in its cast")
+        if zoom and (zoom not in [fill(p, s, values) for p in s.get("props", [])] or len(rows) != 1 + len(called)):
+            raise SystemExit(f"scene {s['id']}: zoom must be one of its props, with zoom_rows: "
+                             f"a journal row and one row per called sub-agent")
+        if len(rows) > ZOOM_ROWS or any(len(r) > ZOOM_COLS for r in rows) or len(badge) * CW + 8 > W:
+            raise SystemExit(f"scene {s['id']}: zoom_rows must fit {ZOOM_ROWS} rows of {ZOOM_COLS} columns, "
+                             f"the badge the stage's width")
+        if badge and not called:
+            raise SystemExit(f"scene {s['id']}: a badge shows while called sub-agents are on: it needs called")
         # the presenter's name is let through on its card only when the values file holds it (R40)
         named = "{opening.presenter}" in s.get("presenter", "") and values.get("opening.presenter")
         out.append(dict(id=s["id"], video=s["video"], beats=beats, credits=credits,
@@ -342,7 +367,8 @@ def load_scenes(path, values, only):
                         chapter="".join(caption_lines(s, "chapter", values, 1)),
                         presenter=fill(s.get("presenter", ""), s, values), presenter_name=named or None,
                         title=caption_lines(s, "title", values, 3, W // (2 * TCW)), **look,
-                        terminal=terminal, breaks=breaks, **end_state(s, values)))
+                        terminal=terminal, breaks=breaks, called=called, calls=crew_slots(s, called),
+                        zoom=zoom, zoom_rows=rows, badge=badge, **end_state(s, values)))
     return [s for s in out if not only or s["id"] in only]
 
 
@@ -389,13 +415,16 @@ def identity(path):
 def drawn(scene):
     """Every string the scene draws, by field. Text drawn from code (a card) goes here too."""
     yield "id", scene["id"]
-    for field in ("cast", "props", "terminal", "beats", "caption", "title"):
+    for field in ("cast", "props", "terminal", "beats", "caption", "title", "called"):
         yield field, "\n".join(scene[field])
-    yield "chapter", scene["chapter"]
+    for field in ("chapter", "zoom", "badge"):
+        yield field, scene[field]
+    yield "zoom", "\n".join(scene["zoom_rows"])
+    yield "chips", "\n".join(CHIPS)
     yield "presenter", presents(scene)
     yield "terminal", "\n".join(chip for _, chip in typed(scene["terminal"]))
     yield "tree", "\n".join(name_of(p) for p in scene["props"])
-    yield "cards", "\n".join("\n".join(card(c)) for c in ["main", *scene["cast"], *scene["credits"]])
+    yield "cards", "\n".join("\n".join(card(c)) for c in ["main", *scene["cast"], *scene["called"], *scene["credits"]])
 
 
 def scrub(scenes, values, ident):
@@ -420,6 +449,8 @@ def scrub(scenes, values, ident):
             if field == "presenter" and scene["presenter_name"]:  # R40: the name on its card only
                 text = text.replace(scene["presenter_name"], " ")
             for kind, pattern in forbidden.items():
+                if field == "zoom" and kind == "finding text":  # paraphrased finding rows in a file zoom
+                    continue
                 if end_card and kind == "timestamp":
                     pattern = END_CARD_TIMESTAMP
                 problem = f"scrub: scene {scene['id']} {field}: {kind}"
@@ -560,8 +591,11 @@ def plan(scene, prev, active, half, line_kinds):
     """
     dur, inf = scene["video"], math.inf
     walk, leg = (WALK, LEG) if scene["drawing"] == "polished" else (0.75 * WALK, 0.75 * LEG)
-    label = {c: c.partition(":")[2] for c in [*prev["cast"], *scene["cast"]]} | {"main": "main"}
-    look = {c: scene["drawing"] if c == "main" or c in scene["cast"] else prev["drawing"] for c in label}
+    calls = scene["calls"]
+    if set(calls) & set(prev["cast"]):
+        raise SystemExit(f"scene {scene['id']}: a called sub-agent can't be on stage from the scene before")
+    label = {c: c.partition(":")[2] for c in [*prev["cast"], *scene["cast"], *calls]} | {"main": "main"}
+    look = {c: scene["drawing"] if c == "main" or c in scene["cast"] or c in calls else prev["drawing"] for c in label}
     # a job: (bot, delay into its turn, the span of each leg, its legs [(to, chip)],
     # marks [(shelf entry, field, leg, 0 its start | 1 its end)])
     curtain_moves, redrawn = prev["curtain"] != scene["curtain"], prev["drawing"] != scene["drawing"]
@@ -571,6 +605,9 @@ def plan(scene, prev, active, half, line_kinds):
                       [(scene["home"], None)], []))
     for c in label:
         if c == "main":
+            continue
+        if c in calls:  # it waits in the wing until the conductor calls it
+            start[c] = wing(look[c], c, label[c], calls[c])
             continue
         start[c] = prev["cast"].get(c) or wing(look[c], c, label[c], scene["cast"][c])
         to = scene["cast"].get(c) or wing(look[c], c, label[c], prev["cast"][c])  # off once its work is done
@@ -593,26 +630,57 @@ def plan(scene, prev, active, half, line_kinds):
     least = max([LIFT if curtain_moves else 0, walk if redrawn else 0, opening]
                 + [t + 2 * walk + CARD for _, t in credits])
     turns = [("stage", setup, least)]
-    lines, n = scene["terminal"], len(scene["terminal"])
-    fetch = (scene["home"][0], WORKSHOP_H - 2 if scene["drawing"] == "polished" else WORKSHOP_H - CHIP_DY)
-    run = []
-    for i in range(n):
-        run.append(i)
-        if i == n - 1 or (line_kinds[i] in HUMAN and line_kinds[i + 1] not in HUMAN):
-            turns += [("terminal", run, 0), ("stage", [("main", 0, leg, [(fetch, None), (scene["home"], chip)], [])
-                                                       for j, chip in typed(lines) if j in run], 0)]
-            run = []
     keep = [p for p in prev["props"] if p in scene["props"]]
     new = [p for p in scene["props"] if p not in prev["props"]]
+    zoom = scene["zoom"]
+    new.sort(key=lambda p: p != zoom)  # the zoomed file first: the conductor brings it in for the crew
     subs, files = list(scene["cast"]), []
     for k, prop in enumerate(new):
         put = [prop, None, inf]
         shelf.append(put)
         slot = line_of(layout(keep + new[:k + 1], prop, scene["id"]), prop)
-        bot = subs[k % len(subs)] if subs else "main"
+        bot = "main" if prop == zoom else subs[k % len(subs)] if subs else "main"
         files.append((bot, 0, leg, [(put_at(bot, prop, slot), name_of(prop)), (scene["cast"].get(bot, scene["home"]), None)],
                       [(put, 1, 0, 1)]))
-    turns.append(("stage", files, 0))
+    # The crew the scene calls, after the terminal's first exchange: the conductor brings the
+    # zoomed file in and it grows into its overlay with its journal row; then it calls each
+    # sub-agent in turn, its card shown, which walks in beside it, takes the code to its slot,
+    # works there with the others, carries its report card back, its row filling the zoom, and
+    # walks off. After the terminal's report the fix lands, flipping open rows to resolved, and
+    # the zoom shrinks back into its line.
+    zoomed = dict(line=slot if zoom in new else None, grow=inf, flip=inf, rows=[[r, inf] for r in scene["zoom_rows"]])
+    crew, base = [], 0.0
+    if zoom in new:
+        files[0][4].append((zoomed, "grow", 0, 1))
+        crew, base = [files.pop(0)], 2 * leg + ZOOM
+    elif zoom:  # already in the tree: it grows out of its line as the conductor looks on
+        zoomed["line"] = line_of(layout(keep, zoom, scene["id"]), zoom)
+        crew, base = [("main", 0, ZOOM, [(scene["home"], None)], [(zoomed, "grow", 0, 0)])], ZOOM
+    for k, c in enumerate(calls):
+        beside = (scene["home"][0] + (-40 if calls[c][0] < scene["home"][0] else 40), scene["home"][1])
+        called, report = base + k * (walk + leg), base + len(calls) * (walk + leg) + WORK + k * (leg + READ)
+        crew += [(c, called, walk, [(beside, None)], []), (c, 0, leg, [(calls[c], CHIPS[0])], []),
+                 (c, 0, report - called - walk - leg, [(calls[c], CHIPS[0])], []),
+                 (c, 0, leg, [(beside, CHIPS[1])], [(zoomed["rows"][k + 1], 1, 0, 1)] if zoom else []),
+                 (c, 0, walk, [(wing(look[c], c, label[c], calls[c]), None)], [])]
+    crew = [("stage", crew, 0)] if crew else []
+    second = scene["breaks"][1] if len(scene["breaks"]) > 1 else None
+    lines, n = scene["terminal"], len(scene["terminal"])
+    fetch = (scene["home"][0], WORKSHOP_H - 2 if scene["drawing"] == "polished" else WORKSHOP_H - CHIP_DY)
+    run = []
+    for i in range(n):
+        if i == second and crew:
+            turns += [("terminal", run, 0)] * bool(run) + crew
+            run, crew = [], []
+        run.append(i)
+        if i == n - 1 or (line_kinds[i] in HUMAN and line_kinds[i + 1] not in HUMAN):
+            turns += [("terminal", run, 0), ("stage", [("main", 0, leg, [(fetch, None), (scene["home"], chip)], [])
+                                                       for j, chip in typed(lines) if j in run], 0)]
+            run = []
+    turns += crew + [("stage", files, 0)]
+    if zoom:
+        turns.append(("stage", [("main", 0, leg, [(scene["home"], CHIPS[2])], [(zoomed, "flip", 0, 1)])],
+                      leg + READ + ZOOM))
     pos, free, moves, cards = dict(start), {c: 0.0 for c in label}, {c: [] for c in label}, {}
     stage_t, term_t, starts, timed, clears = 0.0, 0.0, [0.0] * n, [], []
     for which, work, least in turns:
@@ -636,7 +704,7 @@ def plan(scene, prev, active, half, line_kinds):
             for entry, field, i, at in marks:
                 entry[field] = moves[bot][first + i][at]
             free[bot], end = t, max(end, t)
-            if bot in scene["cast"] and bot not in prev["cast"] and bot not in cards:  # it walks in: its card
+            if (bot in scene["cast"] and bot not in prev["cast"] or bot in calls) and bot not in cards:  # it walks in: its card
                 cards[bot] = (moves[bot][first][0] + 0.5 * walk, moves[bot][first][0] + 0.5 * walk + CARD)
                 end = max(end, cards[bot][1])
         timed.append(("stage", stage_t, end))
@@ -654,7 +722,7 @@ def plan(scene, prev, active, half, line_kinds):
         segs.append((which, f, a, b))
         f += (b - a) * rate
     closed = lambda s: 1.0 if s["curtain"] == "closed" else 0.0
-    return dict(start=start, moves=moves, label=label, shelf=shelf, new=set(new), active=active, look=look,
+    return dict(start=start, moves=moves, label=label, shelf=shelf, new=set(new), active=active, look=look, zoom=zoomed,
                 walk=walk, cards=cards, credits=credits, starts=starts, clears=clears, segs=segs, rate=rate, half=half,
                 lit=lit, end_half=now, stage_end=stage_t, term_end=term_t,
                 curtain=(closed(prev), closed(scene), LIFT))
@@ -682,7 +750,7 @@ def where(take, bot, t):
     """The bot's spot at time t, the chip in its hands, if any, and its step (0 or 1) as it walks."""
     pos = take["plan"]["start"][bot]
     for t0, t1, a, b, chip in take["plan"]["moves"][bot]:
-        if t < t0:
+        if t <= t0:  # a stopped clock at a turn's end shows no chip of the next turn's move yet
             break
         if t < t1:
             u = ease((t - t0) / (t1 - t0))
@@ -765,6 +833,32 @@ def draw_tree(d, take, t):
         text(d, (x, y), [(name, INK, path == active)])
         if line.endswith("…"):
             ellipsis(d, x + len(line[:-1]) * CW, y, DOT)
+
+
+def draw_zoom(d, take, t):
+    """The file zoom: grown out of its tree line into the overlay, its rows shown as they are
+    handed in, an open row resolved once the fix lands; it shrinks back into its line."""
+    z, name = take["plan"]["zoom"], name_of(take["scene"]["zoom"])
+    shrink = z["flip"] + READ
+    if not z["grow"] <= t < shrink + ZOOM:
+        return
+    u = ease((t - z["grow"]) / ZOOM) if t < shrink else 1 - ease((t - shrink) / ZOOM)
+    line = (*z["line"], z["line"][0] + len(name) * CW, z["line"][1] + LH)
+    d.rectangle([round(lerp(a, b, u)) for a, b in zip(line, ZOOM_BOX)], fill=WHITE, outline=INK)
+    if u < 1:
+        return
+    x, y = ZOOM_BOX[0] + 6, ZOOM_BOX[1] + 4
+    text(d, (x, y), [(name, INK, True)])
+    d.line([(x, y + LH + 1), (ZOOM_BOX[2] - 6, y + LH + 1)], fill=DOT)
+    for k, (row, at) in enumerate(z["rows"]):
+        if (z["grow"] + ZOOM if k == 0 else at) <= t:
+            text(d, (x, y + (k + 1) * LH + 4), [(re.sub(r"\bopen$", "resolved", row) if t >= z["flip"] else row, INK, False)])
+
+
+def draw_badge(d, badge):
+    """A model badge at the stage's top left: who reviews whose work."""
+    d.rectangle([2, LH + 2, len(badge) * CW + 7, 2 * LH + 3], fill=BADGE)
+    d.text((5, LH + 3), badge, font=FONT, fill=WHITE)
 
 
 def card_size(bot):
@@ -912,6 +1006,11 @@ def draw_workshop(img, d, take, t):
             k = int(t / plan_["stage_end"] * len(scene["beats"])) if plan_["stage_end"] else 0
             d.text((1, 1), f"~ {scene['beats'][min(k, len(scene['beats']) - 1)]} ~", font=FONT, fill=DOT)
     draw_tree(d, take, t)
+    if scene["zoom"]:
+        draw_zoom(d, take, t)
+    on = [m for c in scene["calls"] for m in plan_["moves"][c]]
+    if scene["badge"] and min(m[0] for m in on) < t < max(m[1] for m in on):  # while the reviewers are on
+        draw_badge(d, scene["badge"])
     bots = {c: where(take, c, t) for c in plan_["label"]}
     label, look = plan_["label"], plan_["look"]
     conductor, held, _ = bots["main"]

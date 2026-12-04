@@ -377,6 +377,73 @@ class Opening(NoCut, unittest.TestCase):
         self.assertTrue(all(same(a, b) for a, b in zip(frames[o0 + 1:], bare[o0 + 1:])), "the credits leave no trace")
 
 
+class Climax(unittest.TestCase):
+    """The review climax: the conductor calls each reviewer in turn, and code-review.md grows out
+    of the file tree into an overlay that fills a row per report card, then shrinks back."""
+
+    REVIEW = FIXTURES / "review.toml"
+
+    def frames(self, out, scenes=REVIEW):
+        """The climax scene's stages, from its first frame to its last."""
+        render(out, "--preview", scenes=scenes)
+        first, last = scene_ends(scenes)[:2]
+        return [workshop(f) for f in film(pathlib.Path(out) / "preview.gif")[first + 1:last + 1]]
+
+    @staticmethod
+    def paper(stage):
+        """The share of the file tree's area covered by the zoom's white paper."""
+        tree = stage.crop((0, 172, W, WORKSHOP_H))
+        return sum(n for n, c in tree.getcolors() if c == (255, 255, 255)) / (tree.width * tree.height)
+
+    def test_the_reviewers_are_called_one_by_one(self):
+        called = 'called = ["R:std", "R:spec", "R:sec"]'
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            first = self.frames(out, variant(out, "first.toml", (called, 'called = ["M:m", "R:spec", "R:sec"]'),
+                                             scenes=self.REVIEW))
+            last = self.frames(out, variant(out, "last.toml", (called, 'called = ["R:std", "R:spec", "M:m"]'),
+                                            scenes=self.REVIEW))
+        differs = lambda other: next(k for k, (a, b) in enumerate(zip(base, other)) if not same(a, b))
+        self.assertLess(differs(first) + 20, differs(last), "the third enters well after the first")
+
+    def test_the_reviewers_walk_off_once_their_reports_are_back(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            none = self.frames(out, variant(out, "none.toml", ('called = ["R:std", "R:spec", "R:sec"]', "called = []"),
+                                            ('zoom = "code-review.md"', ""), ('badge = "Sonnet reviews Opus\'s code"', ""),
+                                            scenes=self.REVIEW))
+        self.assertTrue(same(base[-1], none[-1]), "the stage is as it would be without them")
+
+    def test_the_file_zoom_grows_fills_and_shrinks_back(self):
+        with tempfile.TemporaryDirectory() as out:
+            stages = self.frames(out)
+        cover = [self.paper(s) for s in stages]
+        opened = [k for k, c in enumerate(cover) if c > 0.6]
+        self.assertTrue(opened, "an overlay over the tree")
+        self.assertLess(cover[0], 0.1, "not there as the scene starts")
+        self.assertLess(cover[-1], 0.1, "and gone by its end")
+        self.assertTrue(any(0.01 < c < 0.6 for c in cover[:opened[0]]), "it grows")
+        self.assertTrue(any(0.01 < c < 0.6 for c in cover[opened[-1]:]), "and shrinks back")
+        shown = {stages[k].crop((0, 172, W, WORKSHOP_H)).tobytes() for k in opened}
+        self.assertGreaterEqual(len(shown), 5, "the journal row, a row per card, the status flip")
+
+    def test_the_open_finding_flips_to_resolved_when_the_fix_lands(self):
+        with tempfile.TemporaryDirectory() as out:
+            flips = self.frames(out)
+            resolved = self.frames(out, variant(out, "resolved.toml", ("missing open", "missing resolved"),
+                                                scenes=self.REVIEW))
+        opened = [k for k, s in enumerate(flips) if self.paper(s) > 0.6]
+        self.assertFalse(all(same(flips[k], resolved[k]) for k in opened), "open at first")
+        self.assertTrue(same(flips[opened[-1]], resolved[opened[-1]]), "resolved before it shrinks")
+
+    def test_the_model_badge_shows(self):
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out)
+            other = self.frames(out, variant(out, "badge.toml", ("Sonnet reviews", "Haiku reviews"),
+                                             scenes=self.REVIEW))
+        self.assertFalse(all(same(a, b) for a, b in zip(base, other)), "while the reviewers are on")
+
+
 def tree_film(directory, folded=2, opened=2, new="new.md"):
     """Two scenes: r/ with a/ holding folded files and b/ holding opened files, then a new file
     carried into b/, which opens b/'s branch and folds a/."""
@@ -511,11 +578,14 @@ class Reproducible(unittest.TestCase):
 
 def one_scene(path, scene_id="A", uses=(), beats=(), caption="A plain caption.", cast=("sub:x",),
               props=("story.md",), terminal="$ claude", title=None, credits=(), presenter=None, chapter=None,
-              video=1):
+              video=1, called=(), zoom=None, zoom_rows=(), badge=None):
     """Write a scene file: one scene with the given text, then a plain one."""
     curtain = f'curtain = "closed"\ntitle = "{title}"\ncredits = {json.dumps(list(credits))}\n' if title else ""
     curtain += f'presenter = "{presenter}"\n' if presenter else ""
     curtain += f'chapter = "{chapter}"\n' if chapter else ""
+    curtain += f'called = {json.dumps(list(called))}\n' if called else ""
+    curtain += f'zoom = "{zoom}"\nzoom_rows = {json.dumps(list(zoom_rows))}\n' if zoom else ""
+    curtain += f'badge = "{badge}"\n' if badge else ""
     path.write_text(f"""[[scene]]
 id = "{scene_id}"
 video = {video}
@@ -647,6 +717,20 @@ class ScrubCheck(unittest.TestCase):
         self.assertRefused(self.render_scene(presenter="Fixture Person", title="A title"), "A", "presenter", "username")
         self.assertRefused(self.render_scene(presenter="{opening.presenter} of www.example.com", **name),
                            "A", "presenter", "hostname or URL")
+
+    def test_finding_rows_in_a_file_zoom_pass_the_finding_text_class_only(self):
+        zoom = dict(called=["R:std"], zoom="story.md", zoom_rows=["round 1", "C1 std: a name is unclear open"])
+        self.assertRendered(self.render_scene(**zoom))
+        for kind, row in (("email", "C1 std: mail bob@example.org"), ("username", "C1 by Fixture Person"),
+                          ("timestamp", "C1 std: at 15:30")):
+            with self.subTest(kind=kind):
+                self.assertRefused(self.render_scene(**zoom | dict(zoom_rows=["round 1", row])), "A", "zoom", kind)
+        self.assertRefused(self.render_scene(**zoom | dict(caption="C1 std: a name is unclear")),
+                           "A", "caption", "finding text")
+
+    def test_the_badge_and_called_reviewers_are_scrubbed(self):
+        self.assertRefused(self.render_scene(badge="Fixture Person reviews", called=["R:std"]), "A", "badge", "username")
+        self.assertRefused(self.render_scene(called=["R:fixture person"]), "A", "called", "username")
 
     def test_tree_lines_and_name_cards_are_scrubbed(self):
         self.assertRefused(self.render_scene(props=["notes/build.example.com"]), "A", "tree", "hostname or URL")

@@ -26,6 +26,13 @@
 #   title       what the closed curtain shows, large
 #   presenter   with the curtain closed: the film opens on a dark stage with a "<presenter>
 #               presents" card, then the title fades in on the curtain, then the credits
+#   called      the sub-agents the conductor calls in turn after the terminal's first exchange,
+#               as role:label: each walks in, its name card shown, takes the code, works, carries
+#               its report card back and walks off (not in cast: gone by the scene's end)
+#   zoom        a file among the scene's props that grows out of the tree into an overlay
+#   zoom_rows   the zoom's rows: its journal row as it opens, then one row per called sub-agent
+#               as it hands in its card; a row ending "open" reads "resolved" once the fix lands
+#   badge       a model badge on the stage while the called sub-agents are on ("Sonnet reviews Opus's code")
 #   credits     with the curtain closed: who steps in front of it, one by one, full size, with
 #               its name card, as main or role:label, like a film's "starring" credits
 
@@ -336,8 +343,15 @@ caption = "The climax: standards, spec and security check the code at once."
 values = ["code_review.check", "code_review.rounds", "code_review.standards",
           "code_review.spec", "code_review.security", "code_review.auto_resolved",
           "code_review.reviewer", "code_review.author", "setup.repo", "tickets.first",
-          "tickets.last"]
-cast = ["R:std", "R:spec", "R:sec"]
+          "tickets.last", "code_review.row_journal", "code_review.row_standards",
+          "code_review.row_spec", "code_review.row_security"]
+drawing = "polished"
+badge = "{code_review.reviewer} reviews {code_review.author}'s code"
+called = ["R:std", "R:spec", "R:sec"]
+zoom = "{setup.repo}/.stories/2-dev-process-movie/code-review.md"
+zoom_rows = ["{code_review.row_journal}", "{code_review.row_standards}", "{code_review.row_spec}",
+             "{code_review.row_security}"]
+cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",

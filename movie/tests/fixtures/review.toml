@@ -1,0 +1,44 @@
+# Small fixture climax for the render tests: the conductor calls three reviewers one by one,
+# each takes the code, works and carries its report card back, while code-review.md grows
+# out of the file tree, fills a row per card, flips its finding to resolved and shrinks back.
+
+[[scene]]
+id = "V0"
+video = 2
+caption = "Built."
+values = []
+cast = []
+props = ["story.md"]
+terminal = """
+done
+"""
+
+[[scene]]
+id = "V1"
+video = 50
+drawing = "polished"
+caption = "Three reviewers."
+values = []
+badge = "Sonnet reviews Opus's code"
+called = ["R:std", "R:spec", "R:sec"]
+zoom = "code-review.md"
+zoom_rows = ["round 1, 3 reviewers", "Standards: no findings", "C1 spec: a beat is missing open",
+             "Security: no findings"]
+cast = []
+props = ["story.md", "code-review.md"]
+terminal = """
+I'll run /review-code.
+
+Findings: Spec 1. Fixed.
+"""
+
+[[scene]]
+id = "V2"
+video = 2
+caption = "Closed."
+values = []
+cast = []
+props = ["story.md", "code-review.md"]
+terminal = """
+closed
+"""

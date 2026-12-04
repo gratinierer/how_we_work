@@ -57,6 +57,11 @@ auto_resolved = 1
 final_open = 0
 reviewer = "Sonnet"
 author = "Opus"
+# the file zoom's rows in code-review.md: short paraphrases, never verbatim log text
+row_journal = "code-review | 3 reviewers at once | Sonnet reads Opus's code"
+row_standards = "Standards: no findings"
+row_spec = "C1 spec: a beat of the climax is missing | open"
+row_security = "Security: no findings"
 
 [close]  # S11, plan
 source = "plan"
