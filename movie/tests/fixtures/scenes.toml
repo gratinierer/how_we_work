@@ -1,15 +1,12 @@
-# Small fixture film for the render tests: three short scenes.
+# Small fixture film for the render tests: three short scenes on one stage.
 
 [[scene]]
 id = "A"
 video = 1
-gif = 1
 caption = "Fixture scene A, with a value: {repo.name}."
-frame = "animatic"
 values = ["repo.name"]
-workshop = """
-   [o_o]      ## story.md
-"""
+cast = []
+props = ["story.md"]
 terminal = """
 $ claude
 > /start-story "an idea"
@@ -19,13 +16,10 @@ beats = ["reading files"]
 [[scene]]
 id = "B"
 video = 2
-gif = "dropped"
-caption = "Fixture scene B is dropped from the GIF."
-frame = "animatic"
+caption = "Fixture scene B brings a reviewer on."
 values = []
-workshop = """
-   [o_o] ..... (R)
-"""
+cast = ["R:plan"]
+props = ["story.md", "review.md"]
 terminal = """
 > y
 """
@@ -34,13 +28,10 @@ beats = []
 [[scene]]
 id = "C"
 video = 1
-gif = 2
 caption = "Fixture scene C."
-frame = "animatic"
 values = []
-workshop = """
- (I)   (M)
-"""
+cast = ["I:04", "M:merge"]
+props = ["story.md", "review.md", "code"]
 terminal = """
 done
 """
