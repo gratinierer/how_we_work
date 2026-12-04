@@ -13,8 +13,16 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 
 | Date | Kind | Reviewed | By | Findings | Notes |
 |---|---|---|---|---|---|
+| 2026-12-04T15:30Z | review | 06f99a9f9a | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 7 new (3 advisory) | full: first review; auto round 1; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR, rules axis ran nothing |
 
 ## Findings
 
 | # | Status | Axis | Affects | Description | Comments |
 |---|---|---|---|---|---|
+| R1 | open | consistency | 15, spec.md | Ticket 15 copies "real" S9–S11 values while the story is still open, but `implementation.md`/`code-review.md` and S11's close only reach their final state after `implement-story` finishes every ticket (15 included), and spec "Order of work" step 5 plus 03's Answer place the refresh after close. | |
+| R2 | open | completeness | 04, spec.md | Ticket 04 requires every scene, S0a included, to show "its storyboard frame", but `storyboard.md` has no S0a frame and no spec section or ticket supplies S0a's frame or caption wording. | |
+| R3 | open | completeness | 04, spec.md | Spec and ticket 04 say the animatic "replaces the 02 spike's code", but `movie/` doesn't exist on the story branch; the spike lives only on the unmerged local `proto/2-02-rendering-pipeline`, and no ticket says to start from it. | |
+| R4 | open | staleness | spec.md, 04, 05, 08 | The scripted prompt is still sfa's `sfa $` (storyboard, `layouts.md`/`layouts.svg`, 03's allowed list), while the extension and 08 show the repo as `how_we_work`; the spec says only "a bare shell prompt", so the prompt text and 05's allowed-text test are undecided. | |
+| R5 | advisory | convention | done/01, done/02, done/03 | The closed uncertainty tickets keep their `Label:` lines, though "Closing an issue or story" deletes it for completed issues. failed test: the line names no checkable decision and changes no gate. | |
+| R6 | advisory | factual | done/01 | Ticket 01's artifact link `../artifacts/01-look-and-feel-mockup/` resolves to `issues/artifacts/`; 02 and 03 use `../../artifacts/`. failed test: the path is also named in plain text and cited correctly in the spec. | |
+| R7 | advisory | staleness | map.md | The map's 01 decision line still says "~55 s GIF / ~2:28 video"; the spec has ~58 s / ~2:38 after S0a. failed test: the spec carries the corrected totals; the map is only a context pointer. | |
