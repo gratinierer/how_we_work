@@ -26,12 +26,12 @@ MOVIE = HERE.parent
 FIXTURES = HERE / "fixtures"
 
 # Fixture durations in seconds (fixtures/scenes.toml): A 1, B 2, C 1.
-W, H, WORKSHOP_H, TERM_Y = 216, 270, 140, 166
-# A hard cut between two fixture scenes, as 04's animatic drew it, changed 3.7 % to 9.2 % of the
-# canvas (9.5 % on the real film). On one stage a boundary frame differs from the one before only
-# by what moves on: bots' first steps, the scene id, a beat label, the cursor. 1.5 % leaves that
-# room and stays well under the smallest cut.
-CUT = 0.015
+W, H, WORKSHOP_H, TERM_Y = 540, 675, 350, 415
+# On one stage a boundary frame differs from the one before only by what moves on: bots' first
+# steps, the scene id, a beat label, the cursor: at most 0.6 % of the 540x675 canvas on the
+# fixtures (0.2 % on the real film), while two scenes' end states differ by 1.1 % or more (2.7 %
+# on the real film). 0.8 % sits between the two.
+CUT = 0.008
 
 
 def run_render(out, *args, scenes=FIXTURES / "scenes.toml", values=FIXTURES / "values.toml",
@@ -110,7 +110,7 @@ class PreviewMode(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             render(out, "--preview")
             size, total_ms, _ = gif_frames(pathlib.Path(out) / "preview.gif")
-        self.assertEqual(size, (216, 270))
+        self.assertEqual(size, (540, 675))
         self.assertEqual(total_ms // 100, (1 + 2 + 1) * 10)
 
 
@@ -193,7 +193,7 @@ class OneTake(NoCut, unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             render(out, "--preview")
             frames = film(pathlib.Path(out) / "preview.gif")
-        first_line = (0, TERM_Y, W, TERM_Y + 8)  # scene A's "$ claude"
+        first_line = (0, TERM_Y, W, TERM_Y + 24)  # scene A's "$ claude"
         a_end = frames[scene_ends(FIXTURES / "scenes.toml")[0]].crop(first_line)
         self.assertGreater(len(a_end.getcolors()), 1, "scene A's first terminal line is drawn")
         self.assertTrue(same(frames[-1].crop(first_line), a_end))
@@ -251,6 +251,63 @@ class Opening(NoCut, unittest.TestCase):
         self.assertLess(brightness(dark[-1]), 0.6 * brightness(lit[-1]))
         lifted = opening[scene_ends(FIXTURES / "opening.toml")[1]]  # the stage at the end of O1
         self.assertGreater(brightness(lifted), 0.9 * brightness(lit[-1]))
+
+
+def tree_film(directory, folded=2, opened=2, new="new.md"):
+    """Two scenes: r/ with a/ holding folded files and b/ holding opened files, then a new file
+    carried into b/, which opens b/'s branch and folds a/."""
+    files = ["r/", "r/c.md"] + [f"r/a/f{i}.md" for i in range(folded)] + [f"r/b/g{i}.md" for i in range(opened)]
+    path = pathlib.Path(directory) / f"tree-{folded}-{opened}-{new}"
+    path.write_text(f"""[[scene]]
+id = "T0"
+video = 2
+caption = "The files."
+props = {json.dumps(files)}
+
+[[scene]]
+id = "T1"
+video = 4
+caption = "A new file in b."
+props = {json.dumps(files + ["r/b/" + new])}
+""")
+    return path
+
+
+class FileTree(unittest.TestCase):
+    """The files on the set are a tree; only the branch worked on is open, and it fits the stage."""
+
+    def end(self, out, scenes):
+        render(out, "--preview", scenes=scenes)
+        return workshop(film(pathlib.Path(out) / "preview.gif")[-1])
+
+    def test_a_folded_branch_looks_the_same_however_much_it_holds(self):
+        with tempfile.TemporaryDirectory() as out:
+            self.assertTrue(same(self.end(out, tree_film(out, folded=2)), self.end(out, tree_film(out, folded=20))))
+
+    def test_an_open_branch_too_long_for_the_stage_folds_to_fit(self):
+        with tempfile.TemporaryDirectory() as out:
+            short, long_, longer = (self.end(out, tree_film(out, opened=n)) for n in (2, 15, 30))
+            renamed = self.end(out, tree_film(out, opened=30, new="zzz.md"))
+        self.assertTrue(same(long_, longer), "folded to one line, however many")
+        self.assertFalse(same(short, long_), "a branch that fits shows its files")
+        self.assertFalse(same(longer, renamed), "the file worked on stays on the stage")
+
+
+class TerminalColours(unittest.TestCase):
+    def colours(self, out, terminal):
+        path = pathlib.Path(out) / "terminal.toml"
+        one_scene(path, cast=(), props=(), terminal=terminal)
+        render(out, "--preview", "--scene", "A", scenes=path)
+        frame = film(pathlib.Path(out) / "preview.gif")[-1]
+        return [set(c for _, c in frame.crop((0, TERM_Y + row * 24, W, TERM_Y + row * 24 + 24)).getcolors())
+                for row in range(2)]
+
+    def test_a_question_and_its_answer_each_take_their_own_colour(self):
+        with tempfile.TemporaryDirectory() as out:
+            question, answer = self.colours(out, "Ready to go?\n> y")
+            output, command = self.colours(out, "Ready to go.\n> /go")
+        self.assertNotEqual(question, output)
+        self.assertNotEqual(answer, command)
 
 
 class Reproducible(unittest.TestCase):
@@ -383,6 +440,10 @@ class ScrubCheck(unittest.TestCase):
         self.assertRefused(self.render_scene(scene_id="S12", identity=identity, **END_CARD),
                            "S12", "props", "hostname or URL")
 
+    def test_tree_lines_and_name_cards_are_scrubbed(self):
+        self.assertRefused(self.render_scene(props=["notes/build.example.com"]), "A", "tree", "hostname or URL")
+        self.assertRefused(self.render_scene(cast=["sub:fixture person"]), "A", "cards", "username")
+
     def test_an_unreadable_username_or_owner_fails_and_the_other_classes_still_run(self):
         for entries, says in (({"origin": "https://github.com/fx-owner/fx-repo"}, "cannot read the username"),
                               ({"username": "Fixture Person"}, "cannot read the GitHub owner")):
@@ -400,13 +461,13 @@ class RealSceneFile(NoCut, unittest.TestCase):
             size, total_ms, _ = gif_frames(pathlib.Path(out) / "preview.gif")
             frames = film(pathlib.Path(out) / "preview.gif")
         self.assertEqual([s["id"] for s in scenes], ["S0", "S0a"] + [f"S{n}" for n in range(1, 13)])
-        self.assertEqual(size, (216, 270))
+        self.assertEqual(size, (540, 675))
         self.assertEqual(total_ms // 100, round(sum(s["video"] for s in scenes) * 10))
         self.assertNoCut(frames, scene_ends(MOVIE / "scenes.toml"))
 
-    def test_the_film_runs_about_1_5_times_the_animatics_2_38(self):
+    def test_the_film_runs_about_7_to_8_minutes(self):
         total = sum(s["video"] for s in tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"])
-        self.assertAlmostEqual(total, 1.5 * 158, delta=10)
+        self.assertTrue(7 * 60 <= total <= 8 * 60, total)
 
 
 if __name__ == "__main__":
