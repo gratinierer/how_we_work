@@ -53,3 +53,15 @@ low-res `bots-pixel.svg`, layout B.
 
 Artifact: [artifacts/01-look-and-feel-mockup/](../artifacts/01-look-and-feel-mockup/)
 (`README.md`, `storyboard.md`, `layouts.md`, `bots-pixel-hd.svg`).
+
+Addendum 2026-12-04 (the user, after seeing `layouts.svg`): layout A
+confirmed again. The storyboard's stills are the **milestones only**; the
+movie must show continuous action *between* them — the agents visibly
+working, checking and thinking (reading files, running checks, weighing a
+finding, handing work on), not a slideshow of keyframes.
+
+Frame impact: In gains "continuous action between the storyboard
+milestones: agents shown working, checking and thinking"; the spec must
+define these in-between beats per phase, and the video length (~2:28) and
+GIF budget are re-checked against them (the 02 spike allows ~3× its S10
+motion within 8 MB).
