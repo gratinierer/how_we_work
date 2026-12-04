@@ -23,6 +23,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T17:20Z | walkthrough | 8592ea1798 | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-04T17:40Z | review | 59988d1d42 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 6 new (3 advisory), 0 resolved, 3 open | full: `full` keyword; covers story extension 2 (mobile first) and the R8 fix; closure audit: R8 holds; advisories R5–R7, R9 re-checked, still advisory; auto round 1; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR |
 | 2026-12-04T17:55Z | walkthrough | 44b223f8ba | claude-opus-5-5 (auto) | 0 new, 2 resolved, 1 still open | auto walkthrough, not a review pass |
+| 2026-12-04T18:05Z | review | 1e2ba8a27e | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 1 new (1 advisory), 0 resolved, 1 still open | delta: R10/R12 fixes in spec.md and 15; closure audit: R10, R12 hold; auto round 2; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR |
 
 ## Findings
 
@@ -43,3 +44,4 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R13 | advisory | completeness | spec.md, 04, 11 | The stacked re-lay rule (right half up, left half down) has no answer for the full-width S0/S12 frames, the S12 cast row (~272–308 px against 216), or the keyboard hands, which sat below the monitor. failed test: obvious fixes exist and the 06 animatic verdict settles frames. | |
 | R14 | advisory | consistency | 08, 09, 04 | Ticket 08 carries the S1 change ("zzz → wakes up" becomes "looks up, ready"), but S1 is polished in 09, whose criteria omit it. failed test: spec "Scenes" states it, so no concrete failure is named. | |
 | R15 | advisory | completeness | spec.md, 05, 11 | The forbidden class "timestamps" collides with the values file's `as_of` and the end card's "numbers as of <date>"; 03's exception ("at most `as_of`, video only") never reached the spec or 05. failed test: the implementer will allow it; costs a test line, not a day. | |
+| R16 | advisory | completeness | 15 | The rule that a review fix touching the scene or values file re-renders and re-commits the GIF sits only in ticket 15's "What to build" and spec step 5, not in its acceptance criteria. failed test: stated twice in prose the fixer reads; omitting it costs at most one extra fix commit. | |
