@@ -479,6 +479,26 @@ class TerminalDialogue(unittest.TestCase):
         first, second = frames[runs[2] - 1], frames[-1]
         self.assertFalse(same(first, second), "the second exchange stands alone")
 
+    def test_a_skill_badge_the_conductor_carries_shows_the_whole_skill_name(self):
+        def stages(out, skill):
+            path = pathlib.Path(out) / f"{skill[1:]}.toml"
+            one_scene(path, cast=(), props=(), video=8, terminal=f"> {skill}\nI see you started {skill}.")
+            render(out, "--preview", "--scene", "A", scenes=path)
+            return [workshop(f) for f in film(pathlib.Path(out) / "preview.gif")]
+        with tempfile.TemporaryDirectory() as out:
+            whole, other = stages(out, "/setup-project"), stages(out, "/setup-projext")
+        self.assertTrue(any(not same(a, b) for a, b in zip(whole, other)), "its last letters are carried too")
+
+    def test_the_humans_lines_and_claudes_are_drawn_in_two_faces(self):
+        def mask(row):  # "go home now", columns 2 to 12, as ink or background, lit or greyed out
+            part = row.crop((1 + 2 * 12, 0, 1 + 13 * 12, 24))
+            ground = row.getpixel((W - 1, 0))
+            return bytes(c != ground for c in part.getdata())
+        with tempfile.TemporaryDirectory() as out:
+            claude = term_rows(out, "- go home now")[1]
+            human = term_rows(out, "$ go home now")[1]
+        self.assertTrue(mask(claude) != mask(human), "the same text, another face")
+
 
 class Reproducible(unittest.TestCase):
     def test_a_re_render_gives_identical_frames(self):

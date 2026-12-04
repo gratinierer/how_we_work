@@ -15,7 +15,8 @@ Run from the repo root:
   ... --scene S10 [--scene S0a]                                           # only the named scenes, any mode
 
 Every frame is drawn on the native 540x675 canvas (the caption band on top, the workshop, the
-terminal below) with Pillow, no antialiasing, in the Spleen bitmap fonts, then integer-upscaled.
+terminal below) with Pillow, no antialiasing, in the Spleen bitmap fonts (the human's terminal lines
+in Sony Fixed), then integer-upscaled.
 The film opens on a dark stage with the presenter card, then the title fades in on the curtain.
 The caption band reads as a book's chapter title over a short phase description; the terminal
 reads as a dialogue, each turn under its speaker's label, one exchange at a time.
@@ -133,6 +134,10 @@ def load_bdf(name):
 
 FONT = load_bdf("spleen-8x16")
 TFONT = load_bdf("spleen-12x24")
+# The human's terminal lines, in a face of their own on the same 12x24 cell: Sony Fixed 12x24
+# (-Sony-Fixed-Medium-R-Normal--24-170-100-100-C-120-ISO8859-1), by Sony Corp., 1989, from
+# X.Org's font-sony-misc 1.0.4, unchanged; its permission notice is in fonts/LICENSE-sony.
+HFONT = load_bdf("sony-fixed-12x24")
 
 
 # ---------- the scene file and the values file ----------
@@ -484,8 +489,10 @@ def dialogue(shown):
 
 
 def typed(lines):
-    """What the human types, by terminal line: (line index, the chip a bot carries from the terminal)."""
-    return [(i, line[:2] + line[2:].strip()[:12]) for i, line in enumerate(lines) if line.startswith(("> ", "$ "))]
+    """What the human types, by terminal line: (line index, the chip a bot carries from the terminal):
+    a skill's whole name, anything else cut to 12 characters."""
+    return [(i, line[:2] + (line[2:].split()[0] if line.startswith("> /") else line[2:].strip()[:12]))
+            for i, line in enumerate(lines) if line.startswith(("> ", "$ "))]
 
 
 def role(bot):
@@ -968,7 +975,7 @@ def draw_terminal(d, take, t, typing):
                  for i, line in enumerate(lines[first:end], first) if t > starts[i]]
     shown = dialogue(shown)
     for row, (line, kind) in enumerate(shown):
-        line_at(d, (1, TERM_Y + row * TLH), line, kind, TFONT, TCW, TLH)
+        line_at(d, (1, TERM_Y + row * TLH), line, kind, HFONT if kind in (*HUMAN, "you") else TFONT, TCW, TLH)
     cursor = (1 + len(shown[-1][0]) * TCW, TERM_Y + (len(shown) - 1) * TLH) if shown else (1, TERM_Y)
     if int((take["term0"] + t) * 2) % 2 == 0 and cursor[0] + TCW <= W:
         d.rectangle([cursor[0], cursor[1], cursor[0] + TCW - 2, cursor[1] + TLH - 1], fill=TERM_FG)

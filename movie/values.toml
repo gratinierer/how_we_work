@@ -12,8 +12,7 @@ source = "logs"
 as_of = 2026-12-04
 repo = "how_we_work"
 issue = "#1"
-tracker = "local .stories/"
-labels = "5 default roles"
+labels = "default"
 gitignore = "Python"
 
 [tickets]  # S7, from issues/NN-*.md; titles shortened to <= 22 columns

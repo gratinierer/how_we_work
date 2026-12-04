@@ -37,7 +37,7 @@ curtain = "closed"
 presenter = "{opening.presenter}"
 title = "How to get your work done with agents"
 chapter = "Prologue · The film"
-caption = "A real story run, filmed from the human's chair: who types, and who does the work."
+caption = "A real story run, filmed from the human's chair: the human decides, the agents build."
 values = ["opening.presenter"]
 credits = ["main", "R:std", "R:spec", "R:sec", "I:impl", "M:merge"]
 cast = []
@@ -48,11 +48,11 @@ beats = []
 
 [[scene]]
 id = "S0a"
-video = 74
+video = 91
 drawing = "polished"
 chapter = "Chapter 0 · Setting the rules"
-caption = "Before any story, /setup-project writes the house rules every agent follows."
-values = ["setup.repo", "setup.issue", "setup.tracker", "setup.labels", "setup.gitignore"]
+caption = "Once per repo, /setup-project writes the house rules every agent follows."
+values = ["setup.repo", "setup.issue", "setup.labels", "setup.gitignore"]
 cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
@@ -62,19 +62,21 @@ terminal = """
 $ claude
 > /setup-project
 I see you started /setup-project.
-I'll write the house rules.
+I'll set up this repo, once.
 
-Should I use {setup.tracker} as tracker?
-> y
+Is {setup.repo} the GitHub repo for issues?
+> {setup.repo}, it holds the issues
 
-Should I add the {setup.labels}?
-> y
+Keep the default triage labels?
+> keep the {setup.labels} labels
 
-Should I create .gitignore for {setup.gitignore}?
-> y
+Which languages should .gitignore cover?
+> {setup.gitignore} only
 
-I wrote AGENTS.md, docs/agents/* and
-scripts/check ({setup.issue}).
+I wrote AGENTS.md, docs/agents/*,
+scripts/check and .gitignore.
+Should I commit these files?
+> commit them for {setup.issue}
 """
 beats = []
 
@@ -88,12 +90,11 @@ cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
-    "{setup.repo}/.stories/2-dev-process-movie/story.md",
 ]
 terminal = """
 > /start-story "visualize our process"
 I see you started /start-story.
-I'll open a story for your idea.
+I'll draft a frame for your idea.
 """
 beats = ["reading the idea", "opening the story"]
 
@@ -107,13 +108,12 @@ cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
-    "{setup.repo}/.stories/2-dev-process-movie/story.md",
 ]
 terminal = """
 In: storyboard, bots, MP4 and GIF.
 Out: /deliver, narration, music.
-Is anything wrong or missing?
-> nothing
+What's wrong or missing here?
+> nothing, the frame is right
 """
 beats = ["reading the idea", "drafting the frame"]
 
@@ -131,10 +131,18 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
 ]
 terminal = """
-Should the GIF be capped at 60 s?
+Q4: cap the GIF at 60 s and 8 MB?
 I recommend yes.
 > a real video too, and a short GIF
   for the README
+
+I opened issue #2. Should the story
+folder be 2-dev-process-movie?
+> 2-dev-process-movie, as proposed
+
+start-story is done. Next: file the
+uncertainties as tickets. Continue?
+> file the three uncertainties
 """
 beats = ["weighing an answer", "writing story.md"]
 
@@ -158,8 +166,8 @@ terminal = """
 I see you started /de-risk. I'll send
 out the Risk Scouts.
 
-Scouts 01 and 02 are running.
-03 waits for 01.
+Scout 01 sketches the mockup first.
+02 and 03 wait for 01.
 """
 beats = ["sketching frames", "timing a render", "reporting back"]
 
@@ -180,15 +188,16 @@ props = [
 ]
 terminal = """
 Which layout should the film use?
- 1) A, split screen
+ 1) A, split screen (recommended)
  2) B, zoom into the machine
-> 1
+Reply with the number of your choice.
+> A, the split screen
 """
 beats = ["recording the verdict"]
 
 [[scene]]
 id = "S6"
-video = 24
+video = 27
 chapter = "Chapter 6 · Writing the spec"
 caption = "The decisions are written down in spec.md, before any code."
 values = ["setup.repo"]
@@ -203,15 +212,19 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/spec.md",
 ]
 terminal = """
-De-risk is done.
-Should I write the spec now?
-> y
+de-risk is done. Next: /to-spec 2.
+Shall we continue with it now?
+> go on, write the spec
+
+One test seam: the render command.
+Does that match what you expect?
+> one seam, the render command
 """
 beats = ["reading the answers", "writing spec.md"]
 
 [[scene]]
 id = "S7"
-video = 30
+video = 32
 chapter = "Chapter 7 · Cutting tickets"
 caption = "The spec is cut into small tickets, each naming what blocks it."
 values = ["tickets.count", "tickets.first", "tickets.last", "tickets.t04", "tickets.t05",
@@ -228,20 +241,23 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/issues/{tickets.first}..{tickets.last}",
 ]
 terminal = """
-Should I cut the spec into tickets?
-> y
+to-spec is done. Next: /to-tickets.
+Shall we continue with it now?
+> cut the spec into tickets
 
-I cut {tickets.count} tickets:
+I drafted {tickets.count} tickets:
  04 {tickets.t04}
  05 {tickets.t05}
      Blocked by: {tickets.t05_blocked_by}
  15 {tickets.t15}
+Does the granularity feel right?
+> right size, publish them
 """
 beats = ["reading spec.md", "drawing blockers"]
 
 [[scene]]
 id = "S8"
-video = 36
+video = 42
 chapter = "Chapter 8 · Reviewing the plan"
 caption = "A fresh reviewer checks the plan before any code: {story_review.rounds} rounds."
 values = ["story_review.rounds", "story_review.first_new", "story_review.final_open",
@@ -260,10 +276,15 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/review.md",
 ]
 terminal = """
-How should I review the plan?
+The tickets are published. Next:
  a) /review-story 2 auto 3
  b) /review-story 2
-> a
+Which one, or none?
+> a, review and fix up to 3 rounds
+
+{story_review.author} wrote the plan.
+Which model should review it?
+> {story_review.reviewer} reviews the plan
 
 Round 1 found {story_review.first_new} findings.
 After {story_review.rounds} rounds, {story_review.final_open} are open.
@@ -277,7 +298,8 @@ video = 54
 chapter = "Chapter 9 · Building it"
 caption = "One implementer per ticket writes the code, test first, in turn."
 values = ["implement.runs", "implement.merged", "implement.stopped", "tickets.t04",
-          "tickets.t05", "tickets.t06", "setup.repo", "tickets.first", "tickets.last"]
+          "tickets.t05", "tickets.t06", "code_review.author", "code_review.reviewer", "setup.repo",
+          "tickets.first", "tickets.last"]
 cast = ["I:04", "M:merge"]
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
@@ -295,6 +317,10 @@ terminal = """
 > /implement-story 2
 I see you started /implement-story.
 I'll wake up the Codesmith.
+
+{code_review.author} builds. Which model
+should review the code?
+> {code_review.reviewer} reviews the code
 
 04 {tickets.t04}: merged
 05 {tickets.t05}: implementing
@@ -327,9 +353,8 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/code-review.md",
 ]
 terminal = """
-> /review-code base..HEAD auto 6
-I see you started /review-code.
-I'll call three reviewers at once.
+All tickets are merged. I'll run
+/review-code: three reviewers at once.
 
 scripts/check is {code_review.check}.
 Findings: Standards {code_review.standards}, Spec {code_review.spec},
@@ -341,7 +366,7 @@ beats = ["spawn", "reading the diff", "report cards fly back", "the table fills 
 
 [[scene]]
 id = "S11"
-video = 24
+video = 26
 chapter = "Chapter 11 · Closing"
 caption = "Tickets and story move to done/."
 values = ["close.done", "setup.repo"]
@@ -361,7 +386,7 @@ props = [
 terminal = """
 The review is clean. Closed {close.done}.
 Should I move story 2 to done/?
-> y
+> move story 2 to done/
 """
 beats = ["moving the tickets", "moving the story"]
 
