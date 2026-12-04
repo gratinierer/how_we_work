@@ -48,6 +48,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-05T13:30Z | review | 88814dd27c | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 2 new (1 advisory), 0 resolved, 1 open | delta: story extension 9 (third opening verdict), spec "Title opening", "Scrub check", "Exceptions", "Order of work", new tickets 23 and 24, 07 and 09-12 re-blocked, 21 and 22 closed (closures follow the tracker); R36, R38, R39 still advisory; mixed commit 1bcba47 (movie/render.py); last four review rows are delta passes, a full pass may be due; auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 | 2026-12-05T13:40Z | walkthrough | 184580eb8b | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-05T14:00Z | walkthrough | 3efa99480d | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
+| 2026-12-05T14:10Z | review | 80bac9fcb9 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 0 new, 0 resolved, 0 open | delta: the R41 Exceptions line in spec.md; closure audit: R41 waiver holds (dated user reason, matching Exceptions line for rule 5); reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 
 ## Findings
 
