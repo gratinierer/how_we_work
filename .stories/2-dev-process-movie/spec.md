@@ -106,7 +106,9 @@ setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
 video and 3 s in the GIF (totals ~2:38 and ~58 s). Scene numbers are not
 renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
 and caption from this description, in the storyboard's style, and the
-animatic verdict settles them.
+animatic verdict settles them. The terminal prompt in every scene is the
+bare `$ `, replacing the storyboard's `sfa $` (the old repo; short for the
+GIF's ~40 columns per half).
 
 **Scene file.** One committed data file is the single source of the film's
 structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
@@ -156,7 +158,7 @@ shown as it happened. Model badges "Sonnet reviews Opus's code" in S8/S10.
 or any caption contains a forbidden pattern: usernames, emails, the GitHub
 owner, account IDs or ARNs, absolute paths, commit hashes, finding texts,
 timestamps. Allowed: skill and file names, shortened ticket titles, `#2`,
-model family names, a bare shell prompt.
+model family names, the bare `$ ` prompt.
 
 **Endings** (03). Video: the mirror wink (README appears, zoom into its
 GIF, whose first frame is S0) and an end card with "numbers as of <date>",

@@ -10,6 +10,6 @@ The render fails when the scene file, the values file or any caption contains a 
 ## Acceptance criteria
 
 - [ ] The render exits non-zero and names the offending field for each forbidden class: usernames, emails, the GitHub owner, account IDs or ARNs, absolute paths, commit hashes, finding texts, timestamps
-- [ ] Allowed text passes: skill and file names, shortened ticket titles, `#2`, model family names, a bare shell prompt
+- [ ] Allowed text passes: skill and file names, shortened ticket titles, `#2`, model family names, the bare `$ ` prompt
 - [ ] A test per forbidden class and one for the allowed set, through the render command
 - [ ] The real scene and values files pass
