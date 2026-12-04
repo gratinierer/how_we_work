@@ -170,8 +170,8 @@ model family names, the bare `$ ` prompt.
 
 **Endings** (03). Video: the mirror wink (README appears, zoom into its
 GIF, whose first frame is S0) and an end card with "numbers as of <date>",
-the Spleen credit, and the note that the refresh commit's own review is the
-one the movie doesn't show. GIF: a file card for the GIF itself, "Made the
+the Spleen credit, and the note that the last run's review (tickets 13–15,
+the refresh commit included) is the one the movie doesn't show. GIF: a file card for the GIF itself, "Made the
 way it shows."
 
 **Outputs.** The GIF is committed (README embed); the MP4 is not committed.
