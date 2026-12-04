@@ -17,12 +17,16 @@ Last reviewed: 2026-12-04
 3. Anything published — rendered videos and GIFs, the README, docs, and
    GitHub issue or PR text — contains no personal or account data: no
    usernames, emails, GitHub owner names, account IDs or ARNs, absolute home
-   paths, or hostnames. The repo name alone is allowed.
+   paths, or hostnames. The repo name alone is allowed, and so is this repo's
+   own URL (which carries the owner) on the video's end card, in the movie's
+   values file that feeds it, in the README and in the tracker docs
+   (`docs/agents/`, `.stories/`).
 4. Generated public assets pass an automated scrub check before they are
    written. A check that finds a forbidden value fails; it never just warns.
 5. Values that identify the machine or the person (git user, remote owner)
    may be read at run time to check against, but are never written into a
-   committed file or an output.
+   committed file or an output, except this repo's own URL where rule 3
+   allows it.
 
 ## Dependencies and code execution
 

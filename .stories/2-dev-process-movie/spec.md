@@ -170,8 +170,12 @@ shown as it happened. Model badges "Sonnet reviews Opus's code" in S8/S10.
 
 **Scrub check** (03). The render fails when the scene file, the data file
 or any caption contains a forbidden pattern: usernames, emails, the GitHub
-owner, account IDs or ARNs, absolute paths, commit hashes, finding texts,
-timestamps. Allowed: skill and file names, shortened ticket titles, `#2`,
+owner, account IDs or ARNs, hostnames and URLs, absolute paths, commit
+hashes, finding texts, timestamps (rules 3 and 4). One exact string is
+exempt: this repo's URL, held in the values file (so frames stay
+identical), checked at render time to equal the `origin` remote's URL, and
+allowed only on the video's end card (rule 3); the owner stays forbidden
+everywhere else. Allowed: skill and file names, shortened ticket titles, `#2`,
 model family names, the bare `$ ` prompt. The username and the GitHub owner
 are read at render time by the scrub check alone, from `git config
 user.name` and the `origin` remote's owner, so they never enter the repo;
@@ -180,7 +184,9 @@ pass a fixture list instead (R11, the user's decision).
 
 **Endings** (03). Video: the mirror wink (README appears, zoom into its
 GIF, whose first frame is S0) and an end card with "numbers as of <date>",
-the Spleen credit, and the note that the last run's review (tickets 13–15,
+this repo's URL, the Spleen credit as font, author and licence without a
+URL ("Spleen by Frederic Cambus, BSD-2-Clause"), and the note that the last
+run's review (tickets 13–15,
 the refresh commit included) is the one the movie doesn't show. GIF: a file card for the GIF itself, "Made the
 way it shows."
 

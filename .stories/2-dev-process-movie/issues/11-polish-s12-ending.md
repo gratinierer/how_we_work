@@ -9,6 +9,6 @@ The video ends with its end card and the mirror wink (spec: "Endings"; 03 answer
 
 ## Acceptance criteria
 
-- [ ] End card: "numbers as of <date>" from the values file, the Spleen credit, and the note that the last run's review (tickets 13–15, the refresh commit included) is the one the movie doesn't show
+- [ ] End card: "numbers as of <date>" from the values file, this repo's URL (from the values file; the scrub check confirms it matches the `origin` remote), the Spleen credit as font, author and licence without a URL, and the note that the last run's review (tickets 13–15, the refresh commit included) is the one the movie doesn't show
 - [ ] Mirror wink: the README appears and the camera zooms into its GIF, whose first frame is S0
 - [ ] `/deliver` at most as a closing title card
