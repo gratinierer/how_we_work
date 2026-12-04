@@ -18,6 +18,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T16:00Z | review | e312d310cd | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 0 new, 0 resolved, 2 still open | delta: spec.md and 04 changed by the R2/R3 fixes; closure audit: R2, R3 hold; auto round 2; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR |
 | 2026-12-04T16:10Z | walkthrough | 2d9255fb29 | claude-opus-5-5 (auto) | 0 new, 0 resolved, 2 still open | auto walkthrough, not a review pass |
 | 2026-12-04T16:30Z | walkthrough | e86ca3e655 | claude-opus-5-5 with the user | 0 new, 2 resolved, 0 still open | walkthrough, not a review pass |
+| 2026-12-04T16:45Z | review | 2a957b9ba5 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 2 new (1 advisory), 0 resolved, 1 still open | delta: R1/R4 fixes in spec.md, 04, 05, 15; closure audit: R1, R4 hold; auto round 1; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR |
 
 ## Findings
 
@@ -30,3 +31,5 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R5 | advisory | convention | done/01, done/02, done/03 | The closed uncertainty tickets keep their `Label:` lines, though "Closing an issue or story" deletes it for completed issues. failed test: the line names no checkable decision and changes no gate. | |
 | R6 | advisory | factual | done/01 | Ticket 01's artifact link `../artifacts/01-look-and-feel-mockup/` resolves to `issues/artifacts/`; 02 and 03 use `../../artifacts/`. failed test: the path is also named in plain text and cited correctly in the spec. | |
 | R7 | advisory | staleness | map.md | The map's 01 decision line still says "~55 s GIF / ~2:28 video"; the spec has ~58 s / ~2:38 after S0a. failed test: the spec carries the corrected totals; the map is only a context pointer. | |
+| R8 | open | completeness | 15, spec.md | Ticket 15 says S10 shows "the `/review-code` that covered tickets 04–14" and S11 "every other ticket in `issues/done/`", but `implement-story` runs its `review-code` only once the frontier is empty and moves tickets to `done/` only after that review, so when 15 runs the review of 13–14 and their closing don't exist yet, and "one more `/review-code`" would be the same run's single review. | |
+| R9 | advisory | staleness | spec.md | Further Notes' 03 bullet still says "the post-close refresh commit" while step 5 and user story 26 now say last ticket. failed test: it is a historical note carried from ticket 03, and step 5 records the move. | |
