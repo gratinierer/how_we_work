@@ -43,6 +43,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-05T00:10Z | review | 0ed0b2767c | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 1 new (1 advisory), 0 resolved, 0 open | delta: story extension 6, spec "Order of work" step 3, tickets 07, 09-12, new 17 and 18, 08 closed as merged into 17 (closure holds); R14 moot; R26, R32 still advisory; auto round 1, stop clean; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 | 2026-12-05T09:00Z | review | 11ebd66c34 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 2 new, 0 resolved, 2 open | delta: story extension 7 (opening verdict), spec "Cast on stage", "Pace", "Render command", new tickets 19 and 20, 07 and 09-14 re-blocked on 20, 17 and 18 closed (closures follow the tracker); no closures to audit; R32 and R33 widened, still advisory; auto round 1; reviewer same family as author and orchestrator (weaker independence); last four review rows all delta: a `full` pass may be due |
 | 2026-12-05T09:15Z | walkthrough | 6531ff9ccf | claude-opus-5-5 (auto) | 0 new, 2 resolved, 0 still open | auto walkthrough, not a review pass |
+| 2026-12-05T09:30Z | review | ff3246e427 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 0 new, 0 resolved, 0 open | delta: the R34 fix in spec user story 12 and the R35 criteria in 07, 09, 10; closure audit: R34, R35 hold; advisories untouched; auto round 2, stop clean; reviewer same family as author and orchestrator (weaker independence) |
 
 ## Findings
 
