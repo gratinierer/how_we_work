@@ -10,6 +10,7 @@ S10, the climax, is polished after the opening verdict (18): the three reviewer 
 ## Acceptance criteria
 
 - [ ] Sub-agents are half size on dotted lines from the conductor's baton, and walk in from the wings and off again (story extension 4)
+- [ ] Each reviewer enters only when the conductor calls it, with its name card and one-line role shown as it enters (Standards, Spec, Security), and walks off when its report is handed back (spec "Cast on stage", story extension 7)
 - [ ] The conductor and the three reviewers fit side by side across the workshop band of the portrait frame
 - [ ] S10 shows, on the one stage without a cut, the three reviewers spawning, working and reporting back, with the in-between beats settled in 06
 - [ ] In S10 the reviewers take the code from the conductor and carry their report cards back by hand (story extension 4 addendum)
