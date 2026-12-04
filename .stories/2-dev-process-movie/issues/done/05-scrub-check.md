@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 04
 
 # 05: Scrub check: the render refuses forbidden text

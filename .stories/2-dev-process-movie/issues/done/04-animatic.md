@@ -1,4 +1,3 @@
-Label: ready-for-agent
 
 # 04: Animatic: the whole film from the scene file
 
