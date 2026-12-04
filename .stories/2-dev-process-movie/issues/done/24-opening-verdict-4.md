@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 23
 
 # 24: Fourth opening verdict: judge the reworked opening, decide how to go on
