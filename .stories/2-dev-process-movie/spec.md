@@ -54,7 +54,7 @@ stays watchable at every step.
 9. As an outsider, I want continuous action between the milestones (agents reading, checking, thinking, handing work on), so that it feels like a movie, not a slideshow.
 10. As an outsider, I want captions instead of audio, so that I can watch muted on LinkedIn or in a talk.
 11. As an outsider, I want bad news shown as it happened (a stopped ticket, a finding waiting for the human), so that I trust the movie is honest.
-12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 648 px, so that I get the idea without leaving the page.
+12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 540 px, so that I get the idea without leaving the page.
 13. As a README visitor, I want the GIF under "How to get your work done with agents" with alt text, so that it is findable and accessible.
 14. As a reader of `docs/agents/issue-tracker.md`, I want a link from "Story workflow" to the movie, so that the prose and the picture meet.
 15. As the maintainer, I want a rough animatic of the whole film first, so that I can decide scenes, order and timing before anyone polishes a scene.
