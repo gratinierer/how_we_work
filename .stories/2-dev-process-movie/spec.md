@@ -182,7 +182,7 @@ bots with one silhouette per role: conductor main agent, Standards, Spec
 (also the `review-story` reviewer), Security as a police bot, Implementer,
 Merger (with the shorter, chunkier heads asked for in 01's verdict).
 Sub-agents are half size on dotted lines from the conductor's baton.
-Keyboard hands only in S1 and S3. Spleen 5×8 and 6×12 bitmap fonts.
+The human appears only as the typing in the terminal: no keyboard hands (story extension 4, R23). Spleen 5×8 and 6×12 bitmap fonts.
 
 **In-between action** (01 addendum). Every phase shows agents working
 between milestones: reading files, running checks, weighing a finding,
