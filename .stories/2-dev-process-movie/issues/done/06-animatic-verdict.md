@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 04, 16
 
 # 06: Animatic verdict: settle scenes and orchestration
