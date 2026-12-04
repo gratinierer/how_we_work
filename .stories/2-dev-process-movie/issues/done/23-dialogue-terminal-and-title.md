@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 22
 
 # 23: Rework the opening: dialogue terminal, chapter banner, title opening, nicknames
