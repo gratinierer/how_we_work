@@ -20,6 +20,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T16:30Z | walkthrough | e86ca3e655 | claude-opus-5-5 with the user | 0 new, 2 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-04T16:45Z | review | 2a957b9ba5 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 2 new (1 advisory), 0 resolved, 1 still open | delta: R1/R4 fixes in spec.md, 04, 05, 15; closure audit: R1, R4 hold; auto round 1; reviewer same family as author and orchestrator (weaker independence); security skipped: empty; no Accepted ADR |
 | 2026-12-04T16:50Z | walkthrough | e904e492dc | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
+| 2026-12-04T17:20Z | walkthrough | 8592ea1798 | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 
 ## Findings
 
