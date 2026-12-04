@@ -39,8 +39,11 @@ visitors, LinkedIn, talks, colleagues.
 - Bot characters for the agents; parallel sub-agents visibly spawn and
   report back, as the climax
 - Real skill names and the real files each step leaves behind
-- **Detailed cut:** a video (MP4), on-screen captions, no audio
-- **README cut:** a looping GIF, ≤ 60 s, ≤ 8 MB, legible at 800 px wide
+- **Mobile first:** one portrait 4:5 master for every cut, stacked: the
+  workshop on top, a caption band in the middle, the terminal below
+- **Detailed cut:** a video (MP4, 1080×1350), on-screen captions, no audio
+- **README cut:** a looping GIF (648×810), ≤ 60 s, ≤ 8 MB, legible at
+  648 px in the README and at full width on a phone
 - One reproducible source in the repo that renders both cuts
 - A README embed under "How this repo is built" with alt text, plus a link
   from "Story workflow" in `docs/agents/issue-tracker.md`
@@ -123,3 +126,32 @@ Grill round (recommendation → answer):
 7. No new uncertainty ticket: S0a reuses the settled look (01), pipeline
    (02) and scripting (03), so the story goes straight to `to-spec`?
    → **Yes.**
+
+**Story extension 2: mobile first** (2026-12-04, after the first reviews,
+before implementation):
+
+> as i also want to launch the movie on mobile: shouldn't we render it with
+> horizontal split, robots up, shell down with a mobile first optimized
+> resolution?
+
+Grill rounds (recommendation → answer):
+
+1. One portrait master for every cut (video, README GIF, talks), replacing
+   01's layout A, rather than a second layout beside it? → **Yes.**
+2. Aspect 4:5 (shows uncropped in the LinkedIn feed, sane height in a
+   README) rather than 9:16? → **Yes.**
+3. Captions in a band between the workshop and the terminal, clear of the
+   players' bottom overlays? → **Yes.**
+4. Native canvas 216×270, integer-upscaled: video ×5 (1080×1350), GIF ×3
+   (648×810, fits the README column), preview 216×270; sprites keep their
+   cell sizes; ~43 terminal columns? → **Yes.**
+5. Starting split top to bottom: workshop 140 px, caption band 26 px (two
+   lines of ~36 characters), terminal 104 px (13 lines); the 06 verdict may
+   retune it? → **Yes.**
+6. GIF caps stay ≤ 60 s and ≤ 8 MB; "legible" means at 648 px in the README
+   and at full width on a phone? → **Yes.**
+7. Closed artifacts 01 and 02 stay as history; the animatic re-lays each
+   landscape storyboard frame (right half, the workshop, on top; left half,
+   the terminal, below)? → **Yes.**
+8. Record it as a story extension, update spec, tickets 04, 07, 13 and issue
+   #2, then re-review the story? → **Yes.**

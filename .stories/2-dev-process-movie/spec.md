@@ -52,12 +52,12 @@ stays watchable at every step.
 9. As an outsider, I want continuous action between the milestones (agents reading, checking, thinking, handing work on), so that it feels like a movie, not a slideshow.
 10. As an outsider, I want captions instead of audio, so that I can watch muted on LinkedIn or in a talk.
 11. As an outsider, I want bad news shown as it happened (a stopped ticket, a finding waiting for the human), so that I trust the movie is honest.
-12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 800 px, so that I get the idea without leaving the page.
+12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 648 px, so that I get the idea without leaving the page.
 13. As a README visitor, I want the GIF under "How this repo is built" with alt text, so that it is findable and accessible.
 14. As a reader of `docs/agents/issue-tracker.md`, I want a link from "Story workflow" to the movie, so that the prose and the picture meet.
 15. As the maintainer, I want a rough animatic of the whole film first, so that I can decide scenes, order and timing before anyone polishes a scene.
 16. As the maintainer, I want the scenes defined as data in one file (order, duration, caption, frame, values used), so that reordering, cutting or stretching a scene is a one-line edit.
-17. As the maintainer, I want a fast preview mode (native 400×225, 10 fps, GIF only), so that each check of a change comes back almost instantly.
+17. As the maintainer, I want a fast preview mode (native 216×270, 10 fps, GIF only), so that each check of a change comes back almost instantly.
 18. As the maintainer, I want to render a single scene by name, so that I can iterate on one scene without rendering the film.
 19. As the maintainer, I want a contact sheet with one still per scene, so that I can judge the arc at a glance.
 20. As the maintainer, I want to give a verdict on the animatic before polishing starts, so that the expensive work follows a settled plan.
@@ -72,9 +72,10 @@ stays watchable at every step.
 29. As the maintainer, I want the rendered GIF committed and the MP4 left out of git, so that the README embed works and the repo stays small.
 30. As the maintainer, I want the Spleen font credited in the README and on the end card, so that its BSD-2-Clause licence is honoured.
 31. As the maintainer, I want the render's tests to run in `scripts/check`, so that reviews and CI catch a broken movie build.
-32. As a LinkedIn viewer, I want the video at 1600×900, so that it looks sharp in the feed.
+32. As a LinkedIn viewer on a phone, I want the video in portrait 4:5 at 1080×1350, so that it fills the feed uncropped and stays sharp.
 33. As a viewer of the video, I want the ending mirror wink (the README appears, the camera zooms into its GIF), so that the recursion lands.
 34. As a viewer of the GIF, I want the closing file card "Made the way it shows.", so that I get the recursion in the short cut too.
+35. As a phone viewer, I want the bots on top, the captions in the middle and the shell below, so that I can follow both without turning the phone.
 
 ## Implementation Decisions
 
@@ -82,7 +83,8 @@ stays watchable at every step.
 sequencing):
 
 1. **Animatic.** One render of the whole film from the scene file: each
-   scene shows its storyboard ASCII frame (terminal left, workshop right)
+   scene shows its storyboard ASCII frame, re-laid stacked (workshop on top,
+   terminal below)
    drawn with the terminal font on the real timeline, its caption, and
    placeholder bots (labelled boxes that appear or slide). Ships with the
    scene file, the preview mode, the scene filter and the contact sheet.
@@ -129,15 +131,21 @@ starting from the spike's code (render script, sprites, fonts, lock file),
 which lives only on the local branch `proto/2-02-rendering-pipeline`, not on
 the story branch. Modes:
 
-- full: MP4 1600×900, h264 yuv420p, 30 fps, animated typing; and the GIF
-  800×450, 10 fps, one exact palette, no dithering, lines appear at once;
-- preview: native 400×225, 10 fps, GIF only;
+- full: MP4 1080×1350, h264 yuv420p, 30 fps, animated typing; and the GIF
+  648×810, 10 fps, one exact palette, no dithering, lines appear at once;
+- preview: native 216×270, 10 fps, GIF only;
 - scene filter: render only the named scene(s);
 - contact sheet: one PNG with one still per scene, in scene-file order.
 
-All modes draw at the native 400×225 canvas and upscale by an integer.
+All modes draw at the native 216×270 canvas (4:5, mobile first; story
+extension 2) and upscale by an integer: ×5 for the video, ×3 for the GIF.
 
-**Look** (01). Layout A, split screen; warm off-white background; HD pixel
+**Look** (01, layout changed by story extension 2). One portrait 4:5
+layout for every cut, stacked top to bottom: the workshop (140 px), a
+caption band (26 px, two lines of ~36 characters in the 6×12 font) and the
+terminal (104 px, 13 lines of ~43 columns in the 5×8 font); the animatic
+verdict may retune the split. This replaces 01's layout A. Warm off-white
+background; HD pixel
 bots with one silhouette per role: conductor main agent, Standards, Spec
 (also the `review-story` reviewer), Security as a police bot, Implementer,
 Merger (with the shorter, chunkier heads asked for in 01's verdict).
@@ -178,7 +186,7 @@ links to it.
   inside the renderer is tested directly, so scenes can move from animatic
   to polished drawing without touching the tests.
 - What the tests check:
-  - output dimensions per mode (1600×900 MP4, 800×450 GIF, 400×225 preview);
+  - output dimensions per mode (1080×1350 MP4, 648×810 GIF, 216×270 preview);
   - frame count equals the sum of scene durations × fps for the mode;
   - the scene filter renders only the named scenes;
   - the contact sheet holds one tile per scene, in scene-file order;
