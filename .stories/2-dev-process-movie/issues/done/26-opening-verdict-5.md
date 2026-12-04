@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 25
 
 # 26: Fifth opening verdict: judge the reworked flow, decide how to go on
