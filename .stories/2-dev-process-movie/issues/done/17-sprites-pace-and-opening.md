@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 16
 
 # 17: Sprites, pace and the opening: the first ~20 seconds
