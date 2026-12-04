@@ -47,6 +47,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-05T12:30Z | review | bc4b439eb3 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 4 new (4 advisory), 0 resolved, 0 open | delta: story extension 8 (second opening verdict), spec "Order of work", "Scenes" S0a, "One stage", "Cast on stage", new "One active half", "Pace", "Look"; new tickets 21, 22; 19 and 20 closed (closures follow the tracker); R13, R32 still advisory; auto round 1, stop clean; reviewer same family as author and orchestrator (weaker independence); last five review rows all delta: a `full` pass may be due |
 | 2026-12-05T13:30Z | review | 88814dd27c | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 2 new (1 advisory), 0 resolved, 1 open | delta: story extension 9 (third opening verdict), spec "Title opening", "Scrub check", "Exceptions", "Order of work", new tickets 23 and 24, 07 and 09-12 re-blocked, 21 and 22 closed (closures follow the tracker); R36, R38, R39 still advisory; mixed commit 1bcba47 (movie/render.py); last four review rows are delta passes, a full pass may be due; auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 | 2026-12-05T13:40Z | walkthrough | 184580eb8b | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
+| 2026-12-05T14:00Z | walkthrough | 3efa99480d | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 
 ## Findings
 
