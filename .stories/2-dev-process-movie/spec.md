@@ -97,7 +97,10 @@ sequencing):
 2. **User verdict on the animatic:** scenes, order, durations, captions and
    in-between beats are settled on it. The scene file records the outcome.
 3. **Polish scene by scene,** replacing placeholders with the HD pixel-art
-   bots and real motion: S10 (the climax) and S0a first, then the rest.
+   bots and real motion. First the sprites, the pace and the opening, S0
+   and S0a (17), then the user's verdict on those first ~20 s (18, story
+   extension 6), which decides how the rest goes on; then S10 (the climax)
+   and the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
 5. **Last ticket (15),** in the last `implement-story` run (13–15), after

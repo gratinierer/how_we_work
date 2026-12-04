@@ -255,3 +255,23 @@ Grill round (recommendation → answer):
      about 1.5× as a start (~4 min), settled at the video verdict (12).
    - e) The `~ beat ~` labels become drawn in-between actions in polish?
      → **Yes.**
+
+**Story extension 6: an opening checkpoint** (2026-12-04, before the
+polish run):
+
+> what about: render first 20 seconds, then recheck with me and decide, how
+> to go on?
+
+Grill round (recommendation → answer):
+
+1. A new first polish ticket, 17: the bot sprites for every role with hands
+   that hold and carry, the slower pace for the whole scene file, S0 on the
+   closed curtain and S0a lifting it; the rest still renders as the
+   animatic; 08 merges into it, 07 keeps S10 and the file zoom, 09 loses S0?
+   → **Yes.**
+2. A human checkpoint, 18: the user watches the first ~20 s and decides how
+   to go on (look, pace, curtain, and whether the rest is polished in one go
+   or with another checkpoint); 07, 09, 10 and 11 wait for it? → **Yes.**
+3. After a short story review, an `/implement-story` run builds only 17,
+   reviews it and stops at 18, with the opening rendered for the user?
+   → **Yes.**

@@ -1,4 +1,4 @@
-Label: ready-for-agent
+Label: wontfix
 Blocked by: 07
 
 # 08: Polish S0a: /setup-project lifts the curtain
@@ -14,3 +14,7 @@ The opening scene: the human types `/setup-project` and taps "y" through its sec
 - [ ] The repo shows as `how_we_work`, without an owner; values come from the values file (issue #1)
 - [ ] S1's "zzz → wakes up" becomes "the main bot looks up, ready"
 - [ ] 10 s in the video
+
+## Comments
+
+- 2026-12-04: merged into 17 by the user's decision (story extension 6, answer 1): the opening, S0 and S0a, is polished there with the sprites and the pace, before the opening verdict (18). Not done here. S1's "the main bot looks up, ready" moves to 09.
