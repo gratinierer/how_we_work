@@ -436,6 +436,19 @@ class Climax(unittest.TestCase):
         self.assertFalse(all(same(flips[k], resolved[k]) for k in opened), "open at first")
         self.assertTrue(same(flips[opened[-1]], resolved[opened[-1]]), "resolved before it shrinks")
 
+    def test_one_called_reviewer_hands_in_its_row_then_the_conductor_writes_the_rest(self):
+        with tempfile.TemporaryDirectory() as out:
+            stages = self.frames(out, variant(out, "plan.toml", ('called = ["R:std", "R:spec", "R:sec"]',
+                                                                 'called = ["R:plan"]'), scenes=self.REVIEW))
+            none = self.frames(out, variant(out, "none.toml", ('called = ["R:std", "R:spec", "R:sec"]',
+                                                               'called = ["R:plan"]'),
+                                            ('"Standards: no findings", ', ""), scenes=self.REVIEW))
+        opened = [k for k, s in enumerate(stages) if self.paper(s) > 0.6]
+        shown = [stages[k].crop((0, 172, W, WORKSHOP_H)).tobytes() for k in opened]
+        rows = [a for k, a in enumerate(shown) if k == 0 or a != shown[k - 1]]
+        self.assertGreaterEqual(len(set(rows)), 5, "the journal row, the reviewer's row, two more, the flip")
+        self.assertTrue(same(stages[-1], none[-1]), "the reviewer is gone and the zoom shrunk by the end")
+
     def test_the_model_badge_shows(self):
         with tempfile.TemporaryDirectory() as out:
             base = self.frames(out)
@@ -554,6 +567,15 @@ class TerminalDialogue(unittest.TestCase):
             _, output, _, command = term_rows(out, "Ready to go.\n> /go")[:4]
         self.assertNotEqual(colours(question), colours(output))
         self.assertNotEqual(colours(answer), colours(command))
+
+    def test_a_stopped_ticket_reads_as_bad_news(self):
+        colours = lambda row: set(c for _, c in row.getcolors())
+        with tempfile.TemporaryDirectory() as out:
+            stopped = term_rows(out, "Stopped: 07")[1]
+            none = term_rows(out, "Stopped: none")[1]
+            error = term_rows(out, "05: failed")[1]
+        self.assertTrue(colours(stopped) <= colours(error), "drawn like an error")
+        self.assertFalse(colours(none) <= colours(error), "none stopped is no bad news")
 
     def test_every_turn_starts_with_its_speakers_label(self):
         with tempfile.TemporaryDirectory() as out:

@@ -34,8 +34,9 @@
 #               gone by the scene's end)
 #   zoom        a file among the scene's props that grows out of the tree into an overlay
 #   zoom_rows   the zoom's rows: its journal row as it opens, then one row per called sub-agent
-#               as it hands in its card, or, with none called, the rows the conductor writes in
-#               one by one; a row ending "open" reads "resolved" once the fix lands
+#               as it hands in its card, then any rows the conductor writes in one by one (its
+#               fixes, once the crew's reports are in, or with none called, its answers); a row
+#               ending "open" reads "resolved" once the fix lands
 #   badge       a model badge on the stage while the called sub-agents are on ("Sonnet reviews Opus's code")
 #   credits     with the curtain closed: who steps in front of it, one by one, full size, with
 #               its name card, as main or role:label, like a film's "starring" credits
@@ -93,7 +94,7 @@ beats = []
 
 [[scene]]
 id = "S1"
-video = 27
+video = 16
 drawing = "polished"
 chapter = "Chapter 1 · An idea"
 caption = "A human has an idea and starts a story with one command."
@@ -112,7 +113,7 @@ beats = ["reading the idea", "opening the story"]
 
 [[scene]]
 id = "S2"
-video = 21
+video = 14
 drawing = "polished"
 chapter = "Chapter 2 · Agreeing on the scope"
 caption = "Claude drafts what is in and what is out. The human corrects it."
@@ -193,7 +194,7 @@ beats = ["sketching frames", "timing a render", "reporting back"]
 
 [[scene]]
 id = "S5"
-video = 24
+video = 15
 drawing = "polished"
 chapter = "Chapter 5 · The verdict"
 caption = "The human picks from what the scouts found. Claude records it."
@@ -218,6 +219,7 @@ beats = ["recording the verdict"]
 
 [[scene]]
 id = "S6"
+drawing = "polished"
 video = 27
 chapter = "Chapter 6 · Writing the spec"
 caption = "The decisions are written down in spec.md, before any code."
@@ -245,6 +247,7 @@ beats = ["reading the answers", "writing spec.md"]
 
 [[scene]]
 id = "S7"
+drawing = "polished"
 video = 32
 chapter = "Chapter 7 · Cutting tickets"
 caption = "The spec is cut into small tickets, each naming what blocks it."
@@ -278,13 +281,20 @@ beats = ["reading spec.md", "drawing blockers"]
 
 [[scene]]
 id = "S8"
-video = 42
+video = 54
 chapter = "Chapter 8 · Reviewing the plan"
 caption = "A fresh reviewer checks the plan before any code: {story_review.rounds} rounds."
 values = ["story_review.rounds", "story_review.first_new", "story_review.final_open",
           "story_review.reviewer", "story_review.author", "setup.repo", "tickets.first",
-          "tickets.last"]
-cast = ["R:plan"]
+          "tickets.last", "story_review.row_journal", "story_review.row_round1", "story_review.row_r1",
+          "story_review.row_r2", "story_review.row_last"]
+drawing = "polished"
+badge = "{story_review.reviewer} reviews {story_review.author}'s plan"
+called = ["R:plan"]
+zoom = "{setup.repo}/.stories/2-dev-process-movie/review.md"
+zoom_rows = ["{story_review.row_journal}", "{story_review.row_round1}", "{story_review.row_r1}",
+             "{story_review.row_r2}", "{story_review.row_last}"]
+cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
@@ -314,13 +324,15 @@ beats = ["reading the plan", "weighing a finding", "fixing it"]
 
 [[scene]]
 id = "S9"
-video = 54
+video = 77
 chapter = "Chapter 9 · Building it"
 caption = "One implementer per ticket writes the code, test first, in turn."
 values = ["implement.runs", "implement.merged", "implement.stopped", "tickets.t04",
           "tickets.t05", "tickets.t06", "code_review.author", "code_review.reviewer", "setup.repo",
           "tickets.first", "tickets.last"]
-cast = ["I:04", "M:merge"]
+drawing = "polished"
+called = ["I:04", "I:05", "I:06", "M:merge"]
+cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
@@ -343,15 +355,16 @@ should review the code?
 > {code_review.reviewer} reviews the code
 
 04 {tickets.t04}: merged
-05 {tickets.t05}: implementing
-06 {tickets.t06}: waiting
-Merged: {implement.merged}. Stopped: {implement.stopped}.
+05 {tickets.t05}: merged
+06 {tickets.t06}: merged
+Merged: {implement.merged}.
+Stopped: {implement.stopped}.
 """
 beats = ["red, green: tdd", "scripts/check green", "merging back"]
 
 [[scene]]
 id = "S10"
-video = 66
+video = 54
 chapter = "Chapter 10 · Three reviewers"
 caption = "The climax: standards, spec and security check the code at once."
 values = ["code_review.check", "code_review.rounds", "code_review.standards",
@@ -393,7 +406,8 @@ beats = ["spawn", "reading the diff", "report cards fly back", "the table fills 
 
 [[scene]]
 id = "S11"
-video = 26
+drawing = "polished"
+video = 30
 chapter = "Chapter 11 · Closing"
 caption = "Tickets and story move to done/."
 values = ["close.done", "setup.repo"]

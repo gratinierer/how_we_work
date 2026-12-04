@@ -76,9 +76,11 @@ HANDOVER, PAUSE = 0.15, 0.5
 # The review climax: a file zoom grows out of its tree line (and shrinks back) in ZOOM seconds;
 # the called reviewers work WORK seconds side by side once the last has its code.
 ZOOM, WORK = 1.2, 3.0
-# what a called sub-agent takes (a Risk Scout its question, a reviewer the code), what it hands
-# back, the fix, and an answer the conductor writes into a file zoom by itself
-CHIPS = dict(sub="question", R="code", report="report", fix="fix", answer="answer")
+# what a called sub-agent takes, by cast entry or else its role (a Risk Scout its question, the plan's
+# reviewer the plan, a code reviewer the code, an implementer its ticket, the Merger the branch), what
+# it hands back, the fix, and an answer the conductor writes into a file zoom by itself
+CHIPS = {"sub": "question", "R:plan": "plan", "R": "code", "I": "ticket", "M": "branch", "report": "report",
+         "fix": "fix", "answer": "answer"}
 # The terminal: the last line of an exchange is read before it clears, then a moment of empty
 # screen before the next exchange.
 READ, GAP = 1.2, 0.6
@@ -355,9 +357,9 @@ def load_scenes(path, values, only):
         if len(set(called)) < len(called) or set(called) & set(s.get("cast", [])):
             raise SystemExit(f"scene {s['id']}: called names must be unique and not in its cast")
         if zoom and (zoom not in [fill(p, s, values) for p in s.get("props", [])]
-                     or not rows or called and len(rows) != 1 + len(called)):
+                     or not rows or len(rows) < 1 + len(called)):
             raise SystemExit(f"scene {s['id']}: zoom must be one of its props, with zoom_rows: "
-                             f"a journal row and one row per called sub-agent, or without any, rows the conductor writes")
+                             f"a journal row, one row per called sub-agent, then any rows the conductor writes")
         if len(rows) > ZOOM_ROWS or any(len(r) > ZOOM_COLS for r in rows) or len(badge) * CW + 8 > W:
             raise SystemExit(f"scene {s['id']}: zoom_rows must fit {ZOOM_ROWS} rows of {ZOOM_COLS} columns, "
                              f"the badge the stage's width")
@@ -467,7 +469,7 @@ def scrub(scenes, values, ident):
 def kinds(lines, before="output"):
     """Each terminal line's kind, which gives its colour: what the human types at the shell
     ("prompt") or a skill they start ("skill", a badge), their answers, the agent's questions, what it
-    wrote, its results and verdicts, errors and open findings, or other output. An indented
+    wrote, its results and verdicts, errors, open findings and stopped tickets, or other output. An indented
     line goes on the line before it."""
     out = []
     for line in lines:
@@ -479,7 +481,7 @@ def kinds(lines, before="output"):
             kind = (out or [before])[-1]
         elif "?" in line or re.match(r" ?[a-z0-9]\) ", line):
             kind = "question"
-        elif re.search(r"\b(error|failed|blocked)\b|\b[1-9]\d* open\b", line, re.IGNORECASE):
+        elif re.search(r"\b(error|failed|blocked)\b|\b[1-9]\d* open\b|\bstopped: (?!none\b)", line, re.IGNORECASE):
             kind = "error"
         elif line.startswith("wrote "):
             kind = "file"
@@ -586,7 +588,8 @@ def plan(scene, prev, active, half, line_kinds):
     worked on last, whose branch is open) by a sub-agent on stage, in turn, or else the conductor.
     Each half keeps its own clock, which runs only in its turns. On a switch the active half
     greys out, then the other lights up and waits PAUSE before anything in it moves; half is the
-    half active as the scene starts. A crowded scene runs faster, pauses and all.
+    half active as the scene starts. A crowded scene runs its turns faster; its switches keep their pace,
+    unless a short scene can't hold them.
     Returns each bot's start and moves [(t0, t1, from, to, chip)], each file's spans in the tree
     [(path, shown from, shown until)], the cards and the credits in stage time, the terminal
     lines' starts in terminal time, and the turns [(half, film time, clock from, clock to)] with
@@ -649,7 +652,7 @@ def plan(scene, prev, active, half, line_kinds):
     # zoomed file in and it grows into its overlay with its journal row; then it calls each
     # sub-agent in turn, its card shown, which walks in beside it, takes its question or the code
     # to its slot, works there with the others, carries its report card back, its row filling the
-    # zoom, and walks off; with no sub-agent called, the conductor writes the zoom's rows itself.
+    # zoom, and walks off; the conductor writes the zoom's other rows itself, after the reports.
     # After the terminal's last exchange a called crew's fix lands, flipping open rows to resolved,
     # and the zoom shrinks back into its line before the scene's other new files come in.
     zoomed = dict(line=line_of(layout(keep + new[:1], zoom, scene["id"]), zoom) if zoom in new else None, grow=inf, flip=inf, rows=[[r, inf] for r in scene["zoom_rows"]])
@@ -660,12 +663,14 @@ def plan(scene, prev, active, half, line_kinds):
     elif zoom:  # already in the tree: it grows out of its line as the conductor looks on
         zoomed["line"] = line_of(layout(keep, zoom, scene["id"]), zoom)
         crew, base = [("main", 0, ZOOM, [(scene["home"], None)], [(zoomed, "grow", 0, 0)])], ZOOM
-    if zoom and not calls:  # the conductor writes the zoom's other rows itself, one by one
-        crew += [("main", 0, READ, [(scene["home"], CHIPS["answer"])], [(row, 1, 0, 1)]) for row in zoomed["rows"][1:]]
+    # the conductor writes the zoom's other rows itself, one by one, once the called crew's reports are in
+    after = base + len(calls) * (walk + leg) + WORK + len(calls) * (leg + READ) + leg if calls else 0
+    crew += [("main", after, READ, [(scene["home"], CHIPS["fix" if calls else "answer"])], [(row, 1, 0, 1)])
+             for row in zoomed["rows"][1 + len(calls):]]
     for k, c in enumerate(calls):
         beside = (scene["home"][0] + (-40 if calls[c][0] < scene["home"][0] else 40), scene["home"][1])
         called, report = base + k * (walk + leg), base + len(calls) * (walk + leg) + WORK + k * (leg + READ)
-        take = CHIPS.get(c.partition(":")[0], CHIPS["R"])
+        take = CHIPS.get(c) or CHIPS[c.partition(":")[0]]
         crew += [(c, called, walk, [(beside, None)], []), (c, 0, leg, [(calls[c], take)], []),
                  (c, 0, report - called - walk - leg, [(calls[c], take)], []),
                  (c, 0, leg, [(beside, CHIPS["report"])], [(zoomed["rows"][k + 1], 1, 0, 1)] if zoom else []),
@@ -720,14 +725,16 @@ def plan(scene, prev, active, half, line_kinds):
         stage_t = end
     timed = [x for x in timed if x[2] > x[1]]
     switches = sum(a != b for a, b in zip([half] + [h for h, _, _ in timed], [h for h, _, _ in timed]))
-    natural = sum(b - a for _, a, b in timed) + switches * (2 * HANDOVER + PAUSE)
+    work, switching = sum(b - a for _, a, b in timed), switches * (2 * HANDOVER + PAUSE)
     last = min(0.95 * dur, dur - 0.15)  # the end state stands by the last frame, at 10 fps too
-    rate = min(1.0, last / natural) if natural else 1.0  # a crowded scene: everything faster
+    # a crowded scene: its turns faster, its switches at their pace unless a short scene can't hold them
+    pace = 1.0 if switching <= last / 2 else min(1.0, last / (work + switching))
+    rate = min(1.0, (last - switching * pace) / work) if work else 1.0
     f, now, segs, lit = 0.0, half, [], []
     for which, a, b in timed:
         if which != now:  # the switch: the active half greys out, then the other lights up and waits
-            lit += [(f + HANDOVER * rate, None), (f + 2 * HANDOVER * rate, which)]
-            f, now = f + (2 * HANDOVER + PAUSE) * rate, which
+            lit += [(f + HANDOVER * pace, None), (f + 2 * HANDOVER * pace, which)]
+            f, now = f + (2 * HANDOVER + PAUSE) * pace, which
         segs.append((which, f, a, b))
         f += (b - a) * rate
     closed = lambda s: 1.0 if s["curtain"] == "closed" else 0.0

@@ -48,6 +48,12 @@ first_new = 7
 final_open = 0
 reviewer = "Sonnet"
 author = "Opus"
+# the file zoom's rows in review.md: short paraphrases, never verbatim log text
+row_journal = "review-story | auto rounds | Sonnet reads Opus's plan"
+row_round1 = "Round 1: 7 new findings, 3 of them advisory"
+row_r1 = "R1 when to refresh the values: waits for the human | open"
+row_r2 = "R2 S0a has no storyboard frame: fixed in auto | resolved"
+row_last = "Round 7: 0 new, 0 open. The plan is clean."
 
 [implement]  # S9, plan: every ticket merged, in ticket order
 source = "plan"
