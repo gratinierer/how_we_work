@@ -6,13 +6,13 @@ Label: ready-for-agent
 
 One `uv run` command renders the whole film as a rough animatic, so the user can watch every scene on the real timeline before anything is polished (spec: "Order of work" step 1, "Scene file", "Render command").
 
-The scene file lists S0, S0a, S1–S12 in order, each with its video duration, GIF duration, caption, frame and the values it shows. A first values file holds the known values (S7/S8 real, S9–S11 as `source: plan`, S0a from issue #1). Each scene draws its storyboard ASCII frame (terminal left, workshop right) in the Spleen terminal font, with its caption and placeholder bots: labelled boxes that appear or slide. The animatic replaces the 02 spike's code.
+The scene file lists S0, S0a, S1–S12 in order, each with its video duration, GIF duration, caption, frame and the values it shows. A first values file holds the known values (S7/S8 real, S9–S11 as `source: plan`, S0a from issue #1). Each scene draws its storyboard ASCII frame (terminal left, workshop right) in the Spleen terminal font, with its caption and placeholder bots: labelled boxes that appear or slide. The storyboard has no S0a frame, so this ticket drafts S0a's frame and caption from the spec's "Scenes" description, in the storyboard's style; the verdict in 06 settles them. The animatic replaces the 02 spike's code.
 
 ## Acceptance criteria
 
 - [ ] The command renders the full mode (MP4 1600×900 at 30 fps, GIF 800×450 at 10 fps), the preview mode (GIF 400×225 at 10 fps), the scene filter (only the named scenes) and the contact sheet (one still per scene, in scene-file order)
 - [ ] Reordering, cutting or changing a scene's duration or caption is an edit to the scene file only
-- [ ] Every scene, S0a included, appears with its storyboard frame and caption; the in-between beats show as captioned placeholders
+- [ ] Every scene appears with its storyboard frame and caption, S0a with its drafted frame and caption; the in-between beats show as captioned placeholders
 - [ ] The render reads only the scene file and values file, never `.stories/` or git
 - [ ] Tests drive only the render command: dimensions per mode, frame count = sum of durations × fps, scene filter, contact-sheet tiles, identical frames on a re-render; small fixture scene files keep them fast, plus one preview render of the real scene file
 - [ ] `scripts/check` runs the tests and stays quiet on success

@@ -102,7 +102,9 @@ dark workshop of switched-off bots, and each file it writes (`AGENTS.md`,
 becomes "the main bot looks up, ready". The human taps "y" through the
 setup sections; the repo shows as `how_we_work`. S0a takes 10 s in the
 video and 3 s in the GIF (totals ~2:38 and ~58 s). Scene numbers are not
-renumbered.
+renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
+and caption from this description, in the storyboard's style, and the
+animatic verdict settles them.
 
 **Scene file.** One committed data file is the single source of the film's
 structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
