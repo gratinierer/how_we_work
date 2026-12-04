@@ -283,8 +283,7 @@ Which one, or none?
 > a, review and fix up to 3 rounds
 
 {story_review.author} wrote the plan.
-Which model should review it?
-> {story_review.reviewer} reviews the plan
+{story_review.reviewer} reviews it.
 
 Round 1 found {story_review.first_new} findings.
 After {story_review.rounds} rounds, {story_review.final_open} are open.
