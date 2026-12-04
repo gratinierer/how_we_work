@@ -21,8 +21,9 @@ Last reviewed: 2026-12-04
    own URL (which carries the owner) on the video's end card, in the movie's
    values file that feeds it, in the README and in the tracker docs
    (`docs/agents/`, `.stories/`). The project contact address
-   `watchdog@botrefugium.com` is allowed on the video's end card and in the
-   values file that feeds it.
+   `watchdog@botrefugium.com` is allowed on the video's end card, in the
+   values file that feeds it and in the tracker docs (`docs/agents/`,
+   `.stories/`), and so is the `botrefugium.com` domain in the tracker docs.
 4. Generated public assets pass an automated scrub check before they are
    written. A check that finds a forbidden value fails; it never just warns.
 5. Values that identify the machine or the person (git user, remote owner)
