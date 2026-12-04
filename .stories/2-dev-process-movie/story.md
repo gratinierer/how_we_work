@@ -275,3 +275,41 @@ Grill round (recommendation → answer):
 3. After a short story review, an `/implement-story` run builds only 17,
    reviews it and stops at 18, with the opening rendered for the user?
    → **Yes.**
+
+**Story extension 7: the opening verdict** (2026-12-05, the user's verdict on
+ticket 17's polished opening, closing 18):
+
+> some points:
+> * we have to intoduce each agent
+> * everything moves much to fast, have the speed
+> * terminal needs more colour, especially question-answer
+> * the resoution is to low, too "pixely"
+> * the files must be redered as a tree (maybe not all files are show at each moment)
+> * "how this repo is built" is a bad claim "how gte your work done with agent" or so
+
+Grill round (recommendation → answer):
+
+1. Each bot gets a name card and a one-line role as it wakes in S0a? →
+   **"not all agents on the stage each time, they leave the stage, if no
+   work is todo for an agent and come back (with name shown), when
+   requested by the orchestrator"**: a sub-agent is on stage only while it
+   has work; it leaves when idle and walks back in when the orchestrator
+   calls it, its name card and one-line role shown each time it enters.
+   The conductor stays on stage all film.
+2. Everything at half speed (walks, carries, typing), scenes stretched to
+   fit, the film about 7–8 min? → **Yes.**
+3. Terminal colours: `$ ` prompt dim grey, the human's typing bright white,
+   the agent's questions cyan, the human's answers bold green, "wrote …"
+   and file names yellow, results and verdicts magenta, errors and open
+   findings red; the carried chips keep their line's colour? → **Yes.**
+4. Resolution: finer pixel art, drawn at 540×675 and scaled ×2 to
+   1080×1350, bots redrawn with more detail, larger bitmap fonts?
+   → **Yes (a).**
+5. The shelf becomes a growing file tree like `tree`'s output; bots carry a
+   file to its place in it; only the branch being worked on is open, the
+   rest fold to `…`; the file zoom grows out of a file's tree line?
+   → **Yes.**
+6. The title becomes "How to get your work done with agents", on the curtain and as the
+   README section heading? → **Yes.**
+7. Ticket 19 reworks the opening with all of the above, then another opening
+   checkpoint (20) before S10 and the rest? → **Yes.**

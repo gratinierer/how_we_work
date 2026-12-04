@@ -55,11 +55,11 @@ stays watchable at every step.
 10. As an outsider, I want captions instead of audio, so that I can watch muted on LinkedIn or in a talk.
 11. As an outsider, I want bad news shown as it happened (a stopped ticket, a finding waiting for the human), so that I trust the movie is honest.
 12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 648 px, so that I get the idea without leaving the page.
-13. As a README visitor, I want the GIF under "How this repo is built" with alt text, so that it is findable and accessible.
+13. As a README visitor, I want the GIF under "How to get your work done with agents" with alt text, so that it is findable and accessible.
 14. As a reader of `docs/agents/issue-tracker.md`, I want a link from "Story workflow" to the movie, so that the prose and the picture meet.
 15. As the maintainer, I want a rough animatic of the whole film first, so that I can decide scenes, order and timing before anyone polishes a scene.
 16. As the maintainer, I want the scenes defined as data in one file (order, duration, caption, frame, values used), so that reordering, cutting or stretching a scene is a one-line edit.
-17. As the maintainer, I want a fast preview mode (native 216×270, 10 fps, GIF only), so that each check of a change comes back almost instantly.
+17. As the maintainer, I want a fast preview mode (native 540×675, 10 fps, GIF only), so that each check of a change comes back almost instantly.
 18. As the maintainer, I want to render a single scene by name, so that I can iterate on one scene without rendering the film.
 19. As the maintainer, I want a contact sheet with one still per scene, so that I can judge the arc at a glance.
 20. As the maintainer, I want to give a verdict on the animatic before polishing starts, so that the expensive work follows a settled plan.
@@ -99,8 +99,10 @@ sequencing):
 3. **Polish scene by scene,** replacing placeholders with the HD pixel-art
    bots and real motion. First the sprites, the pace and the opening, S0
    and S0a (17), then the user's verdict on those first ~20 s (18, story
-   extension 6), which decides how the rest goes on; then S10 (the climax)
-   and the rest.
+   extension 6), which decides how the rest goes on; by that verdict the
+   opening is reworked (19: finer canvas, file tree, terminal colours, cast
+   entrances, half speed, the new title) and checked again (20, story
+   extension 7); then S10 (the climax) and the rest.
    Each polished scene lands in the same film; the film stays complete.
 4. **Video settled,** then the GIF cut is derived from it (02).
 5. **Last ticket (15),** in the last `implement-story` run (13–15), after
@@ -122,7 +124,7 @@ renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
 and caption from this description, in the storyboard's style, and the
 animatic verdict settles them. The terminal prompt in every scene is the
 bare `$ `, replacing the storyboard's `sfa $` (the old repo; short for the
-terminal's ~43 columns).
+terminal's columns).
 
 **One stage** (story extension 4). The film is one continuous take on one
 set, never cut. A scene is a stretch of time on that stage: its caption
@@ -138,12 +140,32 @@ what the human types, taken from the terminal); nothing appears on the set
 or slides in by itself. The camera is fixed on the one set that fits the frame; camera
 moves may come later as polish. The film opens on a closed curtain carrying
 S0's title, `/setup-project` lifts it in S0a, and it falls again after the
-bow at the end (story extension 5).
+bow at the end (story extension 5). The curtain's title, and the film's
+claim, is "How to get your work done with agents" (story extension 7).
+
+**Cast on stage** (story extension 7). A sub-agent is on stage only while it
+has work: it walks in when the conductor calls it, its name card and a
+one-line role shown each time it enters (Main, the conductor, runs the
+skills; Standards checks the code against the house rules; Spec checks it
+does what was asked; Security is the police bot; Implementer writes the
+code, one ticket at a time; Merger brings finished work home), and it walks
+off when its work is done. The conductor stays on stage all film.
+
+**File tree** (story extension 7). The files on the set are a growing file
+tree, drawn like the `tree` command's output, not a shelf of boxes: bots
+carry a file to its place in the tree; only the branch being worked on is
+open, the rest fold to `…`, so the tree never fills the stage.
+
+**Terminal colours** (story extension 7). One colour per kind of line: the
+`$ ` prompt dim grey, the human's typing bright white, the agent's
+questions cyan, the human's answers bold green, "wrote …" and file names
+yellow, results and verdicts magenta, errors and open findings red. A chip
+a bot carries keeps its line's colour.
 
 **File zoom** (story extension 5). Where a file is where the work happens,
-it grows out of its shelf box into a large overlay over the shelf, the bots
-still visible above, fills line by line as the bots hand in their work, and
-shrinks back into its box at the scene's end. It is an overlay, not a camera
+it grows out of its line in the file tree into a large overlay over the
+tree, the bots still visible above, fills line by line as the bots hand in
+their work, and shrinks back into its line at the scene's end. It is an overlay, not a camera
 move. Used for `story.md` filling with the grill answers (S3), `review.md`
 filling with the plan review (S8), `code-review.md` in the climax (S10: the
 journal row, one row per finding as each reviewer hands in a card, a status
@@ -151,9 +173,10 @@ flipping from `open` to `resolved` when the fix lands) and the ending's
 mirror wink into the README and its GIF. Its content comes from the values
 file, like every drawn value.
 
-**Pace** (story extension 5). Slow enough to follow every move: about 1.5×
-the animatic's durations as a start (~4 min), settled at the video verdict
-(12); the film may be longer.
+**Pace** (story extensions 5 and 7). Slow enough to follow every move:
+every walk, carry and line of typing at half the speed of ticket 17's
+opening, scenes stretched to fit, the film about 7–8 min, settled at the
+video verdict (12); the film may be longer.
 
 **Scene file.** One committed data file is the single source of the film's
 structure: an ordered list of scenes, each with an id (`S0`, `S0a`, …), a
@@ -185,27 +208,29 @@ which lives only on the local branch `proto/2-02-rendering-pipeline`, not on
 the story branch. Modes:
 
 - full: MP4 1080×1350, h264 yuv420p, 30 fps, animated typing; from 13 on
-  also the GIF 648×810, 10 fps, one exact palette, no dithering, lines
+  also the GIF 540×675 (the native canvas, ×1), 10 fps, one exact palette, no dithering, lines
   appear at once (until then the full render makes the MP4 only, story
   extension 4);
-- preview: native 216×270, 10 fps, GIF only;
+- preview: native 540×675, 10 fps, GIF only;
 - scene filter: render only the named scene(s);
 - contact sheet: one PNG with one still per scene, in scene-file order.
 
-All modes draw at the native 216×270 canvas (4:5, mobile first; story
-extension 2) and upscale by an integer: ×5 for the video, ×3 for the GIF.
+All modes draw at the native 540×675 canvas (4:5, mobile first; story
+extension 2; finer pixel art by story extension 7, replacing 216×270) and
+upscale by an integer: ×2 for the video, ×1 for the GIF.
 
 **Look** (01, layout changed by story extension 2). One portrait 4:5
-layout for every cut, stacked top to bottom: the workshop (140 px), a
-caption band (26 px, two lines of ~36 characters in the 6×12 font) and the
-terminal (104 px, 13 lines of ~43 columns in the 5×8 font); the animatic
-verdict may retune the split. This replaces 01's layout A. Warm off-white
+layout for every cut, stacked top to bottom: the workshop, a caption band
+and the terminal, in the proportions of the first split (140/26/104 of
+270), at 540×675 (story extension 7); larger bitmap fonts keep the caption
+and the terminal legible on a phone. This replaces 01's layout A. Warm off-white
 background; HD pixel
 bots with one silhouette per role: conductor main agent, Standards, Spec
 (also the `review-story` reviewer), Security as a police bot, Implementer,
 Merger (with the shorter, chunkier heads asked for in 01's verdict).
-Sub-agents are half size on dotted lines from the conductor's baton.
-The human appears only as the typing in the terminal: no keyboard hands (story extension 4, R23). Spleen 5×8 and 6×12 bitmap fonts.
+Sub-agents are half size on dotted lines from the conductor's baton; the
+bots are redrawn with more detail for the finer canvas (story extension 7).
+The human appears only as the typing in the terminal: no keyboard hands (story extension 4, R23). Spleen bitmap fonts, in larger sizes for the 540×675 canvas.
 
 **In-between action** (01 addendum). Every phase shows agents working
 between milestones: reading files, running checks, weighing a finding,
@@ -250,7 +275,7 @@ the refresh commit included) is the one the movie doesn't show. GIF: a file card
 way it shows."
 
 **Outputs.** The GIF is committed (README embed); the MP4 is not committed.
-README gains a "How this repo is built" section with the GIF and alt text,
+README gains a "How to get your work done with agents" section with the GIF and alt text,
 and the Spleen credit; `docs/agents/issue-tracker.md`'s "Story workflow"
 links to it.
 
@@ -261,8 +286,8 @@ links to it.
   inside the renderer is tested directly, so scenes can move from animatic
   to polished drawing without touching the tests.
 - What the tests check:
-  - output dimensions per mode (1080×1350 MP4, 216×270 preview, and from 13
-    on the 648×810 GIF);
+  - output dimensions per mode (1080×1350 MP4, 540×675 preview, and from 13
+    on the 540×675 GIF);
   - frame count equals the sum of scene durations × fps for the mode;
   - the scene filter renders only the named scenes;
   - the contact sheet holds one tile per scene, in scene-file order;
@@ -311,7 +336,7 @@ Other notes:
   the animatic verdict). Runtimes ~2:38 / ~58 s are re-checked there.
 - The scope was written in sfa and still names its README section and
   `issue-tracker.md` link; how_we_work has no `README.md` yet, so the ticket
-  that embeds the GIF creates the README with the "How this repo is built"
+  that embeds the GIF creates the README with the "How to get your work done with agents"
   section.
 - Open choice left by 02: GIF at 10 fps stays unless the animatic shows a
   need for 12.

@@ -1,5 +1,5 @@
 Label: ready-for-human
-Blocked by: 09, 10, 11, 17
+Blocked by: 09, 10, 11, 19
 
 # 12: Video verdict: the video is settled
 
