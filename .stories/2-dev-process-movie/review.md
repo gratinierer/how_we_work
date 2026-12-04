@@ -34,6 +34,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T20:05Z | walkthrough | 2956b9a447 | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-04T20:15Z | walkthrough | 5ccbf5d94f | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-04T22:10Z | review | 7a978f7b0e | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 6 new (4 advisory), 0 resolved, 2 open | delta: story extension 4 and addendum, spec "One stage", tickets 06, 07, 13, 16, 04 and 05 closed; closure audit: R20 holds; R13, R21, R22 still advisory; mixed commits 18dae9c (movie/render.py, movie/tests/test_render.py), 5ccbf5d (SECURITY_RULES.md); auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
+| 2026-12-04T22:20Z | walkthrough | 490703e77f | claude-opus-5-5 (auto) | 0 new, 1 resolved, 1 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
