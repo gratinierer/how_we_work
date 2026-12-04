@@ -2,6 +2,11 @@
 # and scenes.toml. source = "logs": copied from this story's records; "plan": not
 # happened yet, replaced by the refresh (ticket 15).
 
+[opening]  # S0's presenter card; the name is let through on that card only (R40)
+source = "logs"
+as_of = 2026-12-05
+presenter = "gratinierer"
+
 [setup]  # S0a, from issue #1 (/setup-project)
 source = "logs"
 as_of = 2026-12-04

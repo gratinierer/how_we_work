@@ -1,15 +1,17 @@
-# Small fixture opening for the render tests: the cast introduces itself on the closed curtain,
+# Small fixture opening for the render tests: a presenter card on a dark stage, the title fades
+# in on the curtain, the cast introduces itself in front of it,
 # the curtain lifts on an empty stage, the conductor walks on and carries the files in, then
 # the animatic takes over.
 
 [[scene]]
 id = "O0"
-video = 2
+video = 4
 drawing = "polished"
 curtain = "closed"
+presenter = "{opening.presenter}"
 title = "A fixture film"
 caption = "Fixture opening, curtain closed."
-values = []
+values = ["opening.presenter"]
 credits = ["main", "R:std", "I:impl"]
 cast = []
 props = []

@@ -168,7 +168,7 @@ class Layout(unittest.TestCase):
     """Every mode stacks the caption band on top, then the workshop, then the terminal, in the
     proportions 26/140/104 of 270: 65/350/260 rows of the native 540x675 canvas."""
 
-    BANDS = {"caption": (0, 65), "props": (65, 415), "terminal": (415, 675)}
+    BANDS = {"caption": (0, 65), "chapter": (0, 65), "props": (65, 415), "terminal": (415, 675)}
 
     def last_frames(self, out, field, value, video=False):
         """Scene A's last frame in each mode, as (mode, scale, image), with one field changed."""
@@ -187,7 +187,8 @@ class Layout(unittest.TestCase):
     def test_each_part_changes_only_its_own_band_in_every_mode(self):
         with tempfile.TemporaryDirectory() as out:
             base = self.last_frames(out, "caption", "A plain caption.", video=True)
-            for field, value in (("caption", "Another caption here."), ("props", ("spec.md",)),
+            for field, value in (("caption", "Another caption here."), ("chapter", "Chapter 2 \u00b7 Scope"),
+                                 ("props", ("spec.md",)),
                                  ("terminal", "Something else.")):
                 for (mode, scale, a), (_, _, b) in zip(base, self.last_frames(out, field, value, field == "caption")):
                     with self.subTest(field=field, mode=mode):
@@ -279,14 +280,13 @@ class OneTake(NoCut, unittest.TestCase):
         stage = (0, BAND_H, W, TERM_Y - 12)  # the workshop above its bottom line
         self.assertTrue(same(frames[0].crop(stage), frames[scene_ends(FIXTURES / "scenes.toml")[0]].crop(stage)))
 
-    def test_the_terminal_is_one_session_that_is_never_cleared(self):
+    def test_the_next_scenes_exchange_clears_the_terminal(self):
         with tempfile.TemporaryDirectory() as out:
             render(out, "--preview")
             frames = film(pathlib.Path(out) / "preview.gif")
-        first_line = (0, TERM_Y, W, TERM_Y + 24)  # scene A's "$ claude"
-        a_end = frames[scene_ends(FIXTURES / "scenes.toml")[0]].crop(first_line)
-        self.assertGreater(len(a_end.getcolors()), 1, "scene A's first terminal line is drawn")
-        self.assertTrue(same(frames[-1].crop(first_line), a_end))
+        a_end = terminal(frames[scene_ends(FIXTURES / "scenes.toml")[0]])
+        self.assertFalse(blank(a_end), "scene A's exchange is drawn")
+        self.assertFalse(same(terminal(frames[-1]), a_end), "and gone once a later scene speaks")
 
 
 def variant(directory, name, *edits, scenes=FIXTURES / "opening.toml"):
@@ -316,6 +316,25 @@ class Opening(NoCut, unittest.TestCase):
     def frames(self, out, scenes, *args):
         render(out, "--preview", *args, scenes=scenes)
         return film(pathlib.Path(out) / "preview.gif")
+
+    def test_the_film_opens_on_a_dark_stage_with_the_presenter_card_then_the_title(self):
+        opening = FIXTURES / "opening.toml"
+        with tempfile.TemporaryDirectory() as out:
+            shown = self.frames(out, opening, "--scene", "O0")
+            other = self.frames(out, variant(out, "other.toml", ('presenter = "{opening.presenter}"',
+                                                                 'presenter = "Another Studio"')), "--scene", "O0")
+            bare = self.frames(out, variant(out, "bare.toml", ('presenter = "{opening.presenter}"\n', ""),
+                                            ('credits = ["main", "R:std", "I:impl"]', "credits = []")), "--scene", "O0")
+        card = workshop(shown[0])
+        self.assertLess(brightness_of(card), 40, "a dark stage")
+        self.assertFalse(blank(card), "with the presenter card on it")
+        self.assertFalse(same(card, workshop(other[0])), "naming the presenter")
+        curtain = workshop(bare[-1])
+        lit_up = [k for k, f in enumerate(shown) if same(workshop(f), curtain)]
+        self.assertTrue(lit_up, "then the curtain with its title")
+        between = shown[1:lit_up[0]]
+        self.assertTrue(any(not same(workshop(f), card) and brightness_of(workshop(f)) > brightness_of(card)
+                            for f in between), "the title fades in over the curtain")
 
     def test_the_opening_hands_over_to_the_animatic_without_a_cut(self):
         opening = FIXTURES / "opening.toml"
@@ -398,21 +417,67 @@ class FileTree(unittest.TestCase):
         self.assertFalse(same(longer, renamed), "the file worked on stays on the stage")
 
 
-class TerminalColours(unittest.TestCase):
-    def colours(self, out, terminal):
-        path = pathlib.Path(out) / "terminal.toml"
-        one_scene(path, cast=(), props=(), terminal=terminal)
-        render(out, "--preview", "--scene", "A", scenes=path)
-        frame = film(pathlib.Path(out) / "preview.gif")[-1]
-        return [set(c for _, c in frame.crop((0, TERM_Y + row * 24, W, TERM_Y + row * 24 + 24)).getcolors())
-                for row in range(2)]
+def term_rows(out, text, video=1):
+    """The terminal's rows in the last frame of a one-scene film with the given terminal text."""
+    path = pathlib.Path(out) / "terminal.toml"
+    one_scene(path, cast=(), props=(), terminal=text, video=video)
+    render(out, "--preview", "--scene", "A", scenes=path)
+    frame = film(pathlib.Path(out) / "preview.gif")[-1]
+    return [frame.crop((0, TERM_Y + row * 24, W, TERM_Y + row * 24 + 24)) for row in range(10)]
+
+
+def blank(part):
+    """Whether a terminal holds no text: its background and at most the cursor, top left."""
+    part = part.copy()
+    part.paste(part.getpixel((W - 1, part.height - 1)), (0, 0, 1 + 12, 24))
+    return len(part.getcolors()) == 1
+
+
+class TerminalDialogue(unittest.TestCase):
+    """The terminal reads as a dialogue: each turn under its speaker's label, a skill as a badge,
+    one exchange at a time."""
 
     def test_a_question_and_its_answer_each_take_their_own_colour(self):
+        colours = lambda row: set(c for _, c in row.getcolors())
         with tempfile.TemporaryDirectory() as out:
-            question, answer = self.colours(out, "Ready to go?\n> y")
-            output, command = self.colours(out, "Ready to go.\n> /go")
-        self.assertNotEqual(question, output)
-        self.assertNotEqual(answer, command)
+            _, question, _, answer = term_rows(out, "Ready to go?\n> y")[:4]
+            _, output, _, command = term_rows(out, "Ready to go.\n> /go")[:4]
+        self.assertNotEqual(colours(question), colours(output))
+        self.assertNotEqual(colours(answer), colours(command))
+
+    def test_every_turn_starts_with_its_speakers_label(self):
+        with tempfile.TemporaryDirectory() as out:
+            asked = term_rows(out, "Should I go?\n> y\nGoing.")
+            started = term_rows(out, "Ready.\n> /go\nI see you started /go.")
+        claude, you = asked[0], asked[2]
+        self.assertFalse(blank(claude) or blank(you), "a label row above each turn")
+        self.assertFalse(same(claude, you), "each speaker its own label")
+        self.assertTrue(same(started[0], claude) and same(asked[4], claude), "Claude's label, whatever it says")
+        self.assertTrue(same(started[2], you), "the human's label, whatever they type")
+        self.assertTrue(same(started[4], claude), "Claude answers the skill under its label")
+
+    def test_a_skill_shows_as_a_badge_an_answer_as_text(self):
+        def filled(row):
+            box = ImageChops.difference(row, Image.new("RGB", row.size, row.getpixel((W - 1, 0)))).getbbox()
+            inside = row.crop(box)
+            return sum(n for n, c in inside.getcolors() if c != row.getpixel((W - 1, 0))) / (inside.width * inside.height)
+        with tempfile.TemporaryDirectory() as out:
+            skill = term_rows(out, "Ready.\n> /go\nI see you started /go.")[3]
+            answer = term_rows(out, "Ready?\n> go\nGoing.")[3]
+        self.assertGreater(filled(skill), 0.5, "a filled badge")
+        self.assertLess(filled(answer), 0.5, "plain text")
+
+    def test_the_terminal_is_empty_after_each_answer(self):
+        with tempfile.TemporaryDirectory() as out:
+            path = pathlib.Path(out) / "dialogue.toml"
+            one_scene(path, cast=(), props=(), video=12, terminal="Should I go?\n> y\n\nShould I stay?\n> n")
+            render(out, "--preview", "--scene", "A", scenes=path)
+            frames = [terminal(f) for f in film(pathlib.Path(out) / "preview.gif")]
+        states = [blank(f) for f in frames]
+        runs = [k for k, s in enumerate(states) if k == 0 or s != states[k - 1]]
+        self.assertEqual([states[k] for k in runs], [True, False, True, False], "empty, Q and A, empty, Q and A")
+        first, second = frames[runs[2] - 1], frames[-1]
+        self.assertFalse(same(first, second), "the second exchange stands alone")
 
 
 class Reproducible(unittest.TestCase):
@@ -425,12 +490,15 @@ class Reproducible(unittest.TestCase):
 
 
 def one_scene(path, scene_id="A", uses=(), beats=(), caption="A plain caption.", cast=("sub:x",),
-              props=("story.md",), terminal="$ claude", title=None, credits=()):
+              props=("story.md",), terminal="$ claude", title=None, credits=(), presenter=None, chapter=None,
+              video=1):
     """Write a scene file: one scene with the given text, then a plain one."""
     curtain = f'curtain = "closed"\ntitle = "{title}"\ncredits = {json.dumps(list(credits))}\n' if title else ""
+    curtain += f'presenter = "{presenter}"\n' if presenter else ""
+    curtain += f'chapter = "{chapter}"\n' if chapter else ""
     path.write_text(f"""[[scene]]
 id = "{scene_id}"
-video = 1
+video = {video}
 {curtain}values = {json.dumps(list(uses))}
 caption = '''{caption}'''
 cast = {json.dumps(list(cast))}
@@ -544,6 +612,21 @@ class ScrubCheck(unittest.TestCase):
         identity = self.identity(username="Fixture Person", origin="https://github.com/someone/fx-repo")
         self.assertRefused(self.render_scene(scene_id="S12", identity=identity, **END_CARD),
                            "S12", "props", "hostname or URL")
+
+    def test_the_presenter_name_passes_on_the_presenter_card_only(self):
+        values = self.dir / "values.toml"
+        values.write_text('[opening]\nsource = "logs"\nas_of = 2026-12-04\npresenter = "Fixture Person"\n')
+        name = dict(values=values, uses=["opening.presenter"], title="A title")
+        self.assertRendered(self.render_scene(presenter="{opening.presenter}", **name))
+        self.assertRendered(self.render_scene("--preview", presenter="{opening.presenter}", **name))
+        for field, text in (("caption", "By {opening.presenter}."), ("title", "{opening.presenter} presents"),
+                            ("terminal", "Hi {opening.presenter}."), ("chapter", "Chapter 1 by {opening.presenter}")):
+            with self.subTest(field=field):
+                self.assertRefused(self.render_scene(presenter="{opening.presenter}", **name | {field: text}),
+                                   "A", field, "username")
+        self.assertRefused(self.render_scene(presenter="Fixture Person", title="A title"), "A", "presenter", "username")
+        self.assertRefused(self.render_scene(presenter="{opening.presenter} of www.example.com", **name),
+                           "A", "presenter", "hostname or URL")
 
     def test_tree_lines_and_name_cards_are_scrubbed(self):
         self.assertRefused(self.render_scene(props=["notes/build.example.com"]), "A", "tree", "hostname or URL")

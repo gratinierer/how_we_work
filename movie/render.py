@@ -16,6 +16,9 @@ Run from the repo root:
 
 Every frame is drawn on the native 540x675 canvas (the caption band on top, the workshop, the
 terminal below) with Pillow, no antialiasing, in the Spleen bitmap fonts, then integer-upscaled.
+The film opens on a dark stage with the presenter card, then the title fades in on the curtain.
+The caption band reads as a book's chapter title over a short phase description; the terminal
+reads as a dialogue, each turn under its speaker's label, one exchange at a time.
 The film is one take on one stage: each scene states its end state (cast and props), and
 its start animates the change from the previous scene's end state; nothing cuts. A scene is
 drawn as the animatic (labelled boxes) or polished (the HD pixel bots of sprites.py, with a
@@ -66,6 +69,12 @@ WALK, LEG, LIFT, CARD, TYPE, LINE, FADE = 3.2, 1.8, 4.8, 4.0, 7, 1.2, 1.2
 # A switch of the active half: the handover (one half greys out, then the other lights up), then
 # the pause before anything in the newly active half moves.
 HANDOVER, PAUSE = 0.15, 0.5
+# The terminal: the last line of an exchange is read before it clears, then a moment of empty
+# screen before the next exchange.
+READ, GAP = 1.2, 0.6
+# The title opening: the presenter card on a dark stage, then the title fades in on the curtain
+# (in quarter steps) and a light sweeps across it.
+PRESENT, TITLE_FADE, TITLE = 4.0, 2.0, 7.0
 CREDIT_Y = WORKSHOP_H - 14  # the credits: where the cast stands, in front of the curtain's fringe
 
 BG = (251, 250, 246)
@@ -79,7 +88,11 @@ WHITE = (255, 255, 255)
 COLOURS = {  # terminal colours, by kind of line
     "prompt": (122, 122, 138), "typing": WHITE, "answer": (98, 222, 120), "question": (92, 208, 230),
     "file": (240, 206, 92), "result": (222, 130, 230), "error": (240, 96, 96), "output": (200, 196, 186),
+    "skill": WHITE, "claude": (236, 146, 96), "you": (150, 172, 255),  # a skill's text, the speaker labels
 }
+BADGE = (124, 104, 230)  # a skill the human starts: a filled badge
+LABELS = {"claude": "Claude", "you": "You"}
+DARK, SWEEP = (14, 12, 18), (255, 246, 214)  # the dark stage of the opening, the light sweeping the title
 CURTAIN = ((112, 22, 38), (160, 34, 54), (198, 62, 76))  # velvet: dark, base, light
 GOLD, GOLD_DARK = (255, 209, 102), (217, 168, 48)
 SPRITES = {  # cast entry, or else its role: the sprite of 01's sheet; sub-agents are half size
@@ -94,13 +107,13 @@ BOTS = {  # cast role: box colour
     "I": (242, 201, 76),
     "M": (229, 127, 168),
 }
-CARDS = {  # role: its name card, as it enters
-    "conductor": ("Main", "the conductor, runs the skills"),
-    "standards": ("Standards", "checks the code against the house rules"),
-    "spec": ("Spec", "checks it does what was asked"),
-    "security": ("Security", "the police bot"),
-    "implementer": ("Implementer", "writes the code, one ticket at a time"),
-    "merger": ("Merger", "brings finished work home"),
+CARDS = {  # role: its name card, its nickname and one-line role, as it enters
+    "conductor": ("The Conductor", "the main agent, runs the skills"),
+    "standards": ("The Standard Bearer", "checks the code against the house rules"),
+    "spec": ("The Spec Keeper", "checks it does what was asked"),
+    "security": ("The Security Sheriff", "the police bot"),
+    "implementer": ("The Codesmith", "writes the code, one ticket at a time"),
+    "merger": ("The Merge Master", "brings finished work home"),
 }
 VALUE_RE = re.compile(r"\{([A-Za-z0-9_.]+)\}")
 
@@ -153,17 +166,28 @@ def fill(text, scene, values):
     return VALUE_RE.sub(value, text)
 
 
-def text_block(scene, field, rows, values):
-    lines = fill(scene.get(field, ""), scene, values).rstrip("\n").splitlines()
-    if len(lines) > rows or any(len(line) > COLS for line in lines):
-        raise SystemExit(f"scene {scene['id']}: {field} must fit {rows} lines of {COLS} columns")
-    return lines
+def exchanges(scene, values):
+    """The terminal's lines and where each exchange starts: blank lines part the exchanges, and
+    each must fit the terminal, its speaker labels included."""
+    text = fill(scene.get("terminal", ""), scene, values).strip("\n")
+    lines, breaks = [], []
+    for part in re.split(r"\n[ \t]*\n", text):
+        if not part.strip():
+            continue
+        exchange = part.splitlines()
+        if (len(dialogue(zip(exchange, kinds(exchange)))) > TERM_ROWS or any(len(x) > COLS for x in exchange)
+                or any(len(x) > COLS - 2 for x, k in zip(exchange, kinds(exchange)) if k == "skill")):
+            raise SystemExit(f"scene {scene['id']}: each terminal exchange must fit {TERM_ROWS} rows of {COLS} "
+                             f"columns, a speaker label above each turn (a skill's line {COLS - 2} columns)")
+        breaks.append(len(lines))
+        lines += exchange
+    return lines, breaks
 
 
-def caption_lines(scene, field, values, rows=CAP_ROWS):
-    lines = textwrap.wrap(fill(scene.get(field, ""), scene, values), COLS)
+def caption_lines(scene, field, values, rows=CAP_ROWS, cols=COLS):
+    lines = textwrap.wrap(fill(scene.get(field, ""), scene, values), cols)
     if len(lines) > rows:
-        raise SystemExit(f"scene {scene['id']}: {field} must fit {rows} lines of {COLS} columns")
+        raise SystemExit(f"scene {scene['id']}: {field} must fit {rows} lines of {cols} columns")
     return lines
 
 
@@ -299,15 +323,21 @@ def load_scenes(path, values, only):
             if look[k] not in allowed:
                 raise SystemExit(f"scene {s['id']}: {k} must be one of {', '.join(allowed)}")
         credits = [fill(c, s, values) for c in s.get("credits", [])]
-        if credits and look["curtain"] != "closed":
-            raise SystemExit(f"scene {s['id']}: credits pass in front of the curtain: they need curtain = \"closed\"")
+        if (credits or s.get("presenter")) and look["curtain"] != "closed":
+            raise SystemExit(f"scene {s['id']}: credits and the presenter card come before the curtain lifts: "
+                             f"they need curtain = \"closed\"")
         for c in credits:
             if c != "main" and (c.partition(":")[0] not in BOTS or c.startswith("main:") or not c.partition(":")[2]):
                 raise SystemExit(f"scene {s['id']}: credits {c!r} must be main or role:label")
-        out.append(dict(id=s["id"], video=s["video"], beats=beats, caption=caption_lines(s, "caption", values),
-                        credits=credits,
-                        title=caption_lines(s, "title", values, 3), **look,
-                        terminal=text_block(s, "terminal", TERM_ROWS, values), **end_state(s, values)))
+        terminal, breaks = exchanges(s, values)
+        # the presenter's name is let through on its card only when the values file holds it (R40)
+        named = "{opening.presenter}" in s.get("presenter", "") and values.get("opening.presenter")
+        out.append(dict(id=s["id"], video=s["video"], beats=beats, credits=credits,
+                        caption=caption_lines(s, "caption", values, cols=W // CW - 2),
+                        chapter="".join(caption_lines(s, "chapter", values, 1)),
+                        presenter=fill(s.get("presenter", ""), s, values), presenter_name=named or None,
+                        title=caption_lines(s, "title", values, 3, W // (2 * TCW)), **look,
+                        terminal=terminal, breaks=breaks, **end_state(s, values)))
     return [s for s in out if not only or s["id"] in only]
 
 
@@ -356,6 +386,8 @@ def drawn(scene):
     yield "id", scene["id"]
     for field in ("cast", "props", "terminal", "beats", "caption", "title"):
         yield field, "\n".join(scene[field])
+    yield "chapter", scene["chapter"]
+    yield "presenter", presents(scene)
     yield "terminal", "\n".join(chip for _, chip in typed(scene["terminal"]))
     yield "tree", "\n".join(name_of(p) for p in scene["props"])
     yield "cards", "\n".join("\n".join(card(c)) for c in ["main", *scene["cast"], *scene["credits"]])
@@ -380,6 +412,8 @@ def scrub(scenes, values, ident):
             if end_card:
                 for allowed in exempt:
                     text = text.replace(allowed, " ")
+            if field == "presenter" and scene["presenter_name"]:  # R40: the name on its card only
+                text = text.replace(scene["presenter_name"], " ")
             for kind, pattern in forbidden.items():
                 if end_card and kind == "timestamp":
                     pattern = END_CARD_TIMESTAMP
@@ -393,7 +427,7 @@ def scrub(scenes, values, ident):
 # ---------- the stage: who moves where, carrying what ----------
 def kinds(lines, before="output"):
     """Each terminal line's kind, which gives its colour: what the human types at the shell
-    ("prompt") or as a command ("typing"), their answers, the agent's questions, what it
+    ("prompt") or a skill they start ("skill", a badge), their answers, the agent's questions, what it
     wrote, its results and verdicts, errors and open findings, or other output. An indented
     line goes on the line before it."""
     out = []
@@ -401,7 +435,7 @@ def kinds(lines, before="output"):
         if line.startswith("$ "):
             kind = "prompt"
         elif line.startswith("> "):
-            kind = "typing" if line.startswith("> /") else "answer"
+            kind = "skill" if line.startswith("> /") else "answer"
         elif line.startswith("  "):
             kind = (out or [before])[-1]
         elif "?" in line or re.match(r" ?[a-z0-9]\) ", line):
@@ -418,20 +452,35 @@ def kinds(lines, before="output"):
     return out
 
 
-HUMAN = ("prompt", "typing", "answer")
+HUMAN = ("prompt", "skill", "answer")
 FILE_RE = re.compile(r"\.?\b[A-Za-z][\w.-]*/[\w./*-]*|[\w.-]*\w\.(md|toml|py|gif|mp4)\b")
 
 
 def segments(line, kind):
-    """A line as (text, colour, bold) runs: a prompt's "$ " or "> " dim, file names yellow."""
+    """A line as (text, colour, bold) runs: a prompt's "$ " or "> " dim, file names yellow, a
+    speaker label bold in its colour."""
+    if kind in LABELS:
+        return [(line, COLOURS[kind], True)]
     if kind in HUMAN:
         return [(line[:2], COLOURS["prompt"], False),
-                (line[2:], COLOURS["typing" if kind == "prompt" else kind], kind == "answer")]
+                (line[2:], COLOURS["typing" if kind == "prompt" else kind], kind != "prompt")]
     runs, at = [], 0
     for m in FILE_RE.finditer(line) if kind not in ("file", "error") else ():
         runs += [(line[at:m.start()], COLOURS[kind], False), (m.group(), COLOURS["file"], False)]
         at = m.end()
     return runs + [(line[at:], COLOURS[kind], False)]
+
+
+def dialogue(shown):
+    """The (line, kind) pairs shown, each turn under its speaker's label: (text, kind) rows."""
+    out, who = [], None
+    for line, kind in shown:
+        speaker = "you" if kind in HUMAN else "claude"
+        if speaker != who:
+            out.append((LABELS[speaker], speaker))
+            who = speaker
+        out.append((line, kind))
+    return out
 
 
 def typed(lines):
@@ -448,10 +497,15 @@ def sprite(bot, carry=False):
 
 
 def card(bot):
-    """A bot's name card: its name and one-line role; a sub-agent of no named role shows its label."""
+    """A bot's name card: its nickname and one-line role; a de-risk sub-agent also shows its label."""
     if bot.startswith("sub:"):
-        return bot.partition(":")[2], "a sub-agent on one question"
+        return "The Risk Scouts", f"{bot.partition(':')[2]}: scouts one open question"
     return CARDS[role(bot)]
+
+
+def presents(scene):
+    """The presenter card's text, or "" for a scene without one."""
+    return f"{scene['presenter']} presents" if scene["presenter"] else ""
 
 
 def half_width(drawing, bot, label):
@@ -527,8 +581,10 @@ def plan(scene, prev, active, half, line_kinds):
         shelf.append(gone)
         setup.append(("main", 0, leg, [(at, None), ((W - 12, at[1]), name_of(prop)), (scene["home"], None)],
                       [(gone, 2, 1, 0)]))
-    credits = [(c, k * (walk + CARD)) for k, c in enumerate(scene["credits"])]
-    least = max([LIFT if curtain_moves else 0, walk if redrawn else 0] + [t + 2 * walk + CARD for _, t in credits])
+    opening = PRESENT + TITLE if scene["presenter"] else 0  # the presenter card, then the title
+    credits = [(c, opening + k * (walk + CARD)) for k, c in enumerate(scene["credits"])]
+    least = max([LIFT if curtain_moves else 0, walk if redrawn else 0, opening]
+                + [t + 2 * walk + CARD for _, t in credits])
     turns = [("stage", setup, least)]
     lines, n = scene["terminal"], len(scene["terminal"])
     fetch = (scene["home"][0], WORKSHOP_H - 2 if scene["drawing"] == "polished" else WORKSHOP_H - CHIP_DY)
@@ -551,11 +607,15 @@ def plan(scene, prev, active, half, line_kinds):
                       [(put, 1, 0, 1)]))
     turns.append(("stage", files, 0))
     pos, free, moves, cards = dict(start), {c: 0.0 for c in label}, {c: [] for c in label}, {}
-    stage_t, term_t, starts, timed = 0.0, 0.0, [0.0] * n, []
+    stage_t, term_t, starts, timed, clears = 0.0, 0.0, [0.0] * n, [], []
     for which, work, least in turns:
         if which == "terminal":
             t0 = term_t
             for i in work:
+                if i in scene["breaks"]:  # a new exchange: the last is read, the screen clears
+                    term_t += READ if i - 1 in work else 0
+                    clears.append((term_t, i))
+                    term_t += GAP
                 starts[i] = term_t
                 term_t += len(lines[i]) / TYPE if line_kinds[i] in HUMAN else LINE
             timed.append(("terminal", t0, term_t))
@@ -588,7 +648,7 @@ def plan(scene, prev, active, half, line_kinds):
         f += (b - a) * rate
     closed = lambda s: 1.0 if s["curtain"] == "closed" else 0.0
     return dict(start=start, moves=moves, label=label, shelf=shelf, new=set(new), active=active, look=look,
-                walk=walk, cards=cards, credits=credits, starts=starts, segs=segs, rate=rate, half=half,
+                walk=walk, cards=cards, credits=credits, starts=starts, clears=clears, segs=segs, rate=rate, half=half,
                 lit=lit, end_half=now, stage_end=stage_t, term_end=term_t,
                 curtain=(closed(prev), closed(scene), LIFT))
 
@@ -657,12 +717,19 @@ def text(d, pos, runs, font=FONT, cw=CW):
         x += len(run) * cw
 
 
+def line_at(d, pos, line, kind, font=FONT, cw=CW, lh=LH):
+    """A terminal line in its colours from pos on; a skill's on its filled badge."""
+    if kind == "skill" and len(line) > 2:
+        d.rectangle([pos[0] + 2 * cw - 3, pos[1], pos[0] + len(line) * cw + 2, pos[1] + lh - 1], fill=BADGE)
+    text(d, pos, segments(line, kind), font, cw)
+
+
 def chip(d, pos, label):
     """A carried file, or what the human typed in its terminal colours, its box at pos."""
     if label.startswith(("> ", "$ ")):
         x, y = pos
         d.rectangle([x, y - 1, x + box_w(label) - 1, y + LH], fill=TERM_BG, outline=DOT)
-        text(d, (x + (box_w(label) - len(label) * CW) // 2, y), segments(label, kinds([label])[0]))
+        line_at(d, (x + (box_w(label) - len(label) * CW) // 2, y), label, kinds([label])[0])
     else:
         box(d, pos, label, WHITE, INK, DOT)
 
@@ -757,25 +824,58 @@ def dissolve(img, old, new, u):
         img.paste(layer, (0, 0), ImageChops.multiply(layer.getchannel("A"), mask))
 
 
-def draw_curtain(d, take, t):
-    """The velvet curtain, closed over the whole workshop, its title on it; it lifts as a whole."""
+def draw_presenter(d, name):
+    """The opening's first card: a dark stage, the presenter's name and "presents" below it."""
+    d.rectangle([0, 0, W - 1, WORKSHOP_H - 1], fill=DARK)
+    y = WORKSHOP_H // 2 - TLH
+    text(d, ((W - len(name) * TCW) // 2, y), [(name, TERM_FG, True)], TFONT, TCW)
+    d.text(((W - len("presents") * CW) // 2, y + TLH + 8), "presents", font=FONT, fill=COLOURS["prompt"])
+
+
+def big(img, pos, line, colour, band=None):
+    """A title line at twice the terminal font's size, in bold; with band (x0, x1), only the
+    part of it inside that band of columns."""
+    mask = Image.new("L", (len(line) * TCW + 1, TLH))
+    for dx in (0, 1):
+        ImageDraw.Draw(mask).text((dx, 0), line, font=TFONT, fill=255)
+    mask = mask.resize((2 * mask.width, 2 * TLH), Image.NEAREST)
+    if band:
+        cut = Image.new("L", mask.size)
+        ImageDraw.Draw(cut).rectangle([band[0] - pos[0], 0, band[1] - pos[0], mask.height], fill=255)
+        mask = ImageChops.multiply(mask, cut)
+    img.paste(colour, (pos[0], pos[1], pos[0] + mask.width, pos[1] + mask.height), mask)
+
+
+def draw_curtain(img, d, take, t):
+    """The velvet curtain, closed over the whole workshop, its title on it large; it lifts as a
+    whole. Behind a presenter card it starts dark, then lights up with its title in quarter
+    steps, and a light sweeps across the title."""
     was, now, span = take["plan"]["curtain"]
     closed = lerp(was, now, ease(t / span))
     if closed <= 0:
         return
+    presenter = take["scene"]["presenter"] if now else ""
+    if presenter and t < PRESENT:
+        return draw_presenter(d, presenter)
+    shade = min(1.0, math.floor((t - PRESENT) / TITLE_FADE * 4) / 4) if presenter else 1.0
+    lit_ = lambda c: tuple(round(lerp(k, v, shade)) for v, k in zip(c, DARK))
     bottom = round(closed * (WORKSHOP_H + 10)) - 10  # the fringe goes out of sight too
     for x in range(W):
         fold = x % 35
-        d.line([(x, 0), (x, bottom - 1)], fill=CURTAIN[2] if fold < 5 else CURTAIN[0] if fold > 26 else CURTAIN[1])
-    d.rectangle([0, bottom, W - 1, bottom + 4], fill=GOLD)
+        d.line([(x, 0), (x, bottom - 1)], fill=lit_(CURTAIN[2] if fold < 5 else CURTAIN[0] if fold > 26 else CURTAIN[1]))
+    d.rectangle([0, bottom, W - 1, bottom + 4], fill=lit_(GOLD))
     for x in range(0, W, 7):
-        d.rectangle([x, bottom + 5, x + 3, bottom + 9], fill=GOLD_DARK)
+        d.rectangle([x, bottom + 5, x + 3, bottom + 9], fill=lit_(GOLD_DARK))
     lines = take["scene"]["title"] if now else take["prev"]["title"]
-    top = bottom - WORKSHOP_H // 2 - len(lines) * TLH // 2
+    top = bottom - WORKSHOP_H // 2 - len(lines) * TLH
+    sweep = (t - PRESENT - TITLE_FADE) / (TITLE - TITLE_FADE) if presenter else 1.0
     for i, line in enumerate(lines):
-        x = (W - len(line) * TCW) // 2
-        d.text((x + 2, top + i * TLH + 2), line, font=TFONT, fill=CURTAIN[0])
-        text(d, (x, top + i * TLH), [(line, GOLD, True)], TFONT, TCW)
+        x, y = (W - 2 * len(line) * TCW) // 2, top + 2 * i * TLH
+        big(img, (x + 3, y + 3), line, lit_(CURTAIN[0]))
+        big(img, (x, y), line, lit_(GOLD))
+        if 0 <= sweep < 1:
+            at = round(lerp(-40, W, sweep))
+            big(img, (x, y), line, SWEEP, (at, at + 40))
 
 
 def draw_credits(img, d, take, t):
@@ -826,40 +926,49 @@ def draw_workshop(img, d, take, t):
             w, h, _ = card_size(c)
             top = pos[1] - (LH + 1 if look[c] == "animatic" else sprite(c)[1]["feet"][1])
             draw_card(d, c, pos[0] - w // 2, top - h - 4)
-    draw_curtain(d, take, t)
+    draw_curtain(img, d, take, t)
     draw_credits(img, d, take, t)
 
 
-def draw_band(d, lines, ink=INK):
+def draw_band(d, scene, shown=1.0):
+    """The caption band as a book's chapter title, bold, over the short phase description;
+    shown is how far it has faded in (1: fully)."""
     d.rectangle([0, 0, W - 1, BAND_H - 1], fill=BAND)
-    top = (BAND_H - len(lines) * TLH) // 2
+    ink = lambda c: tuple(round(lerp(b, i, shown)) for i, b in zip(c, BAND))
+    chapter, lines = scene["chapter"], scene["caption"]
+    top = (BAND_H - (TLH if chapter else 0) - len(lines) * LH) // 2
+    if chapter:
+        text(d, ((W - len(chapter) * TCW) // 2, top), [(chapter, ink(INK), True)], TFONT, TCW)
+        top += TLH
     for i, line in enumerate(lines):
-        d.text(((W - len(line) * TCW) // 2, top + i * TLH), line, font=TFONT, fill=ink)
+        d.text(((W - len(line) * CW) // 2, top + i * LH), line, font=FONT, fill=ink(DOT))
 
 
 def draw_caption(d, take, t, fade=FADE):
     """The previous caption fades out, then the scene's fades in, in quarter steps."""
     if take["prev"] is take["scene"] or t >= fade:
-        return draw_band(d, take["scene"]["caption"])
+        return draw_band(d, take["scene"])
     half = fade / 2
     old = t < half
     u = math.floor((t if old else t - half) / half * 4) / 4
-    ink = tuple(round(lerp(i, b, u if old else 1 - u)) for i, b in zip(INK, BAND))
-    draw_band(d, take["prev"]["caption"] if old else take["scene"]["caption"], ink)
+    draw_band(d, take["prev"] if old else take["scene"], 1 - u if old else u)
 
 
 def draw_terminal(d, take, t, typing):
-    """One shell session at terminal time t: the earlier scenes' lines stay and scroll up, never cleared."""
+    """One shell session at terminal time t, as a dialogue: one exchange at a time, each turn
+    under its speaker's label; the screen clears as the next exchange starts."""
     d.rectangle([0, TERM_Y, W - 1, H - 1], fill=TERM_BG)
-    lines, starts = take["scene"]["terminal"], take["plan"]["starts"]
-    shown = list(take["history"])
-    for line, kind, start in zip(lines, take["kinds"], starts):
-        if t <= start:
+    lines, starts, line_kinds, clears = take["scene"]["terminal"], take["plan"]["starts"], take["kinds"], take["plan"]["clears"]
+    shown = take["history"]
+    for k, (at, first) in enumerate(clears):
+        if t <= at:
             break
-        shown.append((line[: 2 + int((t - start) * TYPE)] if typing and kind in HUMAN else line, kind))
-    shown = shown[-TERM_ROWS:]
+        end = clears[k + 1][1] if k + 1 < len(clears) else len(lines)
+        shown = [(line[: 2 + int((t - starts[i]) * TYPE)] if typing and line_kinds[i] in HUMAN else line, line_kinds[i])
+                 for i, line in enumerate(lines[first:end], first) if t > starts[i]]
+    shown = dialogue(shown)
     for row, (line, kind) in enumerate(shown):
-        text(d, (1, TERM_Y + row * TLH), segments(line, kind), TFONT, TCW)
+        line_at(d, (1, TERM_Y + row * TLH), line, kind, TFONT, TCW, TLH)
     cursor = (1 + len(shown[-1][0]) * TCW, TERM_Y + (len(shown) - 1) * TLH) if shown else (1, TERM_Y)
     if int((take["term0"] + t) * 2) % 2 == 0 and cursor[0] + TCW <= W:
         d.rectangle([cursor[0], cursor[1], cursor[0] + TCW - 2, cursor[1] + TLH - 1], fill=TERM_FG)
@@ -888,16 +997,18 @@ def frame(take, t, mode):
 
 def takes(scenes):
     """The film as one take: each scene starts from the previous scene's end state (the first
-    from its own, the stage active), with the shell session so far, the file worked on last,
-    the half active and the terminal time so far. All planned before a frame is drawn, so a
-    scene that can't be staged fails before anything is written."""
+    from its own, the stage active), with the exchange left on the terminal, the file worked on
+    last, the half active and the terminal time so far. All planned before a frame is drawn, so
+    a scene that can't be staged fails before anything is written."""
     out, history, prev, active, half, term0 = [], [], scenes[0], None, "stage", 0.0
     for scene in scenes:
         line_kinds = kinds(scene["terminal"], history[-1][1] if history else "output")
-        take = dict(scene=scene, prev=prev, history=history[-TERM_ROWS:], kinds=line_kinds,
+        take = dict(scene=scene, prev=prev, history=history, kinds=line_kinds,
                     plan=plan(scene, prev, active, half, line_kinds), term0=term0)
         out.append(take)
-        history = history + list(zip(scene["terminal"], line_kinds))
+        if scene["breaks"]:
+            last = scene["breaks"][-1]
+            history = list(zip(scene["terminal"][last:], line_kinds[last:]))
         put = [(a, p) for p, a, _ in take["plan"]["shelf"] if p in take["plan"]["new"]]
         prev, active = scene, max(put)[1] if put else active
         half, term0 = take["plan"]["end_half"], term0 + take["plan"]["term_end"]

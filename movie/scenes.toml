@@ -4,15 +4,18 @@
 #
 #   id          scene id from the storyboard (S0, S0a, S1 ... S12)
 #   video       seconds in the video
-#   caption     the caption; it fades in over the previous one
+#   chapter     the caption band's chapter title, as in a book ("Chapter 2 · Agreeing on the scope")
+#   caption     the short phase description below it; the band fades in over the previous one
 #   values      the values-file keys the scene shows, as {group.key} in its text
 #   cast        the sub-agents on stage at the scene's end, as role:label (role sub, R, I or M);
 #               the conductor (main) is always on stage and is not listed. A sub-agent the
 #               scene adds walks in, its name card shown; one it drops walks off when done
 #   props       the files on the set at the scene's end, as paths (a folder ends with "/"),
 #               drawn as a file tree; the scene's new files are carried in, in this order
-#   terminal    <= 13 lines of 43 columns, added to the one shell session; lines starting
-#               "$ " or "> " are typed by the human and fetched by the conductor. The stage
+#   terminal    the dialogue: exchanges parted by a blank line, each <= 10 rows of 45 columns
+#               with a speaker label above each turn (Claude, or You for lines starting "$ "
+#               or "> "; "> /skill" shows as a badge). One exchange at a time: the screen
+#               clears as the next starts. What the human types is fetched by the conductor. The stage
 #               and the terminal take turns, one active, the other greyed out: first the
 #               stage's entrances, then the lines in runs, each run that ends in typing
 #               followed by the conductor fetching it, last the new files carried in
@@ -20,18 +23,22 @@
 #   drawing     "animatic" (labelled boxes; the default) or "polished" (the HD pixel bots)
 #   curtain     "open" (the default) or "closed", over the workshop; it lifts at the start
 #               of the next scene that is open, on an empty stage, and the conductor walks on
-#   title       what the closed curtain shows
+#   title       what the closed curtain shows, large
+#   presenter   with the curtain closed: the film opens on a dark stage with a "<presenter>
+#               presents" card, then the title fades in on the curtain, then the credits
 #   credits     with the curtain closed: who steps in front of it, one by one, full size, with
 #               its name card, as main or role:label, like a film's "starring" credits
 
 [[scene]]
 id = "S0"
-video = 49
+video = 62
 drawing = "polished"
 curtain = "closed"
+presenter = "{opening.presenter}"
 title = "How to get your work done with agents"
-caption = "Agentic development, filmed from the human's chair."
-values = []
+chapter = "Prologue · The film"
+caption = "A real story run, filmed from the human's chair: who types, and who does the work."
+values = ["opening.presenter"]
 credits = ["main", "R:std", "R:spec", "R:sec", "I:impl", "M:merge"]
 cast = []
 props = []
@@ -41,9 +48,10 @@ beats = []
 
 [[scene]]
 id = "S0a"
-video = 67
+video = 74
 drawing = "polished"
-caption = "The curtain lifts on an empty stage. The conductor runs /setup-project alone."
+chapter = "Chapter 0 · Setting the rules"
+caption = "Before any story, /setup-project writes the house rules every agent follows."
 values = ["setup.repo", "setup.issue", "setup.tracker", "setup.labels", "setup.gitignore"]
 cast = []
 props = [
@@ -53,21 +61,28 @@ props = [
 terminal = """
 $ claude
 > /setup-project
-Issue tracker: {setup.tracker}? [y]
+I see you started /setup-project.
+I'll write the house rules.
+
+Should I use {setup.tracker} as tracker?
 > y
-Triage labels: {setup.labels}? [y]
+
+Should I add the {setup.labels}?
 > y
-.gitignore languages: {setup.gitignore}? [y]
+
+Should I create .gitignore for {setup.gitignore}?
 > y
-wrote AGENTS.md, docs/agents/*,
-      scripts/check  ({setup.issue})
+
+I wrote AGENTS.md, docs/agents/* and
+scripts/check ({setup.issue}).
 """
 beats = []
 
 [[scene]]
 id = "S1"
 video = 36
-caption = "A human has an idea and types one command: /start-story."
+chapter = "Chapter 1 · An idea"
+caption = "A human has an idea and starts a story with one command."
 values = ["setup.repo"]
 cast = []
 props = [
@@ -76,16 +91,17 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/story.md",
 ]
 terminal = """
-$ claude
-> /start-story "visualize our dev
-  process"
+> /start-story "visualize our process"
+I see you started /start-story.
+I'll open a story for your idea.
 """
 beats = ["reading the idea", "opening the story"]
 
 [[scene]]
 id = "S2"
 video = 30
-caption = "frame: the bot drafts the scope. The human corrects it."
+chapter = "Chapter 2 · Agreeing on the scope"
+caption = "Claude drafts what is in and what is out. The human corrects it."
 values = ["setup.repo"]
 cast = []
 props = [
@@ -94,14 +110,9 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/story.md",
 ]
 terminal = """
-Frame (draft)
- Reading: outsiders can't picture
-  "agentic development"
- In:  storyboard, bots, MP4 + GIF
- Out: /deliver, narration, music
- Uncertainties: look, pipeline,
-  recursion
-What's wrong or missing here?
+In: storyboard, bots, MP4 and GIF.
+Out: /deliver, narration, music.
+Is anything wrong or missing?
 > nothing
 """
 beats = ["reading the idea", "drafting the frame"]
@@ -109,7 +120,8 @@ beats = ["reading the idea", "drafting the frame"]
 [[scene]]
 id = "S3"
 video = 48
-caption = "One grill round. Every answer goes into story.md."
+chapter = "Chapter 3 · The grilling"
+caption = "Claude asks one question at a time. Every answer goes into story.md."
 values = ["setup.repo"]
 cast = []
 props = [
@@ -119,17 +131,18 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
 ]
 terminal = """
-Grill 4/6: cap the GIF at 60 s?
- recommended: yes
-> changed: a real video too, and a
-  short GIF for the README
+Should the GIF be capped at 60 s?
+I recommend yes.
+> a real video too, and a short GIF
+  for the README
 """
 beats = ["weighing an answer", "writing story.md"]
 
 [[scene]]
 id = "S4"
 video = 42
-caption = "de-risk: one sub-agent per open question, side by side."
+chapter = "Chapter 4 · Scouting the risks"
+caption = "One sub-agent per open question tries it out, side by side."
 values = ["setup.repo"]
 cast = ["sub:mockup", "sub:spike"]
 props = [
@@ -142,16 +155,19 @@ props = [
 ]
 terminal = """
 > /de-risk 2
- 01 mockup  ...... running
- 02 spike   ...... running
- 03 freeform  blocked by 01
+I see you started /de-risk. I'll send
+out the Risk Scouts.
+
+Scouts 01 and 02 are running.
+03 waits for 01.
 """
 beats = ["sketching frames", "timing a render", "reporting back"]
 
 [[scene]]
 id = "S5"
 video = 24
-caption = "The human decides. The bot records the verdict."
+chapter = "Chapter 5 · The verdict"
+caption = "The human picks from what the scouts found. Claude records it."
 values = ["setup.repo"]
 cast = []
 props = [
@@ -163,10 +179,9 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
 ]
 terminal = """
-01 Look and feel
- 1) layout A, split screen
- 2) layout B, zoom into the machine
- 3) something else
+Which layout should the film use?
+ 1) A, split screen
+ 2) B, zoom into the machine
 > 1
 """
 beats = ["recording the verdict"]
@@ -174,7 +189,8 @@ beats = ["recording the verdict"]
 [[scene]]
 id = "S6"
 video = 24
-caption = "A 'y' at the door. to-spec writes the decisions down."
+chapter = "Chapter 6 · Writing the spec"
+caption = "The decisions are written down in spec.md, before any code."
 values = ["setup.repo"]
 cast = []
 props = [
@@ -187,8 +203,8 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/spec.md",
 ]
 terminal = """
-de-risk is done. Next would be
-to-spec. Continue now?
+De-risk is done.
+Should I write the spec now?
 > y
 """
 beats = ["reading the answers", "writing spec.md"]
@@ -196,7 +212,8 @@ beats = ["reading the answers", "writing spec.md"]
 [[scene]]
 id = "S7"
 video = 30
-caption = "to-tickets cuts the spec into tickets with their blockers."
+chapter = "Chapter 7 · Cutting tickets"
+caption = "The spec is cut into small tickets, each naming what blocks it."
 values = ["tickets.count", "tickets.first", "tickets.last", "tickets.t04", "tickets.t05",
           "tickets.t05_blocked_by", "tickets.t15", "setup.repo"]
 cast = []
@@ -211,10 +228,10 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/issues/{tickets.first}..{tickets.last}",
 ]
 terminal = """
-to-spec is done. Next would be
-/to-tickets. Shall we continue now?
+Should I cut the spec into tickets?
 > y
-to-tickets: {tickets.count} tickets
+
+I cut {tickets.count} tickets:
  04 {tickets.t04}
  05 {tickets.t05}
      Blocked by: {tickets.t05_blocked_by}
@@ -225,7 +242,8 @@ beats = ["reading spec.md", "drawing blockers"]
 [[scene]]
 id = "S8"
 video = 36
-caption = "A fresh reviewer bot checks the plan before any code: {story_review.rounds} rounds."
+chapter = "Chapter 8 · Reviewing the plan"
+caption = "A fresh reviewer checks the plan before any code: {story_review.rounds} rounds."
 values = ["story_review.rounds", "story_review.first_new", "story_review.final_open",
           "story_review.reviewer", "story_review.author", "setup.repo", "tickets.first",
           "tickets.last"]
@@ -242,21 +260,22 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/review.md",
 ]
 terminal = """
-The tickets are published. Next
-would be a review:
+How should I review the plan?
  a) /review-story 2 auto 3
  b) /review-story 2
 > a
-round 1: {story_review.first_new} findings
-auto fixes, round {story_review.rounds}:
- {story_review.final_open} open. Plan is clean.
+
+Round 1 found {story_review.first_new} findings.
+After {story_review.rounds} rounds, {story_review.final_open} are open.
+The plan is clean.
 """
 beats = ["reading the plan", "weighing a finding", "fixing it"]
 
 [[scene]]
 id = "S9"
 video = 54
-caption = "implement-story: one implementer bot per ticket, in turn."
+chapter = "Chapter 9 · Building it"
+caption = "One implementer per ticket writes the code, test first, in turn."
 values = ["implement.runs", "implement.merged", "implement.stopped", "tickets.t04",
           "tickets.t05", "tickets.t06", "setup.repo", "tickets.first", "tickets.last"]
 cast = ["I:04", "M:merge"]
@@ -274,20 +293,21 @@ props = [
 ]
 terminal = """
 > /implement-story 2
-gate: review current, 0 open
-run log: implementation.md
- 04 {tickets.t04}  merged
- 05 {tickets.t05}  implementing
- 06 {tickets.t06}  waiting
-merged: {implement.merged}
-stopped: {implement.stopped}
+I see you started /implement-story.
+I'll wake up the Codesmith.
+
+04 {tickets.t04}: merged
+05 {tickets.t05}: implementing
+06 {tickets.t06}: waiting
+Merged: {implement.merged}. Stopped: {implement.stopped}.
 """
 beats = ["red, green: tdd", "scripts/check green", "merging back"]
 
 [[scene]]
 id = "S10"
 video = 66
-caption = "The climax: three reviewers at once: standards, spec, security."
+chapter = "Chapter 10 · Three reviewers"
+caption = "The climax: standards, spec and security check the code at once."
 values = ["code_review.check", "code_review.rounds", "code_review.standards",
           "code_review.spec", "code_review.security", "code_review.auto_resolved",
           "code_review.reviewer", "code_review.author", "setup.repo", "tickets.first",
@@ -308,19 +328,22 @@ props = [
 ]
 terminal = """
 > /review-code base..HEAD auto 6
-scripts/check ........ {code_review.check}
-three reviewers, in parallel:
- Standards   Spec   Security
-    {code_review.standards}         {code_review.spec}        {code_review.security}
-auto fixes: {code_review.auto_resolved} resolved
-round {code_review.rounds}: 0 new. Clean.
+I see you started /review-code.
+I'll call three reviewers at once.
+
+scripts/check is {code_review.check}.
+Findings: Standards {code_review.standards}, Spec {code_review.spec},
+  Security {code_review.security}
+Auto fixes resolved {code_review.auto_resolved}.
+Round {code_review.rounds}: 0 new. Clean.
 """
 beats = ["spawn", "reading the diff", "report cards fly back", "the table fills in"]
 
 [[scene]]
 id = "S11"
 video = 24
-caption = "Close: tickets and story move to done/."
+chapter = "Chapter 11 · Closing"
+caption = "Tickets and story move to done/."
 values = ["close.done", "setup.repo"]
 cast = []
 props = [
@@ -336,9 +359,8 @@ props = [
     "{setup.repo}/.stories/2-dev-process-movie/issues/done/", "{setup.repo}/.stories/done/",
 ]
 terminal = """
-review-code stopped clean.
-Closed: {close.done}
-Move story 2 to .stories/done/?
+The review is clean. Closed {close.done}.
+Should I move story 2 to done/?
 > y
 """
 beats = ["moving the tickets", "moving the story"]
@@ -346,6 +368,7 @@ beats = ["moving the tickets", "moving the story"]
 [[scene]]
 id = "S12"
 video = 18
+chapter = "Epilogue · The bow"
 caption = "The human made 4 kinds of moves. The bots did the rest."
 values = ["setup.repo"]
 cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "M:merge", "R:std", "R:spec", "R:sec"]
