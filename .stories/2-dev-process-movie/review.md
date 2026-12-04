@@ -29,6 +29,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T18:30Z | walkthrough | edfd441c25 | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
 | 2026-12-04T19:00Z | review | 927a9e508a | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 3 new, 0 resolved, 3 open | full: the rules file is now applied after earlier `security skipped` rows; closure audit: R11 holds; advisories R5–R7, R9, R13–R16 re-checked, still advisory; auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 | 2026-12-04T19:05Z | walkthrough | ec2e81827d | claude-opus-5-5 (auto) | 0 new, 0 resolved, 3 still open | auto walkthrough, not a review pass |
+| 2026-12-04T19:40Z | walkthrough | 29d02166c2 | claude-opus-5-5 with the user | 0 new, 3 resolved, 0 still open | walkthrough, not a review pass |
 
 ## Findings
 
