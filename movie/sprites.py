@@ -1,8 +1,10 @@
 """The bots of 01's HD pixel sheet, as Pillow images for the render.
 
-Sprites are drawn as layered parts on a cell grid, one cell per native pixel. Each part gets
-a 1-cell dark outline (painted over whatever lies beneath) and one highlight row on top plus
-one shadow edge bottom/right, from a fixed 3-tone ramp per colour.
+Sprites are drawn as layered parts on a cell grid, the same parts at any scale: a part's shape
+is laid out in cells and filled at SCALE native pixels per cell (half size for sub-agents), so
+curves, outlines and faces come out finer than the cells. Each part gets a 1-pixel dark
+outline (painted over whatever lies beneath), a highlight on its top and left edges and a
+shadow on its bottom and right edges, from a fixed 3-tone ramp per colour.
 
 Every bot has hands. In the rest pose it holds its role's tool; in the carry pose both arms
 go up and its gloves hold whatever it carries above its head, so the face stays readable.
@@ -12,6 +14,7 @@ import math
 
 from PIL import Image
 
+SCALE = 2.5  # native pixels per cell at full size
 # base: (light, base, dark)
 RAMPS = {
     "P": ("#b3a8ff", "#8b7cf6", "#6a5ad6"),  # conductor head
@@ -41,56 +44,63 @@ def rgb(key):
 
 
 class Canvas:
-    def __init__(self, awake=True):
+    """Shapes are given in cells and return the set of native pixels (x, y) they cover."""
+
+    def __init__(self, k, awake=True):
+        self.k = k
         self.cells = {}
         self.marks = {}
-        self.faces = []
         self.awake = awake
 
-    # shapes return sets of (x, y)
-    @staticmethod
-    def rect(x, y, w, h, r=0):
+    def area(self, x0, y0, x1, y1, inside):
+        """The pixels whose centres, in cells, lie in the box (x0, y0)-(x1, y1) and inside."""
         out = set()
-        for j in range(h):
-            for i in range(w):
-                cx, cy = i + 0.5, j + 0.5
-                dx = max(r - cx, cx - (w - r), 0)
-                dy = max(r - cy, cy - (h - r), 0)
-                if r == 0 or dx * dx + dy * dy <= r * r:
-                    out.add((x + i, y + j))
-        return out
-
-    @staticmethod
-    def ellipse(cx, cy, rx, ry):
-        out = set()
-        for y in range(math.floor(cy - ry) - 1, math.ceil(cy + ry) + 2):
-            for x in range(math.floor(cx - rx) - 1, math.ceil(cx + rx) + 2):
-                if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1:
+        for y in range(math.floor(y0 * self.k), math.ceil(y1 * self.k)):
+            for x in range(math.floor(x0 * self.k), math.ceil(x1 * self.k)):
+                if inside((x + 0.5) / self.k, (y + 0.5) / self.k):
                     out.add((x, y))
         return out
 
-    @staticmethod
-    def poly(pts):
-        xs = [p[0] for p in pts]
-        ys = [p[1] for p in pts]
+    def rect(self, x, y, w, h, r=0):
+        def inside(u, v):
+            u, v = u - x, v - y
+            dx, dy = max(r - u, u - (w - r), 0), max(r - v, v - (h - r), 0)
+            return 0 <= u < w and 0 <= v < h and dx * dx + dy * dy <= r * r
+        return self.area(x, y, x + w, y + h, inside)
+
+    def ellipse(self, cx, cy, rx, ry):
+        return self.area(cx - rx, cy - ry, cx + rx, cy + ry,
+                         lambda u, v: ((u - cx) / rx) ** 2 + ((v - cy) / ry) ** 2 <= 1)
+
+    def poly(self, pts):
+        def inside(px, py):
+            hit = False
+            for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+                if (ay > py) != (by > py) and px < ax + (py - ay) * (bx - ax) / (by - ay):
+                    hit = not hit
+            return hit
+        return self.area(min(p[0] for p in pts), min(p[1] for p in pts),
+                         max(p[0] for p in pts), max(p[1] for p in pts), inside)
+
+    def stroke(self, pts, width=0.8):
+        """A line through points given in cells, width cells thick (at least one pixel)."""
+        half = max(width / 2, 0.5 / self.k)
         out = set()
-        for y in range(math.floor(min(ys)), math.ceil(max(ys)) + 1):
-            for x in range(math.floor(min(xs)), math.ceil(max(xs)) + 1):
-                px, py, inside = x + 0.5, y + 0.5, False
-                for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
-                    if (ay > py) != (by > py) and px < ax + (py - ay) * (bx - ax) / (by - ay):
-                        inside = not inside
-                if inside:
-                    out.add((x, y))
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            def near(u, v):
+                dx, dy = bx - ax, by - ay
+                s = min(max(((u - ax) * dx + (v - ay) * dy) / (dx * dx + dy * dy or 1), 0), 1)
+                return math.dist((u, v), (ax + s * dx, ay + s * dy)) <= half
+            out |= self.area(min(ax, bx) - half, min(ay, by) - half, max(ax, bx) + half, max(ay, by) + half, near)
         return out
 
-    @staticmethod
-    def line(x0, y0, x1, y1):
-        out = set()
-        n = max(abs(x1 - x0), abs(y1 - y0), 1)
-        for i in range(n + 1):
-            out.add((round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)))
-        return out
+    def line(self, x0, y0, x1, y1):
+        """A line from cell (x0, y0) to cell (x1, y1), through their centres."""
+        return self.stroke([(x0 + 0.5, y0 + 0.5), (x1 + 0.5, y1 + 0.5)])
+
+    def dots(self, pts):
+        """Whole cells."""
+        return set().union(*(self.rect(x, y, 1, 1) for x, y in pts))
 
     def part(self, cells, base, outline=True, shade=True):
         cells = set(cells)
@@ -102,42 +112,34 @@ class Canvas:
         for x, y in cells:
             key = base
             if shade and base in RAMPS:
-                if (x, y - 1) not in cells:
+                if (x, y - 1) not in cells or (x - 1, y) not in cells:
                     key = base + ":+"
                 elif (x, y + 1) not in cells or (x + 1, y) not in cells:
                     key = base + ":-"
             self.cells[(x, y)] = key
 
-    def px(self, pts, key):
-        for p in pts:
+    def px(self, cells, key):
+        for p in cells:
             self.cells[p] = key
 
     def face(self, cx, cy, w, h, plate=True):
-        self.faces.append((cx, cy, w, h, plate))
-        x0, y0 = cx - w // 2, cy - h // 2
+        """Eyes with a shine (shut while switched off), cheeks and a smile, on a plate or not."""
         if plate:
-            self.part(self.rect(x0, y0, w, h, 2), "W", outline=False)
+            self.part(self.rect(cx - w // 2, cy - h // 2, w, h, 2), "W", outline=False)
         ex = max(2, w // 4)
-        for x in (cx - ex - 1, cx + ex - 1):
+        for x in (cx - ex, cx + ex):
             if self.awake:
-                self.px(self.rect(x, cy - 2, 2, 2), "K")
-                self.px([(x + 1, cy - 2)], "W")
-            else:  # switched off: eyes shut
-                self.px([(x, cy - 1), (x + 1, cy - 1)], "K")
-        self.px([(cx - ex - 3, cy + 1), (cx - ex - 2, cy + 1)], "R")
-        self.px([(cx + ex + 1, cy + 1), (cx + ex + 2, cy + 1)], "R")
-        self.px([(cx - 2, cy + 1), (cx - 1, cy + 2), (cx, cy + 2), (cx + 1, cy + 1)], "K")
-
-    def small_face(self, cx, cy, w, h, plate):
-        if plate:
-            self.px(self.rect(cx - w // 2, cy - h // 2, w, h, 1), "W")
-        ex = max(1, w // 4)
-        for x in (cx - ex - 1, cx + ex):
-            self.px([(x, cy - 1)] if self.awake else [(x, cy)], "K")
-        self.px([(cx - 1, cy + 1), (cx, cy + 1)], "K")
+                self.px(self.ellipse(x, cy - 1, 1.0, 1.3), "K")
+                self.px(self.ellipse(x - 0.35, cy - 1.5, 0.35, 0.35), "W")
+            else:
+                self.px(self.stroke([(x - 1.1, cy - 0.6), (x, cy - 0.2), (x + 1.1, cy - 0.6)], 0.5), "K")
+        for x in (cx - ex - 2, cx + ex + 2):
+            self.px(self.ellipse(x, cy + 1.5, 1.0, 0.55), "R")
+        self.px(self.stroke([(cx - 1.6, cy + 1.4), (cx - 0.6, cy + 2.4), (cx + 0.6, cy + 2.4), (cx + 1.6, cy + 1.4)],
+                            0.5), "K")
 
     def glove(self, x, y):
-        """A white glove, its centre at (x, y)."""
+        """A white glove, its centre at cell (x, y)."""
         self.part(self.rect(x - 1, y - 1, 3, 3, 1), "W")
 
     def arms_up(self, left, right, shoulder, colour, top=-3):
@@ -148,7 +150,7 @@ class Canvas:
         for x in (left, right):
             self.part(self.rect(x - 1, top + 1, 3, shoulder - top), colour)
             self.glove(x, top)
-        self.marks["grip"] = ((left + right) // 2, top)
+        self.marks["grip"] = ((left + right) / 2 + 0.5, top)
 
 
 def conductor(c, carry):
@@ -166,10 +168,10 @@ def conductor(c, carry):
         c.part(c.poly([(21, 22), (23, 24), (29, 16), (27, 14)]), "Q")  # raised arm
     c.part(c.rect(9, 20, 14, 13, 2), "Q")  # body
     c.px(c.poly([(13, 20), (19, 20), (16, 29)]), "W")  # shirt front
-    c.px([(16, 24), (16, 26)], "K")
+    c.px(c.dots([(16, 24), (16, 26)]), "K")
     c.part(c.poly([(12, 18.5), (16, 21), (12, 23.5)]), "L", shade=False)  # bow tie
     c.part(c.poly([(20, 18.5), (16, 21), (20, 23.5)]), "L", shade=False)
-    c.px([(15, 21), (16, 21)], "L:-")
+    c.px(c.dots([(15, 21), (16, 21)]), "L:-")
     c.part(c.rect(6, 6, 20, 13, 4), "P")  # head
     c.face(16, 12, 14, 8)
     if carry:
@@ -177,33 +179,33 @@ def conductor(c, carry):
         return
     c.glove(28, 14)  # hand
     c.px(c.line(29, 12, 34, 5), "K")  # baton
-    c.px([(35, 4)], "W:-")
-    c.marks["tip"] = (35, 4)
+    c.px(c.dots([(35, 4)]), "W:-")
+    c.marks["tip"] = (35.5, 4.5)
     c.part(c.ellipse(37, 10, 1.6, 1.2), "P", shade=False)  # notes
     c.px(c.line(38, 10, 38, 6), "K")
-    c.px([(39, 6)], "K")
+    c.px(c.dots([(39, 6)]), "K")
     c.part(c.ellipse(31, 1.5, 1.6, 1.2), "P", shade=False)
     c.px(c.line(32, 1, 32, -3), "K")
-    c.px([(33, -3)], "K")
-    c.px([(36, 1), (37, 2), (37, 0), (38, 1), (37, 1)], "L")  # spark
+    c.px(c.dots([(33, -3)]), "K")
+    c.px(c.dots([(36, 1), (37, 2), (37, 0), (38, 1), (37, 1)]), "L")  # spark
 
 
 def standards(c, carry):
     c.part(c.rect(7, 3, 18, 4, 1), "L")  # spirit level
     c.px(c.rect(14, 4, 4, 2), "G:+")
-    c.px([(15, 4), (16, 4)], "W")
+    c.px(c.dots([(15, 4), (16, 4)]), "W")
     if carry:
         c.arms_up(1, 30, 20, "B", top=0)
     else:
         c.part(c.rect(1, 17, 3, 9), "B")  # left arm, down
         c.glove(2, 26)
     c.part(c.rect(4, 8, 24, 25, 1), "B")  # square body
-    c.px([(x, 27) for x in range(5, 27)], "B:-")
+    c.px(c.dots([(x, 27) for x in range(5, 27)]), "B:-")
     c.face(16, 16, 18, 11)
     if not carry:
         c.part(c.rect(28, 11, 4, 23), "C")  # ruler
         for y in range(12, 33, 2):
-            c.px([(28, y)] + ([(29, y)] if y % 4 == 0 else []), "K")
+            c.px(c.dots([(28, y)] + ([(29, y)] if y % 4 == 0 else [])), "K")
         c.glove(28, 22)  # holding it
     c.part(c.rect(7, 33, 7, 3, 1), "d")
     c.part(c.rect(18, 33, 7, 3, 1), "d")
@@ -224,8 +226,8 @@ def spec(c, carry):
     c.part(c.rect(5, 21, 3, 12, 1), "C")
     c.part(c.rect(24, 21, 3, 12, 1), "C")
     for y in (24, 28):
-        c.px([(10, y), (11, y + 1), (12, y), (13, y - 1)], "G:-")
-        c.px([(x, y) for x in range(15, 22)], "g")
+        c.px(c.dots([(10, y), (11, y + 1), (12, y), (13, y - 1)]), "G:-")
+        c.px(c.dots([(x, y) for x in range(15, 22)]), "g")
     c.glove(5, 27)  # holding the scroll
     c.glove(26, 27)
 
@@ -237,23 +239,23 @@ def police(c, carry):
     c.part(c.rect(11, 35, 4, 3), "d")  # boots
     c.part(c.rect(17, 35, 4, 3), "d")
     c.part(c.rect(8, 24, 16, 12, 2), "n")  # body
-    c.px([(8, 25), (9, 25), (10, 25), (21, 25), (22, 25), (23, 25)], "O")  # epaulettes
-    c.px([(12, 27), (11, 28), (12, 28), (13, 28), (12, 29), (11, 30), (13, 30)], "L")  # badge
+    c.px(c.dots([(8, 25), (9, 25), (10, 25), (21, 25), (22, 25), (23, 25)]), "O")  # epaulettes
+    c.px(c.dots([(12, 27), (11, 28), (12, 28), (13, 28), (12, 29), (11, 30), (13, 30)]), "L")  # badge
     c.px(c.line(17, 25, 19, 28), "O")  # cord
     c.part(c.rect(19, 28, 3, 2), "O", shade=False)  # whistle
-    c.px([(x, 33) for x in range(9, 23)], "d")  # belt
-    c.px([(15, 33), (16, 33)], "L")
+    c.px(c.dots([(x, 33) for x in range(9, 23)]), "d")  # belt
+    c.px(c.dots([(15, 33), (16, 33)]), "L")
     c.part(c.rect(7, 13, 18, 10, 3), "n")  # head
     c.face(16, 18, 14, 7)
     c.part(c.poly([(4, 4), (28, 4), (26, 11), (6, 11)]), "n")  # cap crown
-    c.px([(x, 9) for x in range(7, 26)] + [(x, 10) for x in range(7, 26)], "O")  # band
-    c.px([(16, 5), (15, 6), (16, 6), (17, 6), (16, 7), (15, 8), (17, 8)], "L")  # cap badge
+    c.px(c.dots([(x, 9) for x in range(7, 26)] + [(x, 10) for x in range(7, 26)]), "O")  # band
+    c.px(c.dots([(16, 5), (15, 6), (16, 6), (17, 6), (16, 7), (15, 8), (17, 8)]), "L")  # cap badge
     c.part(c.rect(5, 11, 22, 2), "d")  # peak
     if carry:
         c.arms_up(4, 28, 26, "n", top=1)
         return
     c.part(c.rect(26, 14, 3, 12), "n")  # raised arm, in front of the cap edge
-    c.part(c.rect(25, 8, 5, 6, 1) | {(25, 7), (27, 6), (27, 7), (29, 7)}, "W")  # stop glove
+    c.part(c.rect(25, 8, 5, 6, 1) | c.dots([(25, 7), (27, 6), (27, 7), (29, 7)]), "W")  # stop glove
 
 
 def implementer(c, carry):
@@ -266,16 +268,16 @@ def implementer(c, carry):
     c.part(c.rect(9, 34, 7, 3, 1), "d")
     c.part(c.rect(21, 34, 7, 3, 1), "d")
     c.part(c.rect(5, 20, 27, 15, 3), "Y")  # stocky body
-    c.px([(x, y) for x in range(6, 31) for y in (28, 29, 30)], "N")  # tool belt
+    c.px(c.dots([(x, y) for x in range(6, 31) for y in (28, 29, 30)]), "N")  # tool belt
     c.part(c.rect(8, 27, 4, 5), "N")
     c.part(c.rect(25, 27, 4, 5), "N")
-    c.px([(15, 25), (15, 26), (15, 27)], "S")  # screwdriver
-    c.px([(15, 28), (15, 29)], "O")
-    c.px([(19, 26), (20, 26), (21, 26)], "S")  # hammer
-    c.px([(20, 27), (20, 28), (20, 29)], "N:+")
+    c.px(c.dots([(15, 25), (15, 26), (15, 27)]), "S")  # screwdriver
+    c.px(c.dots([(15, 28), (15, 29)]), "O")
+    c.px(c.dots([(19, 26), (20, 26), (21, 26)]), "S")  # hammer
+    c.px(c.dots([(20, 27), (20, 28), (20, 29)]), "N:+")
     c.part(c.rect(9, 10, 19, 10, 3), "Y")  # head
     c.face(18, 15, 14, 7)
-    dome = {p for p in c.ellipse(18.5, 8, 10, 6.5) if p[1] <= 9}
+    dome = {p for p in c.ellipse(18.5, 8, 10, 6.5) if p[1] < 10 * c.k}
     c.part(dome, "H")
     c.part(c.rect(6, 9, 25, 2), "H")
     c.px(c.line(18, 3, 18, 8), "H:+")
@@ -310,35 +312,15 @@ ROLES = {"conductor": conductor, "standards": standards, "spec": spec, "security
          "implementer": implementer, "merger": merger}
 
 
-def halve(cells):
-    """Half size: each 2x2 block takes its commonest colour, outline cells only where no colour is."""
-    blocks = {}
-    for (x, y), key in cells.items():
-        blocks.setdefault((x // 2, y // 2), []).append(key)
-    out = {}
-    for pos, keys in blocks.items():
-        if len(keys) < 2:
-            continue
-        colours = [k for k in keys if k != "K"]
-        eye = keys.count("K") >= 2 and all(k.startswith("W") for k in colours)  # keeps the face
-        out[pos] = max(sorted(set(colours)), key=colours.count) if len(colours) >= 2 and not eye else "K"
-    return out
-
-
 @functools.cache
 def sprite(role, half=False, carry=False, awake=True):
     """The bot as an RGBA image, with its marks in image coordinates: "feet" (its bottom centre),
     "grip" (carry pose: where the carried thing's bottom edge sits), "top" (its head's top
-    centre) and, for the conductor at rest, "tip" (its baton)."""
-    c = Canvas(awake)
+    centre) and, for the conductor at rest, "tip" (its baton). Sub-agents are half size."""
+    c = Canvas(SCALE / 2 if half else SCALE, awake)
     ROLES[role](c, carry)
-    cells, marks = c.cells, dict(c.marks)
-    if half:
-        cells, marks = halve(cells), {k: (x // 2, y // 2) for k, (x, y) in marks.items()}
-        for cx, cy, w, h, plate in c.faces:  # a face is redrawn at half size, or it blurs away
-            small = Canvas(awake)
-            small.cells = cells
-            small.small_face(cx // 2, cy // 2, w // 2, h // 2, plate)
+    cells = c.cells
+    marks = {k: (math.floor(x * c.k), math.floor(y * c.k)) for k, (x, y) in c.marks.items()}
     x0, y0 = min(x for x, _ in cells), min(y for _, y in cells)
     w, h = max(x for x, _ in cells) - x0 + 1, max(y for _, y in cells) - y0 + 1
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))

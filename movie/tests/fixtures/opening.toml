@@ -1,9 +1,10 @@
 # Small fixture opening for the render tests: a closed curtain on a dark stage, the curtain
-# lifting while files wake the bots, then the animatic taking over.
+# lifting while files wake the bots, which leave once they have put them down, then the
+# animatic taking over.
 
 [[scene]]
 id = "O0"
-video = 1
+video = 2
 drawing = "polished"
 curtain = "closed"
 title = "A fixture film"
@@ -17,11 +18,11 @@ terminal = """
 
 [[scene]]
 id = "O1"
-video = 4
+video = 8
 drawing = "polished"
 caption = "The curtain lifts."
 values = []
-cast = ["R:std", "I:impl"]
+cast = []
 props = ["AGENTS.md", "scripts/check"]
 terminal = """
 $ claude
@@ -30,7 +31,7 @@ $ claude
 
 [[scene]]
 id = "O2"
-video = 2
+video = 4
 caption = "The animatic goes on."
 values = []
 cast = []
