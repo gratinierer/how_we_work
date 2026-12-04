@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 24
 
 # 25: Rework the flow: real skill exchanges, meaningful answers, two terminal fonts
