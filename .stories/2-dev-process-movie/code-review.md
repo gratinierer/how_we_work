@@ -15,6 +15,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 |---|---|---|---|---|---|
 | 2026-12-04T21:10Z | code-review | 04, 05 @ 556ae18..e846075 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5, merges by claude-haiku-5-5) | 11 new: 6 standards, 5 spec, 0 security (10 advisory) | auto round 1, caller mode (implement-story), commit filter (#2); reviewers same family as the author (weaker independence) |
 | 2026-12-04T21:10Z | check | @ e846075 | scripts/check | — | skeleton, nothing checked (baseline at run start, supplied by implement-story) |
+| 2026-12-04T21:20Z | walkthrough | 04, 05 @ 18dae9c | claude-opus-5-5 (auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
