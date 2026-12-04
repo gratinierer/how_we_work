@@ -27,6 +27,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-04T18:10Z | walkthrough | 70ea21beb0 | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-04T18:20Z | walkthrough | 92a19310bc | claude-opus-5-5 (auto) | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass; R11 skipped as still waiting on the user |
 | 2026-12-04T18:30Z | walkthrough | edfd441c25 | claude-opus-5-5 with the user | 0 new, 1 resolved, 0 still open | walkthrough, not a review pass |
+| 2026-12-04T19:00Z | review | 927a9e508a | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5) | 3 new, 0 resolved, 3 open | full: the rules file is now applied after earlier `security skipped` rows; closure audit: R11 holds; advisories R5–R7, R9, R13–R16 re-checked, still advisory; auto round 1; reviewer same family as author and orchestrator (weaker independence); no Accepted ADR |
 
 ## Findings
 
@@ -48,3 +49,6 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R14 | advisory | consistency | 08, 09, 04 | Ticket 08 carries the S1 change ("zzz → wakes up" becomes "looks up, ready"), but S1 is polished in 09, whose criteria omit it. failed test: spec "Scenes" states it, so no concrete failure is named. | |
 | R15 | advisory | completeness | spec.md, 05, 11 | The forbidden class "timestamps" collides with the values file's `as_of` and the end card's "numbers as of <date>"; 03's exception ("at most `as_of`, video only") never reached the spec or 05. failed test: the implementer will allow it; costs a test line, not a day. | |
 | R16 | advisory | completeness | 15 | The rule that a review fix touching the scene or values file re-renders and re-commits the GIF sits only in ticket 15's "What to build" and spec step 5, not in its acceptance criteria. failed test: stated twice in prose the fixer reads; omitting it costs at most one extra fix commit. | |
+| R17 | open | rules | spec.md, 05 | spec "Scrub check" and ticket 05's forbidden classes omit hostnames (and URLs such as a `github.com/…` font credit), though rule 3 forbids hostnames in published assets and rule 4 requires the scrub check to catch forbidden values. | |
+| R18 | open | rules | spec.md, 04, 05 | The scrub check scans only the scene file, values file and captions and isn't said to run before output is written, so text drawn from elsewhere (storyboard frames, end card, file card, mirror-wink README text) escapes it, breaking rule 4 ("pass an automated scrub check before they are written"). | |
+| R19 | open | rules | spec.md, 04 | The spec leaves the Python interpreter unpinned (Further Notes; the spike's uv picked 3.14), so uv may download an interpreter outside the official registry and the lock's hashes aren't required by ticket 04, touching rules 6 and 8; a judgement call if rule 6 is read as covering packages only. | |
