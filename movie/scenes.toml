@@ -12,21 +12,33 @@
 #   terminal    <= 13 lines of 43 columns, added to the one shell session; lines starting
 #               "$ " or "> " are typed by the human and fetched by the conductor
 #   beats       in-between action, shown one after another as captioned placeholders
+#   drawing     "animatic" (labelled boxes; the default) or "polished" (the HD pixel bots)
+#   curtain     "open" (the default) or "closed", over the workshop; it lifts once the first
+#               line is typed into the session ("> ")
+#   title       what the closed curtain shows
+#   lights      "on" (the default) or "off"; when they come on, the conductor wakes as it
+#               fetches the first typed line, and each new prop wakes the sub-agent it is
+#               handed to
 
 [[scene]]
 id = "S0"
-video = 4
+video = 6
+drawing = "polished"
+curtain = "closed"
+title = "How this repo is built"
+lights = "off"
 caption = "Agentic development, filmed from the human's chair."
 values = []
 cast = ["R:std", "R:spec", "R:sec", "I:impl", "M:merge"]
-props = ["How this repo is built"]
+props = []
 terminal = """
 """
 beats = []
 
 [[scene]]
 id = "S0a"
-video = 10
+video = 15
+drawing = "polished"
 caption = "/setup-project lifts the curtain. Each file it writes wakes a bot."
 values = ["setup.repo", "setup.issue", "setup.tracker", "setup.labels", "setup.gitignore"]
 cast = ["R:std", "R:spec", "R:sec", "I:impl", "M:merge"]
@@ -43,11 +55,11 @@ Triage labels: {setup.labels}? [y]
 wrote AGENTS.md, docs/agents/*,
       scripts/check  ({setup.issue})
 """
-beats = ["reading the repo", "writing the rules"]
+beats = []
 
 [[scene]]
 id = "S1"
-video = 12
+video = 18
 caption = "A human has an idea and types one command: /start-story."
 values = ["setup.repo"]
 cast = []
@@ -64,7 +76,7 @@ beats = ["reading the idea", "opening the story"]
 
 [[scene]]
 id = "S2"
-video = 10
+video = 15
 caption = "frame: the bot drafts the scope. The human corrects it."
 values = ["setup.repo"]
 cast = []
@@ -87,7 +99,7 @@ beats = ["reading the idea", "drafting the frame"]
 
 [[scene]]
 id = "S3"
-video = 16
+video = 24
 caption = "One grill round. Every answer goes into story.md."
 values = ["setup.repo"]
 cast = []
@@ -105,7 +117,7 @@ beats = ["weighing an answer", "writing story.md"]
 
 [[scene]]
 id = "S4"
-video = 14
+video = 21
 caption = "de-risk: one sub-agent per open question, side by side."
 values = ["setup.repo"]
 cast = ["sub:mockup", "sub:spike"]
@@ -123,7 +135,7 @@ beats = ["sketching frames", "timing a render", "reporting back"]
 
 [[scene]]
 id = "S5"
-video = 8
+video = 12
 caption = "The human decides. The bot records the verdict."
 values = ["setup.repo"]
 cast = []
@@ -142,7 +154,7 @@ beats = ["recording the verdict"]
 
 [[scene]]
 id = "S6"
-video = 8
+video = 12
 caption = "A 'y' at the door. to-spec writes the decisions down."
 values = ["setup.repo"]
 cast = []
@@ -160,7 +172,7 @@ beats = ["reading the answers", "writing spec.md"]
 
 [[scene]]
 id = "S7"
-video = 10
+video = 15
 caption = "to-tickets cuts the spec into tickets with their blockers."
 values = ["tickets.count", "tickets.first", "tickets.last", "tickets.t04", "tickets.t05",
           "tickets.t05_blocked_by", "tickets.t15", "setup.repo"]
@@ -184,7 +196,7 @@ beats = ["reading spec.md", "drawing blockers"]
 
 [[scene]]
 id = "S8"
-video = 12
+video = 18
 caption = "A fresh reviewer bot checks the plan before any code: {story_review.rounds} rounds."
 values = ["story_review.rounds", "story_review.first_new", "story_review.final_open",
           "story_review.reviewer", "story_review.author", "setup.repo", "tickets.first",
@@ -209,7 +221,7 @@ beats = ["reading the plan", "weighing a finding", "fixing it"]
 
 [[scene]]
 id = "S9"
-video = 18
+video = 27
 caption = "implement-story: one implementer bot per ticket, in turn."
 values = ["implement.runs", "implement.merged", "implement.stopped", "tickets.t04",
           "tickets.t05", "tickets.t06", "setup.repo", "tickets.first", "tickets.last"]
@@ -233,7 +245,7 @@ beats = ["red, green: tdd", "scripts/check green", "merging back"]
 
 [[scene]]
 id = "S10"
-video = 22
+video = 33
 caption = "The climax: three reviewers at once: standards, spec, security."
 values = ["code_review.check", "code_review.rounds", "code_review.standards",
           "code_review.spec", "code_review.security", "code_review.auto_resolved",
@@ -260,7 +272,7 @@ beats = ["spawn", "reading the diff", "report cards fly back", "the table fills 
 
 [[scene]]
 id = "S11"
-video = 8
+video = 12
 caption = "Close: tickets and story move to done/."
 values = ["close.done", "code_review.security", "code_review.spec", "code_review.standards",
           "setup.repo"]
@@ -282,7 +294,7 @@ beats = ["moving the tickets", "moving the story"]
 
 [[scene]]
 id = "S12"
-video = 6
+video = 9
 caption = "The human made 4 kinds of moves. The bots did the rest."
 values = ["code_review.security", "code_review.spec", "code_review.standards", "setup.repo"]
 cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "M:merge", "R:std", "R:spec", "R:sec"]
