@@ -12,6 +12,7 @@ The animatic becomes one continuous take on one stage, still with placeholder bo
 - [ ] Each scene in the scene file states its end state: the cast on stage and the props on the set; GIF durations, "dropped" and GIF wording are gone from it
 - [ ] The render animates the change from one scene's end state to the next at the start of the next scene: sub-agent boxes walk in from the wings and off again, props appear on the set; no frame is a hard cut
 - [ ] The conductor box stays on stage all film; sub-agent boxes stay on their dotted line to it while they work
+- [ ] Every input and output passes through a bot's hands: a placeholder bot picks it up, carries it, works on it and hands it on (files, tickets, findings, report cards, and what the human types, taken from the terminal); no prop appears on the set by itself
 - [ ] Captions fade or type over the previous one in the caption band
 - [ ] The terminal is one shell session that scrolls on across scenes and is never cleared
 - [ ] The camera is fixed on the one set

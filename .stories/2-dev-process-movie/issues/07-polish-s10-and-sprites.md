@@ -13,5 +13,6 @@ S10 becomes the first polished scene: the three reviewer bots spawn in parallel 
 - [ ] Sub-agents are half size on dotted lines from the conductor's baton, and walk in from the wings and off again (story extension 4)
 - [ ] The conductor and the three reviewers fit side by side across the 216 px workshop band of the portrait frame
 - [ ] S10 shows, on the one stage without a cut, the three reviewers spawning, working and reporting back, with the in-between beats settled in 06
+- [ ] The sprites have hands that hold and pass things; in S10 the reviewers take the code from the conductor and carry their report cards back by hand (story extension 4 addendum)
 - [ ] Model badges "Sonnet reviews Opus's code"
 - [ ] The rest of the film still renders with placeholders; tests stay green

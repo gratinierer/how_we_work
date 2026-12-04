@@ -198,3 +198,16 @@ Grill round (recommendation → answer):
    with placeholder boxes; 06 stays open for the full verdict (order,
    durations, captions, which scenes stay, S0a) on its render, and 07–11
    wait for it? → **Yes.**
+
+Addendum, same day:
+
+> not to forget: the input/output really has to pass the bots "hands", so
+> it feels like the are working on that. if seen it partially in scene
+> 1:05, just to be sure that is the concept of the film
+
+Confirmed as the film's concept (1:05 is the end of S4, where the de-risk
+sub-agents carry their answers back): every input and output passes through
+a bot's hands. A bot picks it up, carries it, works on it and hands it on:
+files, tickets, findings, report cards, and what the human types, which a
+bot takes from the terminal. Nothing appears on the set or slides in by
+itself.

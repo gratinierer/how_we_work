@@ -125,7 +125,11 @@ that scrolls on and is never cleared. The conductor stays on stage all film;
 sub-agents walk in from the wings when spawned, stay on their dotted line
 while they work and walk off when done; files and props stay on the set and
 pile up as the story grows; the human is off stage, present only through
-the terminal. The camera is fixed on the one set that fits the frame; camera
+the terminal. Every input and output passes through a bot's hands (the
+film's concept, story extension 4 addendum): a bot picks it up, carries it,
+works on it and hands it on (files, tickets, findings, report cards, and
+what the human types, taken from the terminal); nothing appears on the set
+or slides in by itself. The camera is fixed on the one set that fits the frame; camera
 moves may come later as polish.
 
 **Scene file.** One committed data file is the single source of the film's
