@@ -19,7 +19,7 @@ import tomllib
 import unittest
 
 import imageio_ffmpeg
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageStat
 
 HERE = pathlib.Path(__file__).resolve().parent
 MOVIE = HERE.parent
@@ -199,6 +199,60 @@ class OneTake(NoCut, unittest.TestCase):
         self.assertTrue(same(frames[-1].crop(first_line), a_end))
 
 
+def variant(directory, name, *edits, scenes=FIXTURES / "opening.toml"):
+    """A copy of a fixture scene file with text replaced: (old, new) pairs."""
+    text = pathlib.Path(scenes).read_text()
+    for old, new in edits:
+        assert old in text, old
+        text = text.replace(old, new)
+    path = pathlib.Path(directory) / name
+    path.write_text(text)
+    return path
+
+
+def workshop(frame):
+    return frame.crop((0, 0, W, WORKSHOP_H))
+
+
+def brightness(frame):
+    return ImageStat.Stat(workshop(frame).convert("L")).mean[0]
+
+
+class Opening(NoCut, unittest.TestCase):
+    """The film opens on a closed curtain over a dark stage; the curtain lifts, the files wake
+    the bots, and the polished opening hands over to the animatic."""
+
+    def frames(self, out, scenes, *args):
+        render(out, "--preview", *args, scenes=scenes)
+        return film(pathlib.Path(out) / "preview.gif")
+
+    def test_the_opening_hands_over_to_the_animatic_without_a_cut(self):
+        opening = FIXTURES / "opening.toml"
+        with tempfile.TemporaryDirectory() as out:
+            self.assertNoCut(self.frames(out, opening), scene_ends(opening))
+
+    def test_a_closed_curtain_hides_the_stage_and_carries_the_title(self):
+        with tempfile.TemporaryDirectory() as out:
+            closed = self.frames(out, FIXTURES / "opening.toml", "--scene", "O0")
+            behind = self.frames(out, variant(out, "behind.toml", ('cast = ["R:std", "I:impl"]\nprops = []',
+                                                                   'cast = ["M:merge"]\nprops = ["frame"]')),
+                                 "--scene", "O0")
+            titled = self.frames(out, variant(out, "titled.toml", ("A fixture film", "Another title")),
+                                 "--scene", "O0")
+        self.assertTrue(same(workshop(closed[-1]), workshop(behind[-1])), "the curtain hides the stage")
+        self.assertFalse(same(workshop(closed[-1]), workshop(titled[-1])), "the curtain shows the title")
+
+    def test_the_stage_is_dark_until_the_lights_come_on(self):
+        with tempfile.TemporaryDirectory() as out:
+            dark = self.frames(out, variant(out, "dark.toml", ('curtain = "closed"\n', "")), "--scene", "O0")
+            lit = self.frames(out, variant(out, "lit.toml", ('curtain = "closed"\n', ""), ('lights = "off"\n', "")),
+                              "--scene", "O0")
+            opening = self.frames(out, FIXTURES / "opening.toml")
+        self.assertLess(brightness(dark[-1]), 0.6 * brightness(lit[-1]))
+        lifted = opening[scene_ends(FIXTURES / "opening.toml")[1]]  # the stage at the end of O1
+        self.assertGreater(brightness(lifted), 0.9 * brightness(lit[-1]))
+
+
 class Reproducible(unittest.TestCase):
     def test_a_re_render_gives_identical_frames(self):
         with tempfile.TemporaryDirectory() as one, tempfile.TemporaryDirectory() as two:
@@ -209,12 +263,13 @@ class Reproducible(unittest.TestCase):
 
 
 def one_scene(path, scene_id="A", uses=(), beats=(), caption="A plain caption.", cast=("sub:x",),
-              props=("story.md",), terminal="$ claude"):
+              props=("story.md",), terminal="$ claude", title=None):
     """Write a scene file: one scene with the given text, then a plain one."""
+    curtain = f'curtain = "closed"\ntitle = "{title}"\n' if title else ""
     path.write_text(f"""[[scene]]
 id = "{scene_id}"
 video = 1
-values = {json.dumps(list(uses))}
+{curtain}values = {json.dumps(list(uses))}
 caption = '''{caption}'''
 cast = {json.dumps(list(cast))}
 props = {json.dumps(list(props))}
@@ -287,6 +342,7 @@ class ScrubCheck(unittest.TestCase):
             ("timestamp", "caption", "Reviewed at 15:30."),
             ("timestamp", "props", ["as of 2026-12-04"]),
             ("email", "terminal", "> mail bob@example.org"),  # also what the conductor carries
+            ("hostname or URL", "title", "Filmed at www.example.com"),  # on the curtain
         ]
         for kind, field, text in cases:
             with self.subTest(kind=kind, text=text):
@@ -347,6 +403,10 @@ class RealSceneFile(NoCut, unittest.TestCase):
         self.assertEqual(size, (216, 270))
         self.assertEqual(total_ms // 100, round(sum(s["video"] for s in scenes) * 10))
         self.assertNoCut(frames, scene_ends(MOVIE / "scenes.toml"))
+
+    def test_the_film_runs_about_1_5_times_the_animatics_2_38(self):
+        total = sum(s["video"] for s in tomllib.loads((MOVIE / "scenes.toml").read_text())["scene"])
+        self.assertAlmostEqual(total, 1.5 * 158, delta=10)
 
 
 if __name__ == "__main__":
