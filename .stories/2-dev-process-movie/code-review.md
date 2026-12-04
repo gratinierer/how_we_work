@@ -20,7 +20,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 
 | # | Status | Axis | Affects | Description | Comments |
 |---|---|---|---|---|---|
-| C1 | open | standards | 04, movie/render.py:313 | `write_gif` raises IndexError on `pframes[0]` when every selected scene is `gif = "dropped"` in full mode (e.g. `--scene` of a dropped scene), after `movie.mp4` is already written, instead of a clear exit. | 2026-12-04: found. |
+| C1 | resolved | standards | 04, movie/render.py:313 | `write_gif` raises IndexError on `pframes[0]` when every selected scene is `gif = "dropped"` in full mode (e.g. `--scene` of a dropped scene), after `movie.mp4` is already written, instead of a clear exit. | 2026-12-04: found.  2026-12-04: auto: fixed: a full render writes the GIF only when a selected scene is in the GIF cut, else says on stderr that `movie.gif` was not written; new test renders only the GIF-dropped fixture scene B; `scripts/check` green. |
 | C2 | advisory | standards | 04, movie/sprites.py | Possible Speculative Generality: `sprites.py` is copied in but imported by nothing until ticket 07. failed test: deliberate, documented import with no failure mode. | 2026-12-04: found. |
 | C3 | advisory | standards | 05, movie/render.py | Possible Speculative Generality: the production CLI carries the test-only `--scrub-identity` flag. failed test: it is what keeps CODING_STANDARDS rule 5 satisfied, and no rule forbids it. | 2026-12-04: found. |
 | C4 | advisory | standards | 05, movie/tests/test_render.py | The real git path of `identity()` is never exercised, and its `git()` helper returns "" on failure silently. failed test: no cited rule, no concrete wrong behaviour beyond an untested branch. | 2026-12-04: found. |

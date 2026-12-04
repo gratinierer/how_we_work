@@ -25,6 +25,7 @@ import math
 import pathlib
 import re
 import subprocess
+import sys
 import tempfile
 import textwrap
 import tomllib
@@ -394,7 +395,11 @@ def main():
         write_contact_sheet(scenes, out / "contact-sheet.png")
     else:
         write_mp4(scenes, out / "movie.mp4")
-        write_gif(scenes, "gif", out / "movie.gif")
+        if any(s["gif"] != "dropped" for s in scenes):
+            write_gif(scenes, "gif", out / "movie.gif")
+        else:
+            print("render: every selected scene is dropped from the GIF cut; movie.gif not written",
+                  file=sys.stderr)
 
 
 if __name__ == "__main__":

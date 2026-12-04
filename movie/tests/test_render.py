@@ -109,6 +109,13 @@ class SceneFilter(unittest.TestCase):
         self.assertEqual(only_b // 100, 2 * 10)
         self.assertEqual(a_and_c // 100, (1 + 1) * 10)
 
+    def test_a_full_render_of_only_gif_dropped_scenes_writes_the_video_and_no_gif(self):
+        with tempfile.TemporaryDirectory() as out:
+            render(out, "--scene", "B")
+            meta, video = mp4_frames(pathlib.Path(out) / "movie.mp4")
+            self.assertEqual(len(video), 2 * 30)
+            self.assertFalse((pathlib.Path(out) / "movie.gif").exists())
+
     def test_an_unknown_scene_fails(self):
         with tempfile.TemporaryDirectory() as out, self.assertRaises(AssertionError):
             render(out, "--preview", "--scene", "Z")
