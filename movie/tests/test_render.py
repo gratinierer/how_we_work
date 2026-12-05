@@ -399,12 +399,24 @@ class Climax(unittest.TestCase):
         called = 'called = ["R:std", "R:spec", "R:sec"]'
         with tempfile.TemporaryDirectory() as out:
             base = self.frames(out)
-            first = self.frames(out, variant(out, "first.toml", (called, 'called = ["M:m", "R:spec", "R:sec"]'),
+            first = self.frames(out, variant(out, "first.toml", (called, 'called = ["I:m", "R:spec", "R:sec"]'),
                                              scenes=self.REVIEW))
-            last = self.frames(out, variant(out, "last.toml", (called, 'called = ["R:std", "R:spec", "M:m"]'),
+            last = self.frames(out, variant(out, "last.toml", (called, 'called = ["R:std", "R:spec", "I:m"]'),
                                             scenes=self.REVIEW))
         differs = lambda other: next(k for k, (a, b) in enumerate(zip(base, other)) if not same(a, b))
         self.assertLess(differs(first) + 20, differs(last), "the third enters well after the first")
+
+    def test_a_called_merger_comes_on_only_once_the_others_reports_are_in(self):
+        called = 'called = ["R:std", "R:spec", "R:sec"]'
+        alone = (called, 'called = ["R:std"]')  # the reviewer stands where it would beside the Merger
+        with tempfile.TemporaryDirectory() as out:
+            base = self.frames(out, variant(out, "alone.toml", alone, scenes=self.REVIEW))
+            merged = self.frames(out, variant(out, "merged.toml", (called, 'called = ["R:std", "M:m"]'),
+                                              scenes=self.REVIEW))
+            marked = self.frames(out, variant(out, "marked.toml", alone, ("Standards: no", "Standards: zero"),
+                                              scenes=self.REVIEW))
+        differs = lambda other: next(k for k, (a, b) in enumerate(zip(base, other)) if not same(a, b))
+        self.assertGreater(differs(merged), differs(marked), "the Merger comes on once the reviewer's row is in")
 
     def test_the_reviewers_walk_off_once_their_reports_are_back(self):
         with tempfile.TemporaryDirectory() as out:

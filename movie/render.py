@@ -679,18 +679,23 @@ def plan(scene, prev, active, half, line_kinds):
     elif zoom:  # already in the tree: it grows out of its line as the conductor looks on
         zoomed["line"] = line_of(layout(keep, zoom, scene["id"]), zoom)
         crew, base = [("main", 0, ZOOM, [(home, None)], [(zoomed, "grow", 0, 0)])], ZOOM
+    # a called Merger comes on only once the others' reports are in: it brings their finished work home
+    merging = [c for c in calls if c.partition(":")[0] == "M"]
+    done = 0
+    for group in [g for g in ([c for c in calls if c not in merging], merging) if g]:
+        for k, c in enumerate(group):
+            beside = (home[0] + (-40 if calls[c][0] < home[0] else 40), home[1])
+            called, report = base + k * (walk + leg), base + len(group) * (walk + leg) + WORK + k * (leg + READ)
+            take = CHIPS.get(c) or CHIPS[c.partition(":")[0]]
+            crew += [(c, called, walk, [(beside, None)], []), (c, 0, leg, [(calls[c], take)], []),
+                     (c, 0, report - called - walk - leg, [(calls[c], take)], []),
+                     (c, 0, leg, [(beside, CHIPS["report"])], [(zoomed["rows"][done + k + 1], 1, 0, 1)] if zoom else []),
+                     (c, 0, walk, [(wing(look[c], c, label[c], calls[c]), None)], [])]
+        base, done = base + len(group) * (walk + leg + leg + READ) + WORK, done + len(group)
     # the conductor writes the zoom's other rows itself, one by one, once the called crew's reports are in
-    after = base + len(calls) * (walk + leg) + WORK + len(calls) * (leg + READ) + leg if calls else 0
+    after = base + leg if calls else 0
     crew += [("main", after, READ, [(home, CHIPS["fix" if calls else "answer"])], [(row, 1, 0, 1)])
              for row in zoomed["rows"][1 + len(calls):]]
-    for k, c in enumerate(calls):
-        beside = (home[0] + (-40 if calls[c][0] < home[0] else 40), home[1])
-        called, report = base + k * (walk + leg), base + len(calls) * (walk + leg) + WORK + k * (leg + READ)
-        take = CHIPS.get(c) or CHIPS[c.partition(":")[0]]
-        crew += [(c, called, walk, [(beside, None)], []), (c, 0, leg, [(calls[c], take)], []),
-                 (c, 0, report - called - walk - leg, [(calls[c], take)], []),
-                 (c, 0, leg, [(beside, CHIPS["report"])], [(zoomed["rows"][k + 1], 1, 0, 1)] if zoom else []),
-                 (c, 0, walk, [(wing(look[c], c, label[c], calls[c]), None)], [])]
     crew = [("stage", crew, 0)] if crew else []
     second = scene["breaks"][-1] if len(scene["breaks"]) > 1 else None  # the crew goes on before the last exchange
     lines, n = scene["terminal"], len(scene["terminal"])
