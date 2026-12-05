@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 09, 10, 11, 25
 
 # 12: Video verdict: the video is settled
