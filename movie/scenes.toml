@@ -333,10 +333,10 @@ video = 77
 chapter = "Chapter 9 · Building it"
 caption = "One implementer per ticket writes the code, test first, in turn."
 values = ["implement.runs", "implement.merged", "implement.stopped", "tickets.t04",
-          "tickets.t05", "tickets.t06", "code_review.author", "code_review.reviewer", "setup.repo",
+          "tickets.t05", "tickets.t07", "code_review.author", "code_review.reviewer", "setup.repo",
           "tickets.first", "tickets.last"]
 drawing = "polished"
-called = ["I:04", "I:05", "I:06", "M:merge"]
+called = ["I:04", "I:05", "I:07", "M:merge"]
 cast = []
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
@@ -361,7 +361,7 @@ should review the code, {code_review.reviewer}?
 
 04 {tickets.t04}: merged
 05 {tickets.t05}: merged
-06 {tickets.t06}: merged
+07 {tickets.t07}: merged
 Merged: {implement.merged}.
 Stopped: {implement.stopped}.
 """
@@ -376,7 +376,7 @@ values = ["code_review.check", "code_review.rounds", "code_review.standards",
           "code_review.spec", "code_review.security", "code_review.auto_resolved",
           "code_review.reviewer", "code_review.author", "setup.repo", "tickets.first",
           "tickets.last", "code_review.row_journal", "code_review.row_standards",
-          "code_review.row_spec", "code_review.row_security"]
+          "code_review.row_spec", "code_review.row_security", "code_review.final_open"]
 drawing = "polished"
 badge = "{code_review.reviewer} reviews {code_review.author}'s code"
 called = ["R:std", "R:spec", "R:sec"]
@@ -405,7 +405,7 @@ scripts/check is {code_review.check}.
 Findings: Standards {code_review.standards}, Spec {code_review.spec},
   Security {code_review.security}
 Auto fixes resolved {code_review.auto_resolved}.
-Round {code_review.rounds}: 0 new. Clean.
+Round {code_review.rounds}: {code_review.final_open} open. Clean.
 """
 beats = ["spawn", "reading the diff", "report cards fly back", "the table fills in"]
 
@@ -444,7 +444,7 @@ curtain = "closed"
 chapter = "Epilogue · The bow"
 caption = "The human made 4 kinds of moves. The bots did the rest."
 values = ["setup.repo", "readme.heading", "readme.gif", "end_card.as_of", "end_card.repo_url", "end_card.contact"]
-cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "I:05", "I:06", "M:merge", "R:std", "R:spec", "R:sec"]
+cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "I:05", "I:07", "M:merge", "R:std", "R:spec", "R:sec"]
 props = [
     "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
     "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
