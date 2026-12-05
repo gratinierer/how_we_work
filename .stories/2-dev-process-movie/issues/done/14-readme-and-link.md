@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 13
 
 # 14: README section and the issue-tracker link

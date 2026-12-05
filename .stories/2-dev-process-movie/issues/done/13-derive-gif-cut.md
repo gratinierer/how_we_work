@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 12
 
 # 13: Render the README GIF, the whole film, from the settled video

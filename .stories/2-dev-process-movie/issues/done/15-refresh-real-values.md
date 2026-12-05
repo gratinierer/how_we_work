@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 05, 14
 
 # 15: Refresh: real values in, re-render, one more review
