@@ -131,8 +131,21 @@ class FullMode(unittest.TestCase):
         self.assertEqual(meta["fps"], 30)
         self.assertEqual(len(video), (1 + 2 + 1) * 30)
 
-    def test_the_full_render_makes_the_mp4_only(self):
-        self.assertEqual([p.name for p in self.out.iterdir()], ["movie.mp4"])
+    def test_the_full_render_makes_the_gif_beside_the_mp4(self):
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["movie.gif", "movie.mp4"])
+
+    def test_gif_is_native_at_10_fps_over_the_video_durations(self):
+        size, total_ms, _ = gif_frames(self.out / "movie.gif")
+        self.assertEqual(size, (540, 675))
+        self.assertEqual(total_ms // 100, (1 + 2 + 1) * 10)
+
+    def test_gif_is_the_whole_film_as_the_preview_shows_it(self):
+        with tempfile.TemporaryDirectory() as out:
+            render(out, "--preview")
+            preview = film(pathlib.Path(out) / "preview.gif")
+        gif = film(self.out / "movie.gif")
+        self.assertEqual(len(gif), len(preview))
+        self.assertTrue(all(same(a, b) for a, b in zip(gif, preview)))
 
 
 class SceneFilter(unittest.TestCase):

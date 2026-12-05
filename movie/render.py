@@ -9,7 +9,7 @@
 """Render the movie "How to get your work done with agents" from the scene file and the values file.
 
 Run from the repo root:
-  uv run --locked --no-python-downloads movie/render.py                  # full: out/movie.mp4
+  uv run --locked --no-python-downloads movie/render.py                  # full: out/movie.mp4 and out/movie.gif
   uv run --locked --no-python-downloads movie/render.py --preview        # out/preview.gif, native size
   uv run --locked --no-python-downloads movie/render.py --contact-sheet  # out/contact-sheet.png
   ... --scene S10 [--scene S0a]                                           # only the named scenes, any mode
@@ -1284,6 +1284,7 @@ def main():
         write_contact_sheet(scenes, out / "contact-sheet.png")
     else:
         write_mp4(scenes, out / "movie.mp4")
+        write_gif(scenes, out / "movie.gif")  # the README's GIF: the whole film, as the preview draws it
 
 
 if __name__ == "__main__":
