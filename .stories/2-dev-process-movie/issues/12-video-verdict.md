@@ -11,3 +11,7 @@ The user watches the full polished video and declares it settled, so the GIF can
 
 - [ ] The user accepts the video or names changes; changes are made before this ticket closes
 - [ ] The verdict is recorded under `## Comments` in this ticket
+
+## Comments
+
+- 2026-12-05: Video verdict: the user accepts the polished video ("movie is fine now"), after their own edit to `movie/scenes.toml`: the human's terminal answers are shortened to plain replies ("Yes", "do it", "1", ...) and S4's layout options drop their A/B letters. `scripts/check` green with that edit.
