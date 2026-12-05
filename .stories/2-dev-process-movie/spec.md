@@ -32,8 +32,8 @@ curtain and bringing the bots to life, and climaxes with three parallel
 `review-code` reviewer bots.
 
 It comes in two cuts from one reproducible source: a detailed video (MP4,
-captions, no audio) first, and a stripped-down looping README GIF derived
-from the settled video afterwards.
+captions, no audio) first, and a looping README GIF of the whole film
+rendered from the settled video afterwards (story extension 12).
 
 The work starts with a rough **animatic**: every scene on the real timeline
 with its caption, placeholder bots and the storyboard's frames, cheap to
@@ -54,7 +54,7 @@ stays watchable at every step.
 9. As an outsider, I want continuous action between the milestones (agents reading, checking, thinking, handing work on), so that it feels like a movie, not a slideshow.
 10. As an outsider, I want captions instead of audio, so that I can watch muted on LinkedIn or in a talk.
 11. As an outsider, I want bad news shown as it happened (a stopped ticket, a finding waiting for the human), so that I trust the movie is honest.
-12. As a README visitor, I want a looping GIF of at most 60 s and 8 MB that stays legible at 540 px, so that I get the idea without leaving the page.
+12. As a README visitor, I want a looping GIF of the whole film that stays legible at 540 px, so that I get the idea without leaving the page.
 13. As a README visitor, I want the GIF under "How to get your work done with agents" with alt text, so that it is findable and accessible.
 14. As a reader of `docs/agents/issue-tracker.md`, I want a link from "Story workflow" to the movie, so that the prose and the picture meet.
 15. As the maintainer, I want a rough animatic of the whole film first, so that I can decide scenes, order and timing before anyone polishes a scene.
@@ -70,13 +70,13 @@ stays watchable at every step.
 25. As the maintainer, I want values that do not exist yet marked as plan values, so that the movie can be built before the story closes.
 26. As the maintainer, I want one refresh commit, once every other ticket is done, that swaps plan values for real ones, so that the final movie is honest about this story's own run.
 27. As the maintainer, I want the render to fail on forbidden patterns in the data and captions, so that no username, email, owner, account ID, path, hash or timestamp is ever published.
-28. As the maintainer, I want the GIF's scene cut fixed only after the video is settled, so that I don't maintain two cuts while the film still changes.
+28. As the maintainer, I want the GIF rendered only after the video is settled, as the whole film with no cut of its own (story extension 12), so that I don't maintain two cuts.
 29. As the maintainer, I want the rendered GIF committed and the MP4 left out of git, so that the README embed works and the repo stays small.
 30. As the maintainer, I want the Spleen font credited in the README and on the end card, so that its BSD-2-Clause licence is honoured.
 31. As the maintainer, I want the render's tests to run in `scripts/check`, so that reviews and CI catch a broken movie build.
 32. As a LinkedIn viewer on a phone, I want the video in portrait 4:5 at 1080×1350, so that it fills the feed uncropped and stays sharp.
 33. As a viewer of the video, I want the ending mirror wink (the README appears, a file zoom into its GIF), so that the recursion lands.
-34. As a viewer of the GIF, I want the closing file card "Made the way it shows.", so that I get the recursion in the short cut too.
+34. (Dropped by story extension 12: the GIF is the whole film and ends like the video.)
 35. As a phone viewer, I want the bots on top, the captions in the middle and the shell below, so that I can follow both without turning the phone.
 
 ## Implementation Decisions
@@ -111,7 +111,8 @@ sequencing):
    the clearer prologue line) and checked again (26, story extension 10);
    then S10 (the climax) and the rest.
    Each polished scene lands in the same film; the film stays complete.
-4. **Video settled,** then the GIF cut is derived from it (02).
+4. **Video settled,** then the GIF is rendered from it (02): the whole
+   film, no separate cut (story extension 12).
 5. **Last ticket (15),** in the last `implement-story` run (13–15), after
    every other ticket is merged: the refresh commit with real values, a
    re-render and the README GIF commit, all inside the ticket; that run's
@@ -130,8 +131,8 @@ up"; the cast is introduced on the curtain instead). S1's "zzz → wakes up"
 becomes "the main bot looks up, ready", and S1 doesn't type `$ claude` again:
 the session started in S0a (story extension 5). The human answers each setup
 section the skill really asks in a few meaningful words (story extension
-10, replacing the tapped "y"); the repo shows as `how_we_work`. S0a takes 10 s in the
-video and 3 s in the GIF (totals ~2:38 and ~58 s). Scene numbers are not
+10, replacing the tapped "y"); the repo shows as `how_we_work`. S0a takes 10 s (the GIF
+runs the video's durations, story extension 12). Scene numbers are not
 renumbered. The storyboard has no S0a frame: the animatic drafts S0a's frame
 and caption from this description, in the storyboard's style, and the
 animatic verdict settles them. The terminal prompt in every scene is the
@@ -243,8 +244,8 @@ the scene's end, which drawing it uses (animatic or polished drawer), and
 which data-file values it shows. The render animates the change from one
 scene's end state to the next (walk-ins, walk-offs, props appearing) at the
 start of the next scene (story extension 4). Reordering, cutting or
-stretching a scene is an edit to this file only. GIF durations, "dropped"
-and GIF wording are added by 13, once the video is settled.
+stretching a scene is an edit to this file only. The GIF has no fields of
+its own: it runs every scene at its video duration (story extension 12).
 
 **Values data file** (03, approach C). About 20 real values (ticket titles,
 per-axis finding counts, review rounds, S0a's setup answers from issue #1,
@@ -336,8 +337,8 @@ this repo's URL, the contact address for questions
 (`watchdog@botrefugium.com`), the Spleen credit as font, author and licence without a
 URL ("Spleen by Frederic Cambus, BSD-2-Clause"), and the note that the last
 run's review (tickets 13–15,
-the refresh commit included) is the one the movie doesn't show. GIF: a file card for the GIF itself, "Made the
-way it shows."
+the refresh commit included) is the one the movie doesn't show. GIF: the same ending, no card of its own
+(story extension 12).
 
 **Outputs.** The GIF is committed (README embed); the MP4 is not committed.
 README gains a "How to get your work done with agents" section with the GIF and alt text,
@@ -356,7 +357,7 @@ links to it.
   - frame count equals the sum of scene durations × fps for the mode;
   - the scene filter renders only the named scenes;
   - the contact sheet holds one tile per scene, in scene-file order;
-  - the GIF stays within 60 s and 8 MB;
+  - the GIF runs every scene at its video duration (story extension 12);
   - the scrub check fails the render on each forbidden pattern class and
     passes on the allowed ones;
   - a render from the same inputs gives identical frames (reproducibility).

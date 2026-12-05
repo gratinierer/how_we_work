@@ -419,3 +419,16 @@ No changes: the real-flow exchanges, the human's answers, the two terminal
 fonts and the carried badge stand. The polish goes on with S10 (07) and
 the rest (09, 10, 11), as spec "Order of work" step 3 says.
 
+**Story extension 12: the full-length GIF** (2026-12-05, after the video
+verdict 12, before 13):
+
+> drop the specs limit, we try it with the full size gif
+
+The README GIF is no longer a stripped-down cut: it is the whole settled
+film, every scene at its video duration, nothing dropped, at the native
+540×675 and 10 fps, lines appearing at once. The 60 s and 8 MB caps go
+(they were this story's choice, not a GitHub limit; ~14 MB expected at
+02's ~23 KB/s). The GIF ends like the video, with the curtain's end card;
+the GIF-only file card "Made the way it shows." is dropped. The
+user's answers on the resolution and the ending, asked in this session.
+
