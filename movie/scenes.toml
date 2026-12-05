@@ -82,10 +82,10 @@ I see you started /setup-project.
 I'll set up this repo, once.
 
 Is {setup.repo} the GitHub repo for issues?
-> {setup.repo}, it holds the issues
+> Yes
 
 Keep the default triage labels?
-> keep the {setup.labels} labels
+> Yes
 
 Which languages should .gitignore cover?
 > {setup.gitignore} only
@@ -93,7 +93,7 @@ Which languages should .gitignore cover?
 I wrote AGENTS.md, docs/agents/*,
 scripts/check and .gitignore.
 Should I commit these files?
-> commit them for {setup.issue}
+> do it
 """
 beats = []
 
@@ -162,11 +162,11 @@ I recommend yes.
 
 I opened issue #2. Should the story
 folder be 2-dev-process-movie?
-> 2-dev-process-movie, as proposed
+> yes
 
 start-story is done. Next: file the
 uncertainties as tickets. Continue?
-> file the three uncertainties
+> ok
 """
 beats = ["weighing an answer", "writing story.md"]
 
@@ -215,10 +215,10 @@ props = [
 ]
 terminal = """
 Which layout should the film use?
- 1) A, split screen (recommended)
- 2) B, zoom into the machine
+ 1) split screen (recommended)
+ 2) zoom into the machine
 Reply with the number of your choice.
-> A, the split screen
+> 1
 """
 beats = ["recording the verdict"]
 
@@ -242,11 +242,11 @@ props = [
 terminal = """
 de-risk is done. Next: /to-spec 2.
 Shall we continue with it now?
-> go on, write the spec
+> go on
 
 One test seam: the render command.
 Does that match what you expect?
-> one seam, the render command
+> yes
 """
 beats = ["reading the answers", "writing spec.md"]
 
@@ -272,7 +272,7 @@ props = [
 terminal = """
 to-spec is done. Next: /to-tickets.
 Shall we continue with it now?
-> cut the spec into tickets
+> do it
 
 I drafted {tickets.count} tickets:
  04 {tickets.t04}
@@ -316,7 +316,7 @@ The tickets are published. Next:
  a) /review-story 2 auto 3
  b) /review-story 2
 Which one, or none?
-> a, review and fix up to 3 rounds
+> a
 
 {story_review.author} wrote the plan.
 {story_review.reviewer} reviews it.
@@ -356,8 +356,8 @@ I see you started /implement-story.
 I'll wake up the Codesmith.
 
 {code_review.author} builds. Which model
-should review the code?
-> {code_review.reviewer} reviews the code
+should review the code, {code_review.reviewer}?
+> Yes
 
 04 {tickets.t04}: merged
 05 {tickets.t05}: merged
