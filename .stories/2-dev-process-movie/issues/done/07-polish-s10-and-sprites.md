@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 26
 
 # 07: Polish S10, the review-code climax, with the file zoom

@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 07, 26
 
 # 10: Polish S6–S9 and S11: to-spec, to-tickets, review-story, implement-story, close

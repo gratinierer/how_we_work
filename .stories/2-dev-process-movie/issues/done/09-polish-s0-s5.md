@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 07, 26
 
 # 09: Polish S1–S5: start-story, frame, grill, de-risk
