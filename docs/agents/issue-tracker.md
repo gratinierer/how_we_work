@@ -7,6 +7,9 @@ numbered **issues**, all tracked as markdown files under `.stories/`.
 
 `start-story` → `de-risk` → `to-spec` → `to-tickets` → `review-story` → `implement-story` → close
 
+The README's film, [How to get your work done with agents](../../README.md#how-to-get-your-work-done-with-agents),
+shows one story run through these steps.
+
 Each step's skill owns its details. What each step leaves in the story folder:
 
 - `start-story`: `story.md` (frame and clarifications) and an empty
