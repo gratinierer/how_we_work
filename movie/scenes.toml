@@ -48,14 +48,13 @@
 
 [[scene]]
 id = "S0"
-video = 62
+video = 51
 drawing = "polished"
 curtain = "closed"
-presenter = "{opening.presenter}"
 title = "How to get your work done with agents"
 chapter = "Prologue · The film"
 caption = "A real story run, filmed from the human's chair: the human decides, the agents build."
-values = ["opening.presenter"]
+values = []
 credits = ["main", "R:std", "R:spec", "R:sec", "I:impl", "M:merge"]
 cast = []
 props = []
