@@ -1,0 +1,38 @@
+# Small fixture film for the render tests: three short scenes on one stage.
+
+[[scene]]
+id = "A"
+video = 1
+caption = "Fixture scene A, with a value: {repo.name}."
+values = ["repo.name"]
+cast = []
+props = ["story.md"]
+terminal = """
+$ claude
+> /start-story "an idea"
+"""
+beats = ["reading files"]
+
+[[scene]]
+id = "B"
+video = 2
+caption = "Fixture scene B brings a reviewer on."
+values = []
+cast = ["R:plan"]
+props = ["story.md", "review.md"]
+terminal = """
+> y
+"""
+beats = []
+
+[[scene]]
+id = "C"
+video = 1
+caption = "Fixture scene C."
+values = []
+cast = ["I:04", "M:merge"]
+props = ["story.md", "review.md", "code"]
+terminal = """
+done
+"""
+beats = ["handing work on", "checking"]

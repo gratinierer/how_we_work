@@ -1,0 +1,99 @@
+# The movie's real values, hand-copied and hand-scrubbed. The render reads only this file
+# and scenes.toml. source = "logs": copied from this story's records; "plan": not
+# happened yet, replaced by the refresh (ticket 15).
+
+[opening]  # S0's presenter card; the name is let through on that card only (R40)
+source = "logs"
+as_of = 2026-12-05
+presenter = "gratinierer"
+
+[setup]  # S0a, from issue #1 (/setup-project)
+source = "logs"
+as_of = 2026-12-04
+repo = "how_we_work"
+issue = "#1"
+labels = "default"
+gitignore = "Python"
+
+[grill]  # S3's file zoom: story.md's grill round, short paraphrases of the answers
+source = "logs"
+as_of = 2026-12-04
+row_journal = "Grill round: recommendation -> answer"
+a1 = "1. /deliver stays out -> yes"
+a2 = "2. four human beats -> partly: the human's view, lovely bots"
+a3 = "3. sub-agents spawn as the climax -> yes"
+a4 = "4. cap the GIF -> changed: a real video and a short GIF"
+a5 = "5. embed in the README -> yes"
+a6 = "6. scripted text only -> changed: this story is the plot"
+
+[tickets]  # S7, from issues/NN-*.md; titles shortened to <= 22 columns
+source = "logs"
+as_of = 2026-12-04
+count = 12
+first = "04"
+last = "15"
+t04 = "Animatic"
+t05 = "Scrub check"
+t05_blocked_by = "04"
+t06 = "Animatic verdict"
+t06_blocked_by = "04"
+t07 = "Polish S10 + sprites"
+t15 = "Refresh real values"
+
+[story_review]  # S8, from review.md
+source = "logs"
+as_of = 2026-12-04
+rounds = 7
+first_new = 7
+final_open = 0
+reviewer = "Sonnet"
+author = "Opus"
+# the file zoom's rows in review.md: short paraphrases, never verbatim log text
+row_journal = "review-story | auto rounds | Sonnet reads Opus's plan"
+row_round1 = "Round 1: 7 new findings, 3 of them advisory"
+row_r1 = "R1 when to refresh the values: waits for the human | open"
+row_r2 = "R2 S0a has no storyboard frame: fixed in auto | resolved"
+row_last = "Round 7: 0 new, 0 open. The plan is clean."
+
+[implement]  # S9, from implementation.md and the merges: the tickets merged so far
+source = "logs"
+as_of = 2026-12-05
+runs = 10
+merged = "14 tickets"
+stopped = "none"
+
+[code_review]  # S10, the newest finished /review-code: the run over 07, 09, 10, 11 (C50-C64)
+source = "logs"
+as_of = 2026-12-05
+check = "green"
+rounds = 2
+standards = 6
+spec = 9
+security = 0
+auto_resolved = 1
+final_open = 0
+reviewer = "Sonnet"
+author = "Opus"
+# the file zoom's rows in code-review.md: short paraphrases, never verbatim log text
+row_journal = "code-review | 3 reviewers at once | Sonnet reads Opus's code"
+row_standards = "C51 standards: a long function grows | advisory"
+row_spec = "C54 spec: the Merger comes on too early | resolved"
+row_security = "Security: no findings"
+
+[close]  # S11, issues/done/ as it stands; 13-15 still in progress, the story not closed yet
+source = "logs"
+as_of = 2026-12-05
+done = "01-12, 16-26"
+story_done = "no"
+
+[readme]  # S12's mirror wink: README.md's rows in its file zoom
+source = "logs"
+as_of = 2026-12-05
+heading = "## How to get your work done with agents"
+gif = "![The film](movie/how-we-work.gif)"
+
+[end_card]  # S12's end card, the only place the repo URL and the contact address may show (rule 3)
+source = "logs"  # as_of is the date of the numbers
+as_of = 2026-12-05
+repo_url = "https://github.com/gratinierer/how_we_work"
+contact = "watchdog@botrefugium.com"

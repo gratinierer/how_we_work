@@ -1,0 +1,478 @@
+# The film's structure: one scene table per scene, in play order, all on one stage. Reorder,
+# cut or stretch a scene by editing this file only: each scene starts from the previous
+# scene's end state, and its start animates the change (walk-ins, walk-offs, carried props).
+#
+#   id          scene id from the storyboard (S0, S0a, S1 ... S12)
+#   video       seconds in the video
+#   chapter     the caption band's chapter title, as in a book ("Chapter 2 · Agreeing on the scope")
+#   caption     the short phase description below it; the band fades in over the previous one
+#   values      the values-file keys the scene shows, as {group.key} in its text
+#   cast        the sub-agents on stage at the scene's end, as role:label (role sub, R, I or M);
+#               the conductor (main) is always on stage and is not listed. A sub-agent the
+#               scene adds walks in, its name card shown; one it drops walks off when done
+#   props       the files on the set at the scene's end, as paths (a folder ends with "/"),
+#               drawn as a file tree; the scene's new files are carried in, in this order
+#   terminal    the dialogue: exchanges parted by a blank line, each <= 10 rows of 45 columns
+#               with a speaker label above each turn (Claude, or You for lines starting "$ "
+#               or "> "; "> /skill" shows as a badge). One exchange at a time: the screen
+#               clears as the next starts. What the human types is fetched by the conductor. The stage
+#               and the terminal take turns, one active, the other greyed out: first the
+#               stage's entrances, then the lines in runs, each run that ends in typing
+#               followed by the conductor fetching it, last the new files carried in
+#   beats       in-between action, shown one after another as captioned placeholders; polished,
+#               what the conductor thinks in a bubble while the stage works and its hands are
+#               free (a scene that calls sub-agents draws them as the crew's work instead)
+#   drawing     "animatic" (labelled boxes; the default) or "polished" (the HD pixel bots)
+#   curtain     "open" (the default) or "closed", over the workshop; it lifts at the start
+#               of the next scene that is open, on an empty stage, and the conductor walks on
+#   title       what the closed curtain shows, large
+#   presenter   with the curtain closed: the film opens on a dark stage with a "<presenter>
+#               presents" card, then the title fades in on the curtain, then the credits
+#   called      the sub-agents the conductor calls in turn before the terminal's last exchange,
+#               as role:label: each walks in, its name card shown, takes its question (sub) or
+#               the code (R), works, carries its report card back and walks off (not in cast:
+#               gone by the scene's end)
+#   zoom        a file among the scene's props that grows out of the tree into an overlay
+#   zoom_rows   the zoom's rows: its journal row as it opens, then one row per called sub-agent
+#               as it hands in its card, then any rows the conductor writes in one by one (its
+#               fixes, once the crew's reports are in, or with none called, its answers); a row
+#               ending "open" reads "resolved" once the fix lands
+#   badge       a model badge on the stage while the called sub-agents are on ("Sonnet reviews Opus's code")
+#   credits     with the curtain closed: who steps in front of it, one by one, full size, with
+#               its name card, as main or role:label, like a film's "starring" credits
+#   mirror      the zoom's last row embeds the film's GIF: once the rows are in, the zoom goes on
+#               into it, the GIF growing out of that row as its first frame, the closed curtain
+#               with this title
+#   end_card    with the curtain closing: it falls last, once the stage's work is done, carrying
+#               these lines (each <= 43 columns, at most 12)
+
+[[scene]]
+id = "S0"
+video = 62
+drawing = "polished"
+curtain = "closed"
+presenter = "{opening.presenter}"
+title = "How to get your work done with agents"
+chapter = "Prologue · The film"
+caption = "A real story run, filmed from the human's chair: the human decides, the agents build."
+values = ["opening.presenter"]
+credits = ["main", "R:std", "R:spec", "R:sec", "I:impl", "M:merge"]
+cast = []
+props = []
+terminal = """
+"""
+beats = []
+
+[[scene]]
+id = "S0a"
+video = 91
+drawing = "polished"
+chapter = "Chapter 0 · Setting the rules"
+caption = "Once per repo, /setup-project writes the house rules every agent follows."
+values = ["setup.repo", "setup.issue", "setup.labels", "setup.gitignore"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+]
+terminal = """
+$ claude
+> /setup-project
+I see you started /setup-project.
+I'll set up this repo, once.
+
+Is {setup.repo} the GitHub repo for issues?
+> Yes
+
+Keep the default triage labels?
+> Yes
+
+Which languages should .gitignore cover?
+> {setup.gitignore} only
+
+I wrote AGENTS.md, docs/agents/*,
+scripts/check and .gitignore.
+Should I commit these files?
+> do it
+"""
+beats = []
+
+[[scene]]
+id = "S1"
+video = 16
+drawing = "polished"
+chapter = "Chapter 1 · An idea"
+caption = "A human has an idea and starts a story with one command."
+values = ["setup.repo"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+]
+terminal = """
+> /start-story "visualize our process"
+I see you started /start-story.
+I'll draft a frame for your idea.
+"""
+beats = ["reading the idea", "opening the story"]
+
+[[scene]]
+id = "S2"
+video = 14
+drawing = "polished"
+chapter = "Chapter 2 · Agreeing on the scope"
+caption = "Claude drafts what is in and what is out. The human corrects it."
+values = ["setup.repo"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+]
+terminal = """
+In: storyboard, bots, MP4 and GIF.
+Out: narration, music.
+What's wrong or missing here?
+> nothing, the frame is right
+"""
+beats = ["reading the idea", "drafting the frame"]
+
+[[scene]]
+id = "S3"
+video = 61
+drawing = "polished"
+chapter = "Chapter 3 · The grilling"
+caption = "Claude asks one question at a time. Every answer goes into story.md."
+values = ["setup.repo", "grill.row_journal", "grill.a1", "grill.a2", "grill.a3", "grill.a4", "grill.a5",
+          "grill.a6"]
+zoom = "{setup.repo}/.stories/2-dev-process-movie/story.md"
+zoom_rows = ["{grill.row_journal}", "{grill.a1}", "{grill.a2}", "{grill.a3}", "{grill.a4}", "{grill.a5}",
+             "{grill.a6}"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+]
+terminal = """
+Q4: cap the GIF at 60 s and 8 MB?
+I recommend yes.
+> a real video too, and a short GIF
+  for the README
+
+I opened issue #2. Should the story
+folder be 2-dev-process-movie?
+> yes
+
+start-story is done. Next: file the
+uncertainties as tickets. Continue?
+> ok
+"""
+beats = ["weighing an answer", "writing story.md"]
+
+[[scene]]
+id = "S4"
+video = 47
+drawing = "polished"
+chapter = "Chapter 4 · Scouting the risks"
+caption = "One sub-agent per open question tries it out, side by side."
+values = ["setup.repo"]
+called = ["sub:mockup", "sub:spike"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+]
+terminal = """
+> /de-risk 2
+I see you started /de-risk. I'll send
+out the Risk Scouts.
+
+Scout 01 sketches the mockup first.
+02 and 03 wait for 01.
+"""
+beats = ["sketching frames", "timing a render", "reporting back"]
+
+[[scene]]
+id = "S5"
+video = 15
+drawing = "polished"
+chapter = "Chapter 5 · The verdict"
+caption = "The human picks from what the scouts found. Claude records it."
+values = ["setup.repo"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+]
+terminal = """
+Which layout should the film use?
+ 1) split screen (recommended)
+ 2) zoom into the machine
+Reply with the number of your choice.
+> 1
+"""
+beats = ["recording the verdict"]
+
+[[scene]]
+id = "S6"
+drawing = "polished"
+video = 27
+chapter = "Chapter 6 · Writing the spec"
+caption = "The decisions are written down in spec.md, before any code."
+values = ["setup.repo"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+]
+terminal = """
+de-risk is done. Next: /to-spec 2.
+Shall we continue with it now?
+> go on
+
+One test seam: the render command.
+Does that match what you expect?
+> yes
+"""
+beats = ["reading the answers", "writing spec.md"]
+
+[[scene]]
+id = "S7"
+drawing = "polished"
+video = 32
+chapter = "Chapter 7 · Cutting tickets"
+caption = "The spec is cut into small tickets, each naming what blocks it."
+values = ["tickets.count", "tickets.first", "tickets.last", "tickets.t04", "tickets.t05",
+          "tickets.t05_blocked_by", "tickets.t15", "setup.repo"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/{tickets.first}..{tickets.last}",
+]
+terminal = """
+to-spec is done. Next: /to-tickets.
+Shall we continue with it now?
+> do it
+
+I drafted {tickets.count} tickets:
+ 04 {tickets.t04}
+ 05 {tickets.t05}
+     Blocked by: {tickets.t05_blocked_by}
+ 15 {tickets.t15}
+Does the granularity feel right?
+> right size, publish them
+"""
+beats = ["reading spec.md", "drawing blockers"]
+
+[[scene]]
+id = "S8"
+video = 54
+chapter = "Chapter 8 · Reviewing the plan"
+caption = "A fresh reviewer checks the plan before any code: {story_review.rounds} rounds."
+values = ["story_review.rounds", "story_review.first_new", "story_review.final_open",
+          "story_review.reviewer", "story_review.author", "setup.repo", "tickets.first",
+          "tickets.last", "story_review.row_journal", "story_review.row_round1", "story_review.row_r1",
+          "story_review.row_r2", "story_review.row_last"]
+drawing = "polished"
+badge = "{story_review.reviewer} reviews {story_review.author}'s plan"
+called = ["R:plan"]
+zoom = "{setup.repo}/.stories/2-dev-process-movie/review.md"
+zoom_rows = ["{story_review.row_journal}", "{story_review.row_round1}", "{story_review.row_r1}",
+             "{story_review.row_r2}", "{story_review.row_last}"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/{tickets.first}..{tickets.last}",
+    "{setup.repo}/.stories/2-dev-process-movie/review.md",
+]
+terminal = """
+The tickets are published. Next:
+ a) /review-story 2 auto 3
+ b) /review-story 2
+Which one, or none?
+> a
+
+{story_review.author} wrote the plan.
+{story_review.reviewer} reviews it.
+
+Round 1 found {story_review.first_new} findings.
+After {story_review.rounds} rounds, {story_review.final_open} are open.
+The plan is clean.
+"""
+beats = ["reading the plan", "weighing a finding", "fixing it"]
+
+[[scene]]
+id = "S9"
+video = 77
+chapter = "Chapter 9 · Building it"
+caption = "One implementer per ticket writes the code, test first, in turn."
+values = ["implement.runs", "implement.merged", "implement.stopped", "tickets.t04",
+          "tickets.t05", "tickets.t07", "code_review.author", "code_review.reviewer", "setup.repo",
+          "tickets.first", "tickets.last"]
+drawing = "polished"
+called = ["I:04", "I:05", "I:07", "M:merge"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/{tickets.first}..{tickets.last}",
+    "{setup.repo}/.stories/2-dev-process-movie/review.md",
+    "{setup.repo}/.stories/2-dev-process-movie/implementation.md",
+]
+terminal = """
+> /implement-story 2
+I see you started /implement-story.
+I'll wake up the Codesmith.
+
+{code_review.author} builds. Which model
+should review the code, {code_review.reviewer}?
+> Yes
+
+04 {tickets.t04}: merged
+05 {tickets.t05}: merged
+07 {tickets.t07}: merged
+Merged: {implement.merged}.
+Stopped: {implement.stopped}.
+"""
+beats = ["red, green: tdd", "scripts/check green", "merging back"]
+
+[[scene]]
+id = "S10"
+video = 54
+chapter = "Chapter 10 · Three reviewers"
+caption = "The climax: standards, spec and security check the code at once."
+values = ["code_review.check", "code_review.rounds", "code_review.standards",
+          "code_review.spec", "code_review.security", "code_review.auto_resolved",
+          "code_review.reviewer", "code_review.author", "setup.repo", "tickets.first",
+          "tickets.last", "code_review.row_journal", "code_review.row_standards",
+          "code_review.row_spec", "code_review.row_security", "code_review.final_open"]
+drawing = "polished"
+badge = "{code_review.reviewer} reviews {code_review.author}'s code"
+called = ["R:std", "R:spec", "R:sec"]
+zoom = "{setup.repo}/.stories/2-dev-process-movie/code-review.md"
+zoom_rows = ["{code_review.row_journal}", "{code_review.row_standards}", "{code_review.row_spec}",
+             "{code_review.row_security}"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/01-03",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/{tickets.first}..{tickets.last}",
+    "{setup.repo}/.stories/2-dev-process-movie/review.md",
+    "{setup.repo}/.stories/2-dev-process-movie/implementation.md",
+    "{setup.repo}/.stories/2-dev-process-movie/code-review.md",
+]
+terminal = """
+All tickets are merged. I'll run
+/review-code: three reviewers at once.
+
+scripts/check is {code_review.check}.
+Findings: Standards {code_review.standards}, Spec {code_review.spec},
+  Security {code_review.security}
+Auto fixes resolved {code_review.auto_resolved}.
+Round {code_review.rounds}: {code_review.final_open} open. Clean.
+"""
+beats = ["spawn", "reading the diff", "report cards fly back", "the table fills in"]
+
+[[scene]]
+id = "S11"
+drawing = "polished"
+video = 30
+chapter = "Chapter 11 · Closing"
+caption = "Tickets and story move to done/."
+values = ["close.done", "setup.repo"]
+cast = []
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+    "{setup.repo}/.stories/2-dev-process-movie/review.md",
+    "{setup.repo}/.stories/2-dev-process-movie/implementation.md",
+    "{setup.repo}/.stories/2-dev-process-movie/code-review.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/done/", "{setup.repo}/.stories/done/",
+]
+terminal = """
+The review is clean. Closed {close.done}.
+Should I move story 2 to done/?
+> move story 2 to done/
+"""
+beats = ["moving the tickets", "moving the story"]
+
+[[scene]]
+id = "S12"
+video = 20
+drawing = "polished"
+curtain = "closed"
+chapter = "Epilogue · The bow"
+caption = "The human made 4 kinds of moves. The bots did the rest."
+values = ["setup.repo", "readme.heading", "readme.gif", "end_card.as_of", "end_card.repo_url", "end_card.contact"]
+cast = ["sub:mockup", "sub:spike", "R:plan", "I:04", "I:05", "I:07", "M:merge", "R:std", "R:spec", "R:sec"]
+props = [
+    "{setup.repo}/", "{setup.repo}/AGENTS.md", "{setup.repo}/docs/agents/",
+    "{setup.repo}/scripts/check", "{setup.repo}/.gitignore",
+    "{setup.repo}/.stories/2-dev-process-movie/story.md",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/01/",
+    "{setup.repo}/.stories/2-dev-process-movie/artifacts/02/",
+    "{setup.repo}/.stories/2-dev-process-movie/spec.md",
+    "{setup.repo}/.stories/2-dev-process-movie/review.md",
+    "{setup.repo}/.stories/2-dev-process-movie/implementation.md",
+    "{setup.repo}/.stories/2-dev-process-movie/code-review.md",
+    "{setup.repo}/.stories/2-dev-process-movie/issues/done/", "{setup.repo}/.stories/done/",
+    "{setup.repo}/README.md",
+]
+zoom = "{setup.repo}/README.md"
+zoom_rows = ["{readme.heading}", "{readme.gif}"]
+mirror = "How to get your work done with agents"
+end_card = [
+    "numbers as of {end_card.as_of}",
+    "{end_card.repo_url}",
+    "questions: {end_card.contact}",
+    "",
+    "Spleen by Frederic Cambus, BSD-2-Clause",
+    "Sony Fixed by Sony Corp., HPND",
+    "",
+    "The one review this movie doesn't show:",
+    "the last run's (tickets 13-15,",
+    "the refresh commit included).",
+]
+terminal = """
+"""
+beats = []

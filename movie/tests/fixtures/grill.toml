@@ -1,0 +1,64 @@
+# Small fixture for the early scenes, drawn polished: after the grill the conductor writes
+# every answer into story.md, a file zoom with no called sub-agent; then the conductor calls
+# two Risk Scouts, which take their question, work and report back; then the verdict.
+
+[[scene]]
+id = "G0"
+video = 2
+caption = "An idea."
+values = []
+cast = []
+props = []
+terminal = """
+done
+"""
+
+[[scene]]
+id = "G1"
+video = 40
+drawing = "polished"
+caption = "The grilling."
+values = []
+zoom = "s/story.md"
+zoom_rows = ["Grill round", "1. stays out: yes", "2. lovely bots: partly", "3. a video too: changed"]
+cast = []
+props = ["s/story.md", "s/issues/01-03"]
+terminal = """
+Cap the GIF?
+> a video too
+
+Name the folder s?
+> s, as proposed
+
+File the tickets?
+> file them
+"""
+beats = ["weighing an answer", "writing story.md"]
+
+[[scene]]
+id = "G2"
+video = 30
+drawing = "polished"
+caption = "Scouting."
+values = []
+called = ["sub:mockup", "sub:spike"]
+cast = []
+props = ["s/story.md", "s/issues/01-03", "s/artifacts/01/"]
+terminal = """
+> /de-risk 2
+I'll send out the Risk Scouts.
+
+Scout 01 goes first.
+"""
+beats = ["sketching frames"]
+
+[[scene]]
+id = "G3"
+video = 2
+caption = "The verdict."
+values = []
+cast = []
+props = ["s/story.md", "s/issues/01-03", "s/artifacts/01/"]
+terminal = """
+done
+"""

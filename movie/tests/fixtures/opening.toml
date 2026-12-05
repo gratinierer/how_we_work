@@ -1,0 +1,44 @@
+# Small fixture opening for the render tests: a presenter card on a dark stage, the title fades
+# in on the curtain, the cast introduces itself in front of it,
+# the curtain lifts on an empty stage, the conductor walks on and carries the files in, then
+# the animatic takes over.
+
+[[scene]]
+id = "O0"
+video = 4
+drawing = "polished"
+curtain = "closed"
+presenter = "{opening.presenter}"
+title = "A fixture film"
+caption = "Fixture opening, curtain closed."
+values = ["opening.presenter"]
+credits = ["main", "R:std", "I:impl"]
+cast = []
+props = []
+terminal = """
+"""
+
+[[scene]]
+id = "O1"
+video = 8
+drawing = "polished"
+caption = "The curtain lifts."
+values = []
+cast = []
+props = ["AGENTS.md", "scripts/check"]
+terminal = """
+$ claude
+> /setup-project
+"""
+
+[[scene]]
+id = "O2"
+video = 4
+caption = "The animatic goes on."
+values = []
+cast = []
+props = ["AGENTS.md", "scripts/check", "story.md"]
+terminal = """
+> /start-story "an idea"
+"""
+beats = ["reading the idea"]

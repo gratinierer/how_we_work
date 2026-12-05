@@ -1,0 +1,36 @@
+# Small fixture ending for the render tests: the crew comes back on stage for the bow, the
+# conductor carries the README in, its file zoom goes on into its GIF (the film's first frame),
+# then the curtain falls, carrying the end card.
+
+[[scene]]
+id = "E0"
+video = 2
+drawing = "polished"
+caption = "Before the bow."
+values = []
+cast = []
+props = ["r/", "r/story.md"]
+terminal = """
+Done.
+"""
+
+[[scene]]
+id = "S12"
+video = 26
+drawing = "polished"
+curtain = "closed"
+caption = "The bow."
+values = ["end_card.as_of", "end_card.repo_url", "end_card.contact"]
+cast = ["sub:scout", "R:std", "I:04"]
+props = ["r/", "r/story.md", "r/README.md"]
+zoom = "r/README.md"
+zoom_rows = ["## A fixture film", "![the film](movie/film.gif)"]
+mirror = "A fixture film"
+end_card = [
+    "numbers as of {end_card.as_of}",
+    "{end_card.repo_url}",
+    "questions: {end_card.contact}",
+    "Spleen by Frederic Cambus, BSD-2-Clause",
+]
+terminal = """
+"""
