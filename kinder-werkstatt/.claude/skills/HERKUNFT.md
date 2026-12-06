@@ -32,7 +32,10 @@ Hilfsdateien kommen mit ihrem Skill. Die von `probestueck-bauen` heißen
 auf Deutsch `LOGIK.md` (Vorbild `LOGIC.md`) und `OBERFLAECHE.md` (Vorbild
 `UI.md`). `plan-pruefen` bringt `rules-axis.md` und `next.md` aus
 `review-story` mit, unter denselben Namen, und dazu als Datei die Vorlage
-`plan-pruefung.md`, die im Vorbild im Text des Skills steht. Zwei stammen
+`plan-pruefung.md`, die im Vorbild im Text des Skills steht. `code-pruefen`
+bringt `smell-baseline.md` aus `review-code` mit, unter demselben Namen, und
+ebenso die Vorlage `code-pruefung.md` als eigene Datei; `caller-mode.md`
+aus `review-code` fällt weg, weil nur `deliver` es braucht. Zwei stammen
 aus dem Skill
 `codebase-design`, der selbst nicht mitkommt:
 
@@ -40,6 +43,11 @@ aus dem Skill
 |---|---|---|
 | `MATERIALITY.md` | `plan-pruefen` | ja |
 | `MINIMAL-CHANGE.md` | `code-pruefen` | ja |
+
+Die Regeln in `MINIMAL-CHANGE.md` sind schon im Vorbild frei übertragen
+aus dem Skill ponytail von Dietrich Gebert
+(https://github.com/DietrichGebert/ponytail, `skills/ponytail/SKILL.md`,
+MIT); übernommen ist nur der Inhalt.
 
 ## Lizenz
 
