@@ -24,6 +24,9 @@ Ihre Hinweise stehen in `code-pruefung.md`, und
       Statuswerten wie `plan-pruefung.md`.
 - [ ] Jeder Hinweis kommt in einer eigenen Nachricht mit einer Auswahl.
 - [ ] „So lassen“ fragt nach dem Grund.
+- [ ] `code-pruefen` bringt die übersetzten Hilfsdateien
+      `MINIMAL-CHANGE.md` und `smell-baseline.md` mit und liest
+      `MATERIALITY.md` aus `plan-pruefen`; `caller-mode.md` fällt weg.
 - [ ] Mit `allein` laufen Prüfen und Abarbeiten im Wechsel, wie bei `auto`.
 - [ ] Commits tragen `(#<n>)` und `Assisted-by: AI`.
 - [ ] `scripts/pruefen` läuft ohne Fehler.

@@ -24,6 +24,9 @@ Rückfragen und fragt nur, was ein Mensch entscheiden muss. Das sind
       Die Ausgänge sind die aus der Namensliste.
 - [ ] „So lassen“ fragt „Warum möchtest du es so lassen?“ und speichert die
       Antwort des Kindes.
+- [ ] `plan-pruefen` bringt die übersetzten Hilfsdateien `MATERIALITY.md`
+      (der Test hinter `tipp`), `rules-axis.md` und `next.md` mit;
+      `plan-hinweise-klaeren` liest `MATERIALITY.md` von dort.
 - [ ] `allein` ersetzt `auto`, mit denselben Grenzen.
 - [ ] Die Regel, die bei einem veralteten Bauplan greift, steht nur im
       Agenten-Teil.

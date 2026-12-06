@@ -27,6 +27,9 @@ ohne GitHub.
       `gh issue close`.
 - [ ] `erst-testen` behält Rot, Grün, Aufräumen und erklärt es dem Kind
       mit einem Bild.
+- [ ] `erst-testen` bringt die übersetzten `mocking.md` und `tests.md`
+      mit und verweist nicht auf `codebase-design`; `bauen` liest
+      `MINIMAL-CHANGE.md` aus `code-pruefen`.
 - [ ] `bautagebuch.md` ist deutsch.
 - [ ] `scripts/pruefen` läuft ohne Fehler.
 - [ ] Im Test-Repo läuft ein Vorhaben mit einer Aufgabe bis `fertig/`.

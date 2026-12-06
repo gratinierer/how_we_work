@@ -191,7 +191,22 @@ Vorhaben werden im Repo selbst nummeriert.
   `setup-project`, `LOGIC.md` und `UI.md` von `prototype`, die
   Agenten-Konfigurationen unter `agents/`), werden mit übersetzt, soweit
   die deutschen Skills sie brauchen. Was nur einen gestrichenen Skill
-  bedient, fällt weg.
+  bedient, fällt weg. Im Einzelnen:
+
+  | Hilfsdatei (Englisch) | Kommt mit | Aufgabe |
+  |---|---|---|
+  | `codebase-design/MATERIALITY.md` (der Test hinter `tipp`) | als Hilfsdatei von `plan-pruefen`, von dort auch von `plan-hinweise-klaeren`, `code-pruefen` und `code-hinweise-klaeren` gelesen | 09 |
+  | `codebase-design/MINIMAL-CHANGE.md` | als Hilfsdatei von `code-pruefen`, von dort auch von `bauen` gelesen | 10 |
+  | `review-story/rules-axis.md`, `review-story/next.md` | mit `plan-pruefen` | 09 |
+  | `review-code/smell-baseline.md`, `review-code/caller-mode.md` | `smell-baseline.md` mit `code-pruefen`; `caller-mode.md` fällt weg (nur für `deliver`) | 10 |
+  | `tdd/mocking.md`, `tdd/tests.md` | mit `erst-testen` | 11 |
+  | `prototype/LOGIC.md`, `prototype/UI.md` | mit `probestueck-bauen` | 07 |
+  | `setup-project`-Vorlagen | mit `werkstatt-einrichten` | 05, 14 |
+  | `agents/openai.yaml` je Skill | übersetzt mit seinem Skill, in dessen Aufgabe | 04–12 |
+
+  Der Skill `codebase-design` selbst bleibt draußen. `erst-testen` verweist
+  nicht mehr auf ihn; was `tdd` dort nachschlägt, steht in seinen eigenen
+  Hilfsdateien oder in `MINIMAL-CHANGE.md`.
 
 ### Namen und Schreibweise (Tickets 01 und 02)
 
@@ -345,7 +360,9 @@ Skills, der mit dem Kind spricht:
   `f6dad8d` als Quelle und je Skill sein englisches Vorbild. Später
   Änderungen nachzuziehen, ist eine eigene Story.
 - `grilling`, `prototype`, `research`, `to-tickets`, `to-spec`, `tdd` und
-  `implement-story` stammen von Matt Pococks Skills (MIT). Ihre deutschen
+  `implement-story` sowie die Hilfsdateien `MATERIALITY.md` und
+  `MINIMAL-CHANGE.md` aus `codebase-design` stammen von Matt Pococks Skills
+  (MIT). Ihre deutschen
   Fassungen sind Bearbeitungen. Die MIT-Lizenz mit ihrem Copyright-Vermerk
   kommt mit ins Ziel-Repo, der Herkunfts-Vermerk verweist darauf.
 

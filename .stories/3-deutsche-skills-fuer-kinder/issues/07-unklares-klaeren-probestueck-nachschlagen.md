@@ -31,6 +31,7 @@ Vorbild ist der Beispiel-Skill aus Ticket 02.
 - [ ] `probestueck-bauen` nimmt seine Hilfsdateien mit (Logik und
       Oberfläche). Der Probebau liegt auf einem eigenen Branch, wird nicht
       gepusht, und ein Hinweis darauf steht unter `probestuecke/`.
+- [ ] Jeder der drei Skills bringt seine übersetzte `agents/openai.yaml` mit.
 - [ ] `nachschlagen` schreibt seine Ergebnisse als Datei ins Vorhaben.
 - [ ] `scripts/pruefen` läuft ohne Fehler.
 - [ ] Im Test-Repo läuft der Durchlauf mit einer Aufgabe `ausprobieren`
