@@ -16,6 +16,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-06T13:30 | review | 6dbcdbed48 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 14 new (5 advisory), 9 open | full: first review; auto round 1; same-family reviewer, weaker independence (no other vendor available); no ADRs; SECURITY_RULES passes |
 | 2026-12-06T14:10 | walkthrough | 7a13d02 | claude-opus-5-5 (auto) | 0 new, 8 resolved, 1 still open | auto walkthrough, not a review pass; filed ticket 14 (unreviewed) |
 | 2026-12-06T14:30 | review | 924420fb61 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 4 new (2 advisory), 8 closures held, 3 open | delta; auto round 2; same-family reviewer; R14 partly settled by the spec's trailer row |
+| 2026-12-06T14:45 | walkthrough | c8360ce | claude-opus-5-5 (auto) | 0 new, 2 resolved, 1 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
