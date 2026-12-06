@@ -397,7 +397,12 @@ Skills, der mit dem Kind spricht:
 ## Testing Decisions
 
 - **Zwei Prüfstellen**, wie vom User gewählt:
-  1. **Prüf-Skript `scripts/pruefen` im Ziel-Repo.** Es ist der eine
+  1. **Prüf-Skript `scripts/pruefen` im Ziel-Repo.** `scripts/pruefen` ist
+     in jedem Repo der eine Prüfbefehl. Im Ziel-Repo ist er dieses Prüf-Skript
+     für die Skills. In einem neuen Repo eines Kindes legt
+     `werkstatt-einrichten` ein leeres Gerüst unter demselben Namen an, und
+     nur dort: Ein vorhandenes `scripts/pruefen` (wie im Ziel-Repo) bleibt
+     unverändert. Das Skript ist der eine
      Prüfbefehl, läuft offline und schnell, zeigt bei Erfolg nichts und
      bei einem Fehler nur, was falsch ist (CODING_STANDARDS 2, 3, 5). Es
      prüft die Skill-Dateien von außen:
