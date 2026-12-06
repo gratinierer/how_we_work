@@ -18,6 +18,7 @@ Vorbild ist der Beispiel-Skill aus Ticket 02.
       Abweichungen aus dem Bauplan:
   - `idee-beschreiben` statt `rahmen-festlegen`
   - `## Idee`
+  - `Folge fuer die Idee:` statt `Folge fuer den Rahmen:`
   - kein `by=auto`
   - kein Aufruf durch `deliver`
 - [ ] `Art: ausprobieren` wird erst mit der Entscheidung des Kindes fertig.

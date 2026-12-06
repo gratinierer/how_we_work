@@ -230,7 +230,9 @@ Vorhaben werden im Repo selbst nummeriert.
   - Der Abschnitt „Frame“ in `vorhaben.md` heißt `## Idee`. Seine Teile
     heißen „Worum es geht“, „Was es berührt“, „Drin“, „Nicht drin“ und
     „Unklar“.
-  - Wo `namensliste.md` „Rahmen“ sagt, gilt „Idee“.
+  - Wo `namensliste.md` „Rahmen“ sagt, gilt „Idee“. Die Kopfzeile
+    `Frame impact:` heißt darum `Folge fuer die Idee:`, auch dort, wo der
+    Beispiel-Skill noch `Folge fuer den Rahmen:` schreibt.
 - Feste Namen, die Agenten lesen, und die `namensliste.md` noch offen
   lässt. Ich habe sie als Standard entschieden, ASCII nach Ticket 01:
 

@@ -16,7 +16,7 @@ auf Deutsch.
 
 - [ ] `bauplan-schreiben` stoppt, solange eine Aufgabe mit `Art:` offen ist,
       und nennt sie.
-- [ ] Jede Zeile `Folge fuer den Rahmen:` aus den geklärten Aufgaben kommt
+- [ ] Jede Zeile `Folge fuer die Idee:` aus den geklärten Aufgaben kommt
       in den Bauplan.
 - [ ] Die Abschnittsnamen von `bauplan.md` sind deutsch.
 - [ ] Die Frage nach den Prüfstellen kommt einzeln, mit einer Auswahl.
