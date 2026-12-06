@@ -31,6 +31,7 @@ Ihre Hinweise stehen in `code-pruefung.md`, und
 - [ ] `code-pruefen` bringt die übersetzten Hilfsdateien
       `MINIMAL-CHANGE.md` und `smell-baseline.md` mit und liest
       `MATERIALITY.md` aus `plan-pruefen`; `caller-mode.md` fällt weg.
+- [ ] Die Abschlussberichte beider Skills sind geteilt wie im Bauplan.
 - [ ] Mit `allein` laufen Prüfen und Abarbeiten im Wechsel, wie bei `auto`.
 - [ ] Commits tragen `(#<n>)` und `Assisted-by: AI`.
 - [ ] `scripts/pruefen` läuft ohne Fehler.

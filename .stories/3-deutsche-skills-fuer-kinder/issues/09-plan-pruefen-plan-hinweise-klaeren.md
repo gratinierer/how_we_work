@@ -28,6 +28,7 @@ Rückfragen und fragt nur, was ein Mensch entscheiden muss. Das sind
 - [ ] `plan-pruefen` bringt die übersetzten Hilfsdateien `MATERIALITY.md`
       (der Test hinter `tipp`), `rules-axis.md` und `next.md` mit;
       `plan-hinweise-klaeren` liest `MATERIALITY.md` von dort.
+- [ ] Die Abschlussberichte beider Skills sind geteilt wie im Bauplan.
 - [ ] `allein` ersetzt `auto`, mit denselben Grenzen.
 - [ ] Die Regel, die bei einem veralteten Bauplan greift, steht nur im
       Agenten-Teil.

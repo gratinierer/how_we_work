@@ -23,6 +23,12 @@ ohne GitHub.
       `gh issue develop`.
 - [ ] Commits tragen `(#<n>)` und `Assisted-by: AI`.
 - [ ] Gepusht wird nur, wenn das Kind darum bittet.
+- [ ] Eine Aufgabe, deren Commits Dateien außerhalb von `.vorhaben/` und
+      `docs/` ändern, kommt erst nach `fertig/`, wenn eine
+      `code-pruefung`-Zeile ihren letzten Commit erreicht und kein Hinweis
+      gegen sie `offen` ist (wie „Closing an issue or story“).
+- [ ] Der Abschlussbericht ist geteilt wie im Bauplan: Rückblick ohne
+      Frage, dann je ein Punkt, dann „Sollen wir gleich weitermachen?“.
 - [ ] Beim Abschluss läuft die Prüfung auf doppelte Nummern. Es gibt kein
       `gh issue close`.
 - [ ] `erst-testen` behält Rot, Grün, Aufräumen und erklärt es dem Kind

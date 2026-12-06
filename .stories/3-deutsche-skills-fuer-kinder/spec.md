@@ -306,7 +306,9 @@ Skills, der mit dem Kind spricht:
   Kind die Aufteilung nicht zur Abstimmung vor. Es zeigt sie danach in einer
   Nachricht ohne Frage. Diese Vorgabe hat der User beim to-tickets dieser
   Story am 2026-12-06 gemacht.
-- Abschlussberichte (etwa von `unklares-klaeren`) verteilen sich auf
+- Jeder lange Abschlussbericht (von `unklares-klaeren`, `plan-pruefen`,
+  `plan-hinweise-klaeren`, `code-pruefen`, `code-hinweise-klaeren` und
+  `bauen`) verteilt sich auf
   mehrere Nachrichten: ein kurzer Rückblick ohne Frage, dann je eine
   Nachricht pro Fund außerhalb des Auftrags, dann das Angebot
   „weitermachen?“.
