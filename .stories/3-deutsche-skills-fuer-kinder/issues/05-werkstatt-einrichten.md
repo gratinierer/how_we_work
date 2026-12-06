@@ -1,5 +1,5 @@
 Label: ready-for-agent
-Blocked by: 04, 14
+Blocked by: 04
 
 # 05: `werkstatt-einrichten`
 
@@ -22,14 +22,12 @@ entscheidet selbst“).
     erkannten Sprachen, ohne Download
   - `AGENTS.md` mit Identität, allen Sprachregeln des Bauplans, „Deutsch
     als führende Sprache“ und dem Abschnitt zu den Skills
-  - `docs/regeln/vorhaben-ablage.md` und `docs/regeln/commit-regeln.md`,
-    beide ohne GitHub
   - die Gerüste `CODE_REGELN.md`, `SICHERHEITS_REGELN.md` und
     `scripts/pruefen`
 - [ ] Eine bestehende Datei wird nicht überschrieben, er ergänzt nur, was
       fehlt.
-- [ ] `vorhaben-ablage.md` und `commit-regeln.md` kommen aus den Vorlagen
-      von Aufgabe 14.
+- [ ] Die Regel-Vorlagen `vorhaben-ablage.md` und `commit-regeln.md`
+      fügt Aufgabe 14 hinzu, die auf diese wartet.
 - [ ] `AGENTS.md` enthält, wie der AGENTS.md-Block von `setup-project`, die
       Sperren „Vor dem Bauen“, „Vor dem Abschluss einer Aufgabe“ und „Am
       Anfang einer Arbeit: gibt es schon ein Vorhaben?“, auf Deutsch und

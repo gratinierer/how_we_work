@@ -1,5 +1,5 @@
 Label: ready-for-agent
-Blocked by: 04
+Blocked by: 05
 
 # 14: Regel-Vorlagen `vorhaben-ablage.md` und `commit-regeln.md`
 
@@ -33,5 +33,8 @@ die eine Stelle für ihre Regeln, so wie die englischen Skills auf
   - die Ausnahme für Skills, die selbst committen
   - die Commit-Konventionen, die `code-pruefen` liest (siehe Bauplan,
     „Namen und Schreibweise“)
-- [ ] Beide liegen als Vorlagen bei `werkstatt-einrichten`.
+- [ ] Beide liegen als Vorlagen im Skill `werkstatt-einrichten` aus
+      Aufgabe 05, und der Skill legt sie als `docs/regeln/vorhaben-ablage.md`
+      und `docs/regeln/commit-regeln.md` an (vorhandene Dateien ergänzt er
+      nur).
 - [ ] `scripts/pruefen` läuft ohne Fehler.
