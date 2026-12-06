@@ -165,7 +165,7 @@ Vorhaben werden im Repo selbst nummeriert.
   (CODING_STANDARDS 3).
 - Erst am Ende kopiert Aufgabe 15 den Inhalt von `kinder-werkstatt/` in das
   Repo `agentisch_arbeiten_fuer_11jaehrige`, mit einem ersten Commit dort.
-- Weder `kinder-werkstatt/` noch das Ziel-Repo enthalten in diesem Schritt eine README, keinen Film und
+- `kinder-werkstatt/` und das Ziel-Repo enthalten in diesem Schritt keine README, keinen Film und
   keine Regeldateien. `AGENTS.md` und die Regeldateien legt
   `werkstatt-einrichten` erst an, wenn es läuft.
 - Es gibt 17 Skills. Jeder entspricht einem englischen Skill:
@@ -407,7 +407,7 @@ Skills, der mit dem Kind spricht:
 ## Testing Decisions
 
 - **Zwei Prüfstellen**, wie vom User gewählt:
-  1. **Prüf-Skript `scripts/pruefen` im Ziel-Repo.** `scripts/pruefen` ist
+  1. **Prüf-Skript `scripts/pruefen` in `kinder-werkstatt/`, später im Ziel-Repo.** `scripts/pruefen` ist
      in jedem Repo der eine Prüfbefehl. Im Ziel-Repo ist er dieses Prüf-Skript
      für die Skills. In einem neuen Repo eines Kindes legt
      `werkstatt-einrichten` ein leeres Gerüst unter demselben Namen an, und

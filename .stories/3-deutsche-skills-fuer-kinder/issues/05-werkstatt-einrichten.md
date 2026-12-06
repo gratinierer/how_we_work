@@ -36,7 +36,7 @@ entscheidet selbst“).
       gibt nur noch `Wer: agent` und `Wer: mensch`.
 - [ ] Im frischen Test-Repo legt er ein Gerüst `scripts/pruefen` an, das
       ohne Fehler läuft. Ein vorhandenes `scripts/pruefen` (wie das
-      Prüf-Skript des Ziel-Repos aus Aufgabe 04) bleibt unverändert.
-- [ ] Das Prüf-Skript des Ziel-Repos läuft ohne Fehler.
+      Prüf-Skript in `kinder-werkstatt/` aus Aufgabe 04) bleibt unverändert.
+- [ ] `kinder-werkstatt/scripts/pruefen` läuft ohne Fehler.
 - [ ] Ein Durchlauf in einem frischen Test-Repo zeigt nur deutsche Texte
       und genau eine Frage.
