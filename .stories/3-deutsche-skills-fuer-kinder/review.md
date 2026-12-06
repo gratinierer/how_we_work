@@ -15,6 +15,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 |---|---|---|---|---|---|
 | 2026-12-06T13:30 | review | 6dbcdbed48 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 14 new (5 advisory), 9 open | full: first review; auto round 1; same-family reviewer, weaker independence (no other vendor available); no ADRs; SECURITY_RULES passes |
 | 2026-12-06T14:10 | walkthrough | 7a13d02 | claude-opus-5-5 (auto) | 0 new, 8 resolved, 1 still open | auto walkthrough, not a review pass; filed ticket 14 (unreviewed) |
+| 2026-12-06T14:30 | review | 924420fb61 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 4 new (2 advisory), 8 closures held, 3 open | delta; auto round 2; same-family reviewer; R14 partly settled by the spec's trailer row |
 
 ## Findings
 
@@ -34,3 +35,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R12 | advisory | staleness | story.md (In); map.md (Fog) | story.md In lacks the frame impacts of tickets 02/03, and map.md Fog still lists two questions the spec answered. failed test: spec carries both; frame churn does not stale a review. | |
 | R13 | advisory | convention | issues/done/01–03 | Closed tickets keep `Label: ready-for-human`. failed test: existing practice in story 2, trivial cost. | |
 | R14 | advisory | consistency | 13; spec.md | "No English text" exempts only `commit`/`branch`, but trailers `Assisted-by: AI` / `Co-Authored-By` are English. failed test: machine-parsed trailers, one sentence settles it. | |
+| R15 | open | completeness | 10 | 10 reads `MATERIALITY.md` from `plan-pruefen`, which 09 builds, but 10 waits only on 08, so it can run before the file exists. | |
+| R16 | open | consistency | 14, 05 | 14 (waits only on 04) puts its templates into `werkstatt-einrichten/` before 05 creates that skill, so the folder lacks a `SKILL.md` and 04's folder check fails; 05's AC still lists "beide ohne GitHub" for files 14 owns. | |
+| R17 | advisory | completeness | spec.md (Ort und Umfang) | The helper-file table omits `review-story/caller-mode.md` and `setup-project/check-skeleton.sh`. failed test: they serve dropped skills or the generic "Vorlagen" row, minutes to settle. | |
+| R18 | advisory | completeness | 05; spec.md (werkstatt-einrichten entscheidet selbst) | Which language `.gitignore` blocks ship is unnamed. failed test: the English marker list (Python, Node, Maven, Gradle, Go, Terraform) serves, and the base-block fallback is stated. | |
