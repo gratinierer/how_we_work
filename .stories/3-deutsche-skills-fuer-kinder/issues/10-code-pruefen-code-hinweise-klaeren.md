@@ -21,7 +21,11 @@ Ihre Hinweise stehen in `code-pruefung.md`, und
 - [ ] Die drei Prüfer werden dem Kind beim ersten Mal mit einem Bild
       erklärt („drei Lehrer schauen auf drei Dinge“).
 - [ ] Die Vorlage für `code-pruefung.md` ist deutsch, mit denselben
-      Statuswerten wie `plan-pruefung.md`.
+      Statuswerten wie `plan-pruefung.md`, den Achsen `code-regeln`,
+      `bauplan` und `sicherheit` und den Nummern `C<n>`.
+- [ ] Die Sperre auf die Regeldateien liest `Zuletzt geprueft:` mit der
+      40-Tage-Regel, und die Commit-Texte `Aufgabe NN von Vorhaben <n>` und
+      `Nahtstellen:` werden gefunden.
 - [ ] Jeder Hinweis kommt in einer eigenen Nachricht mit einer Auswahl.
 - [ ] „So lassen“ fragt nach dem Grund.
 - [ ] `code-pruefen` bringt die übersetzten Hilfsdateien

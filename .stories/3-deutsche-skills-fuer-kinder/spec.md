@@ -231,6 +231,20 @@ Vorhaben werden im Repo selbst nummeriert.
     heißen „Worum es geht“, „Was es berührt“, „Drin“, „Nicht drin“ und
     „Unklar“.
   - Wo `namensliste.md` „Rahmen“ sagt, gilt „Idee“.
+- Feste Namen, die Agenten lesen, und die `namensliste.md` noch offen
+  lässt. Ich habe sie als Standard entschieden, ASCII nach Ticket 01:
+
+  | Englisch | Deutsch |
+  |---|---|
+  | Journal-`Kind`: `review` / `code-review` / `walkthrough` / `check` | `pruefung` / `code-pruefung` / `durchgang` / `pruefbefehl` |
+  | Achsen in `plan-pruefung.md`: `factual` / `consistency` / `completeness` / `convention` / `staleness` / `rules` | `fakten` / `stimmigkeit` / `vollstaendigkeit` / `ablage` / `veraltet` / `regeln` |
+  | Achsen in `code-pruefung.md`: `standards` / `spec` / `security` | `code-regeln` / `bauplan` / `sicherheit` |
+  | Hinweis-Nummern `R<n>` / `C<n>` | `P<n>` (Plan) / `C<n>` (Code) |
+  | Kopfzeile `Last reviewed: YYYY-MM-DD` in den Regeldateien | `Zuletzt geprueft: JJJJ-MM-TT`, mit derselben 40-Tage-Regel |
+  | Commit-Text `Issue NN of story <n>` / `Seams:` | `Aufgabe NN von Vorhaben <n>` / `Nahtstellen:` |
+  | Trailer `Assisted-by: AI`, `Co-Authored-By:` | bleiben englisch, weil Git sie als Trailer liest |
+  | Argumente `auto` / `nocommit` / `full` / `check=force` | `allein` / `ohne-commit` / `ganz` / `pruefen=erzwingen` |
+
 - Die Werkstatt liefert nur die Namen. Bei Fragen an das Kind darf ein
   besseres Alltagsbild stehen, so wie `bilder.md` es sammelt.
 

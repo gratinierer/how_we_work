@@ -17,7 +17,8 @@ Rückfragen und fragt nur, was ein Mensch entscheiden muss. Das sind
 - [ ] Die Vorlage für `plan-pruefung.md` ist deutsch:
   - die Statuswerte `offen`, `erledigt`, `bleibt-so`, `ersetzt` und
     `tipp`
-  - deutsche Achsen und Spalten
+  - die Achsen, `P<n>`, die Journal-Arten und Argumente aus der Tabelle
+    „Feste Namen, die Agenten lesen“ im Bauplan
 - [ ] Die Regel „wer schreibt, prüft nicht selbst“ bleibt (`Geschrieben:`)
       und wird dem Kind beim ersten Mal mit einem Bild erklärt.
 - [ ] Jeder Hinweis kommt in einer eigenen Nachricht mit einer Auswahl.
