@@ -201,7 +201,7 @@ Vorhaben werden im Repo selbst nummeriert.
   | `review-code/smell-baseline.md`, `review-code/caller-mode.md` | `smell-baseline.md` mit `code-pruefen`; `caller-mode.md` fällt weg (nur für `deliver`) | 10 |
   | `tdd/mocking.md`, `tdd/tests.md` | mit `erst-testen` | 11 |
   | `prototype/LOGIC.md`, `prototype/UI.md` | mit `probestueck-bauen` | 07 |
-  | `setup-project`-Vorlagen | mit `werkstatt-einrichten` | 05, 14 |
+  | `setup-project`-Vorlagen | mit `werkstatt-einrichten`; die Regel-Vorlagen `vorhaben-ablage.md` und `commit-regeln.md` sind eine eigene Aufgabe | 05, 14 |
   | `agents/openai.yaml` je Skill | übersetzt mit seinem Skill, in dessen Aufgabe | 04–12 |
 
   Der Skill `codebase-design` selbst bleibt draußen. `erst-testen` verweist

@@ -1,5 +1,5 @@
 Label: ready-for-agent
-Blocked by: 04
+Blocked by: 04, 14
 
 # 05: `werkstatt-einrichten`
 
@@ -27,14 +27,12 @@ entscheidet selbst“).
     `scripts/pruefen`
 - [ ] Eine bestehende Datei wird nicht überschrieben, er ergänzt nur, was
       fehlt.
-- [ ] `vorhaben-ablage.md` und `commit-regeln.md` enthalten die Regeln aus
-      Ticket 03:
-  - die nächste freie Nummer
-  - die Prüfung auf doppelte Nummern
-  - das Umnummerieren
-  - `(#<n>)` im Commit-Betreff, Trailer `Assisted-by: AI`
-  - Commit ohne Nummer: (a) ein bestehendes Vorhaben oder (b)
-    `vorhaben-starten`
+- [ ] `vorhaben-ablage.md` und `commit-regeln.md` kommen aus den Vorlagen
+      von Aufgabe 14.
+- [ ] `AGENTS.md` enthält, wie der AGENTS.md-Block von `setup-project`, die
+      Sperren „Vor dem Bauen“, „Vor dem Abschluss einer Aufgabe“ und „Am
+      Anfang einer Arbeit: gibt es schon ein Vorhaben?“, auf Deutsch und
+      ohne GitHub.
 - [ ] `triage-labels`, `domain.md` und `github.md` gibt es nicht mehr. Es
       gibt nur noch `Wer: agent` und `Wer: mensch`.
 - [ ] `scripts/pruefen` läuft im Ziel-Repo ohne Fehler.
