@@ -28,7 +28,9 @@ kein `gh`: Vorhaben werden im Repo selbst nummeriert. Spätere Änderungen in
 | `code-hinweise-klaeren` | `address-code-review-findings` | |
 | `wie-gehts-weiter` | `whats-next` | |
 
-Hilfsdateien kommen mit ihrem Skill. Zwei stammen aus dem Skill
+Hilfsdateien kommen mit ihrem Skill. Die von `probestueck-bauen` heißen
+auf Deutsch `LOGIK.md` (Vorbild `LOGIC.md`) und `OBERFLAECHE.md` (Vorbild
+`UI.md`). Zwei stammen aus dem Skill
 `codebase-design`, der selbst nicht mitkommt:
 
 | Vorbild | Deutsche Fassung liegt bei | Von Matt Pocock (MIT) |
