@@ -77,6 +77,8 @@ function verweis(name) {
       if ($0 ~ /^[[:space:]]*[0-9]+\.[[:space:]]/) { if (!in_liste) listen++; in_liste = 1 }
       else if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]/) in_liste = 0
       zeile = $0; fragen += gsub(/\?/, "", zeile)
+      if (index($0, "?") && klein ~ /(^|[^a-z])oder([^a-z]|$)/)
+        fehler("Kind-Nachricht hat eine Frage mit „oder“")
     }
     next
   }
