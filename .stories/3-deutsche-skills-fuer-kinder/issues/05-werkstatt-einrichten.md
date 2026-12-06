@@ -18,7 +18,8 @@ entscheidet selbst“).
       Namen schreibt, bekommt „Petterson“.
 - [ ] Ohne Repo legt der Skill ohne Nachfrage `git init -b main` an.
 - [ ] Er legt diese Dateien an:
-  - `.gitignore` mit Basisblock und den erkannten Sprachen
+  - `.gitignore` mit Basisblock und den mitgelieferten Blöcken der
+    erkannten Sprachen, ohne Download
   - `AGENTS.md` mit Identität, allen Sprachregeln des Bauplans, „Deutsch
     als führende Sprache“ und dem Abschnitt zu den Skills
   - `docs/regeln/vorhaben-ablage.md` und `docs/regeln/commit-regeln.md`,

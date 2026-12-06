@@ -357,7 +357,11 @@ Skills, der mit dem Kind spricht:
   hat.
 - Seine eigenen Entscheidungen:
   - `git init -b main`, wenn noch kein Repo da ist,
-  - `.gitignore` mit Basisblock und erkannten Sprachen,
+  - `.gitignore` mit Basisblock und Blöcken für die erkannten Sprachen.
+    Diese Blöcke liegen als Text im Skill selbst; es wird nichts
+    heruntergeladen, anders als `setup-project` mit `github/gitignore`
+    (SECURITY_RULES rule 6, „ohne GitHub“). Für eine Sprache ohne
+    mitgelieferten Block bleibt es beim Basisblock,
   - `AGENTS.md` mit Identität, Sprachregeln und Skill-Abschnitt,
   - die Regeldateien,
   - Gerüste für `CODE_REGELN.md`, `SICHERHEITS_REGELN.md` und
