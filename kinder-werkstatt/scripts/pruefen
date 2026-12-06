@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# Der eine Prüfbefehl der Werkstatt. Er prüft die Skill-Dateien von außen.
+# Still: zeigt bei Erfolg nichts und bei einem Fehler nur, was falsch ist.
+#
+#   scripts/pruefen            prüft .claude/skills und die Beispiel-Skills
+#                              unter tests/pruefen/
+#   scripts/pruefen <ordner>   prüft nur diesen Skills-Ordner
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export LC_ALL=C
+
+# Die 17 Skills der Werkstatt. Ein Verweis auf einen davon ist erlaubt, auch
+# wenn sein Ordner noch fehlt.
+SKILLS="werkstatt-einrichten vorhaben-starten idee-beschreiben nachbohren
+unklares-klaeren probestueck-bauen nachschlagen auswahl-frage bauplan-schreiben
+in-aufgaben-teilen plan-pruefen plan-hinweise-klaeren bauen erst-testen
+code-pruefen code-hinweise-klaeren wie-gehts-weiter"
+
+# Die englischen Skills von how_we_work. In Backticks sind sie ein Verweis,
+# der nur im Herkunfts-Vermerk stehen darf.
+ENGLISCH="setup-project start-story frame grilling de-risk prototype research
+decision-form to-spec to-tickets review-story address-story-review-findings
+implement-story tdd review-code address-code-review-findings whats-next
+deliver wayfinder domain-modeling codebase-design github-pr-review grill-me
+grill-with-docs improve-codebase-architecture deploy-on-aws
+setup-matt-pocock-skills"
+
+# Prüft eine Datei innerhalb eines Skill-Ordners. Eine Kind-Nachricht ist ein
+# ```text-Block unter der Überschrift "## Was das Kind sieht".
+PRUEFE_DATEI='
+BEGIN {
+  split(skills, a, /[[:space:]]+/); for (i in a) erlaubt[a[i]] = 1
+  split(englisch, b, /[[:space:]]+/); for (i in b) englisch_name[b[i]] = 1
+}
+function fehler(text) { print datei ":" NR ": " text }
+function verweis(name) {
+  if ((name in erlaubt) || (name in gemeldet)) return
+  gemeldet[name] = 1
+  fehler("Verweis auf einen Skill, der nicht in der Liste steht: " name)
+}
+{
+  klein = tolower($0)
+  if (klein ~ /(^|[^a-z0-9_.-])gh([^a-z0-9_-]|$)/ || index(klein, "github"))
+    fehler("gh oder GitHub kommt vor")
+  if (index(klein, "(recommended)") || index(klein, "reply with the number") ||
+      index(klein, "shall we continue"))
+    fehler("englische Formel")
+
+  split("", gemeldet)
+  rest = $0
+  while (match(rest, /(^|[^A-Za-z0-9_.~\/*<>}-])\/[a-z][a-z0-9-]*/)) {
+    name = substr(rest, RSTART, RLENGTH); sub(/^[^\/]*\//, "", name)
+    rest = substr(rest, RSTART + RLENGTH)
+    if (rest !~ /^([A-Za-z0-9_\/-]|\.[A-Za-z0-9])/) verweis(name)
+  }
+  rest = $0
+  while (match(rest, /[Ss]kills? `[a-z0-9-]+`/)) {
+    name = substr(rest, RSTART, RLENGTH); sub(/^[^`]*`/, "", name); sub(/`$/, "", name)
+    rest = substr(rest, RSTART + RLENGTH)
+    verweis(name)
+  }
+  rest = $0
+  while (match(rest, /`[a-z][a-z0-9-]*`/)) {
+    name = substr(rest, RSTART + 1, RLENGTH - 2)
+    rest = substr(rest, RSTART + RLENGTH)
+    if (name in englisch_name) verweis(name)
+  }
+
+  if (im_block) {
+    if ($0 ~ /^```[[:space:]]*$/) {
+      im_block = 0
+      if (kind_block && listen > 1)
+        print datei ":" start ": Kind-Nachricht hat mehr als eine nummerierte Liste"
+      if (kind_block && fragen > 1)
+        print datei ":" start ": Kind-Nachricht hat mehr als ein Fragezeichen"
+    } else if (kind_block) {
+      if ($0 ~ /^[[:space:]]*[0-9]+\.[[:space:]]/) { if (!in_liste) listen++; in_liste = 1 }
+      else if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]/) in_liste = 0
+      zeile = $0; fragen += gsub(/\?/, "", zeile)
+    }
+    next
+  }
+  if ($0 ~ /^```/) {
+    im_block = 1; start = NR; listen = 0; fragen = 0; in_liste = 0
+    kind_block = (im_kind_teil && $0 ~ /^```text[[:space:]]*$/)
+    next
+  }
+  if ($0 ~ /^## /) im_kind_teil = ($0 ~ /^## Was das Kind sieht[[:space:]]*$/)
+}'
+
+# Gibt jeden Fehler im Skills-Ordner $1 als eine Zeile aus, Pfade relativ dazu.
+# Dateien direkt im Skills-Ordner (Herkunft, Lizenz) prüft es nur auf ASCII.
+pruefe() {
+  local ordner=$1 skill name datei
+  {
+    (cd "$ordner" && find . -mindepth 1) | sed 's|^\./||' |
+      grep "$(printf '[\200-\377]')" | sed 's/$/: Name ist nicht ASCII/' || true
+
+    for skill in "$ordner"/*/; do
+      [[ -d $skill ]] || continue
+      skill=${skill%/}; skill=${skill##*/}
+      if [[ ! -f $ordner/$skill/SKILL.md ]]; then
+        echo "$skill: SKILL.md fehlt"
+        continue
+      fi
+      name=$(awk 'NR == 1 && !/^---/ { exit } NR > 1 && /^---/ { exit }
+        /^name:/ { sub(/^name:[[:space:]]*/, ""); gsub(/["\047[:space:]]/, ""); print; exit }' \
+        "$ordner/$skill/SKILL.md")
+      if [[ $name != "$skill" ]]; then
+        echo "$skill/SKILL.md: name: $name ist nicht gleich dem Ordnernamen $skill"
+      fi
+    done
+
+    find "$ordner" -mindepth 2 -type f | sort | while IFS= read -r datei; do
+      grep -Iq . "$datei" || continue
+      awk -v datei="${datei#"$ordner"/}" -v skills="$SKILLS" -v englisch="$ENGLISCH" \
+        "$PRUEFE_DATEI" "$datei"
+    done
+  } | sort -s -t: -k1,1 -k2,2n
+}
+
+melde() {  # $1 = Skills-Ordner
+  local fehler
+  fehler=$(pruefe "$1")
+  if [[ -n $fehler ]]; then
+    printf '%s\n' "$fehler" | sed "s|^|pruefen: $1/|" >&2
+    return 1
+  fi
+}
+
+if [[ $# -gt 0 ]]; then
+  melde "$1"
+  exit
+fi
+
+status=0
+melde .claude/skills || status=1
+for fall in tests/pruefen/*/; do
+  fall=${fall%/}
+  if ! unterschied=$(diff "$fall/erwartet" <(pruefe "$fall/skills")); then
+    printf 'pruefen: Beispiel %s meldet nicht, was erwartet ist:\n%s\n' "$fall" "$unterschied" >&2
+    status=1
+  fi
+done
+exit "$status"

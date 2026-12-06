@@ -16,3 +16,6 @@ step() {
 
 # The movie's render command, tested through its outputs (Python ==3.14.*, locked deps).
 step uv run --locked --no-python-downloads movie/tests/test_render.py
+
+# The German skill set for children: its own check command (skill files and its example skills).
+step kinder-werkstatt/scripts/pruefen
