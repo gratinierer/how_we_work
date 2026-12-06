@@ -18,6 +18,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-06T14:30 | review | 924420fb61 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 4 new (2 advisory), 8 closures held, 3 open | delta; auto round 2; same-family reviewer; R14 partly settled by the spec's trailer row |
 | 2026-12-06T14:45 | walkthrough | c8360ce | claude-opus-5-5 (auto) | 0 new, 2 resolved, 1 still open | auto walkthrough, not a review pass |
 | 2026-12-06T15:00 | review | 545816b447 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 0 new, 2 closures held, 1 still open | delta; auto round 3; same-family reviewer; reviewer carried the SECURITY_RULES verdict over without re-reading (hunks were blocking lines and ACs only); loop stopped: only R5 left, it needs the user |
+| 2026-12-06T15:30 | review | cf935ec5a1 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 3 new (2 advisory), R5 closure held, 1 open | delta; follow-up pass after R5; same-family reviewer; SECURITY_RULES passes |
 
 ## Findings
 
@@ -41,3 +42,6 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R16 | resolved | consistency | 14, 05 | 14 (waits only on 04) puts its templates into `werkstatt-einrichten/` before 05 creates that skill, so the folder lacks a `SKILL.md` and 04's folder check fails; 05's AC still lists "beide ohne GitHub" for files 14 owns. | 2026-12-06 auto: fixed: order flipped so 05 creates werkstatt-einrichten (waits on 04) and 14 adds the two rule templates into it and lays them down (waits on 05); 06 waits on 05, 14; 05 no longer lists the files 14 owns |
 | R17 | advisory | completeness | spec.md (Ort und Umfang) | The helper-file table omits `review-story/caller-mode.md` and `setup-project/check-skeleton.sh`. failed test: they serve dropped skills or the generic "Vorlagen" row, minutes to settle. | |
 | R18 | advisory | completeness | 05; spec.md (werkstatt-einrichten entscheidet selbst) | Which language `.gitignore` blocks ship is unnamed. failed test: the English marker list (Python, Node, Maven, Gradle, Go, Terraform) serves, and the base-block fallback is stated. | |
+| R19 | open | convention | 15 | 15 (`ready-for-agent`) demands a first commit in the target repo, which `commit-policy.md` authorises for no skill and whose `(#n)`/branch rules cannot apply there; an implementer either stops or commits unauthorised. | |
+| R20 | advisory | completeness | 05–12; spec.md (Testing Decisions) | Nothing says how the skills in `kinder-werkstatt/` get into the fresh test repo the ACs of 05–12 run in. failed test: no rule broken, copying the folder is the cheap obvious fix. | |
+| R21 | advisory | consistency | 15, 13 | Tickets filed from 13's verdict do not block 15, so the copy could ship before their fixes. failed test: no rule cited, the user controls the order. | |
