@@ -386,7 +386,10 @@ Skills, der mit dem Kind spricht:
      - Namen, Ordner und Dateinamen sind ASCII,
      - kein `gh `, kein „GitHub“, kein `gh issue` (außer im
        Herkunfts-Vermerk),
-     - kein Verweis auf einen Skill, den es im Ziel-Repo nicht gibt,
+     - kein Verweis auf einen Skill außerhalb der festen Liste der 17
+       deutschen Namen dieses Bauplans (das Skript führt die Liste selbst;
+       ein Verweis auf einen Skill der Liste, dessen Ordner noch fehlt, ist
+       erlaubt, damit jede Aufgabe ihren Nachfolger schon nennen darf),
      - keine englischen Formeln (`(recommended)`, „Reply with the number“,
        „Shall we continue“),
      - jede Nachricht an das Kind in den Beispieltexten hat höchstens eine

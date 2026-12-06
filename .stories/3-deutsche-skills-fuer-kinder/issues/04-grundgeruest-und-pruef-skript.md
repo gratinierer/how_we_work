@@ -26,7 +26,9 @@ Danach kann jede weitere Aufgabe einen Skill hinzufügen, und
   - `name:` ist ungleich dem Ordnernamen
   - ein Name, Ordner oder Dateiname ist nicht ASCII
   - `gh`, `gh issue` oder GitHub kommt vor (außer im Herkunfts-Vermerk)
-  - ein Verweis zeigt auf einen Skill, den es im Ziel-Repo nicht gibt
+  - ein Verweis zeigt auf einen Skill außerhalb der festen Liste der 17
+    deutschen Namen (ein Name der Liste, dessen Ordner noch fehlt, ist
+    erlaubt)
   - eine englische Formel kommt vor (`(recommended)`, „Reply with the
     number“, „Shall we continue“)
   - eine Kind-Nachricht hat mehr als eine nummerierte Liste oder mehr als
