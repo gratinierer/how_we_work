@@ -152,12 +152,20 @@ Vorhaben werden im Repo selbst nummeriert.
 
 ### Ort und Umfang
 
-- Alles entsteht im Repo `agentisch_arbeiten_fuer_11jaehrige`: die Skills
-  unter dem Skill-Ordner, den Claude Code und die anderen Agenten lesen
-  (wie hier `.claude/skills/<name>/`), dazu das Prüf-Skript, ein
-  Herkunfts-Vermerk und die Lizenz. Die Arbeit an dieser Story findet dort
-  statt. In `how_we_work` entstehen nur die Unterlagen der Story.
-- Das Ziel-Repo enthält in diesem Schritt keine README, keinen Film und
+- Gebaut wird hier in `how_we_work`, im Unterordner `kinder-werkstatt/`
+  auf dem Branch dieser Story (Entscheidung des Users zu R5,
+  2026-12-06). Der Unterordner ist aufgebaut wie das spätere Ziel-Repo:
+  die Skills unter `kinder-werkstatt/.claude/skills/<name>/`, dazu
+  `kinder-werkstatt/scripts/pruefen`, der Herkunfts-Vermerk und die
+  Lizenz. So laufen `/implement-story` und `/review-code` mit den Regeln und
+  dem `scripts/check` dieses Repos. Die deutschen Skills liegen dabei nicht
+  im `.claude/skills/` dieses Repos und kommen den englischen nicht in die
+  Quere.
+- `scripts/check` dieses Repos ruft `kinder-werkstatt/scripts/pruefen` auf
+  (CODING_STANDARDS 3).
+- Erst am Ende kopiert Aufgabe 15 den Inhalt von `kinder-werkstatt/` in das
+  Repo `agentisch_arbeiten_fuer_11jaehrige`, mit einem ersten Commit dort.
+- Weder `kinder-werkstatt/` noch das Ziel-Repo enthalten in diesem Schritt eine README, keinen Film und
   keine Regeldateien. `AGENTS.md` und die Regeldateien legt
   `werkstatt-einrichten` erst an, wenn es läuft.
 - Es gibt 17 Skills. Jeder entspricht einem englischen Skill:

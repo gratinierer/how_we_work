@@ -4,7 +4,8 @@ Label: ready-for-agent
 
 ## What to build
 
-Im Ziel-Repo `agentisch_arbeiten_fuer_11jaehrige` entsteht das Grundgerüst,
+Im Unterordner `kinder-werkstatt/` dieses Repos, aufgebaut wie das spätere
+Ziel-Repo `agentisch_arbeiten_fuer_11jaehrige`, entsteht das Grundgerüst,
 auf dem alle weiteren Skills aufsetzen:
 
 - der eine Prüfbefehl `scripts/pruefen` mit allen Prüfungen, die der
@@ -39,6 +40,7 @@ Danach kann jede weitere Aufgabe einen Skill hinzufügen, und
       `(mein Vorschlag)`, „Welche Nummer nimmst du?“, „Ich verstehe das
       so: …“ und „Warum möchtest du es so lassen?“. Die Regel, dass es nur
       eine nummerierte Liste pro Nachricht gibt, steht darin.
-- [ ] `scripts/pruefen` läuft auf dem echten Stand ohne Fehler.
+- [ ] `kinder-werkstatt/scripts/pruefen` läuft auf dem echten Stand ohne
+      Fehler, und `scripts/check` dieses Repos ruft es auf.
 - [ ] Nichts darin lässt die Person oder den Rechner erkennen
       (SECURITY_RULES rule 5).
