@@ -1,5 +1,5 @@
 Label: ready-for-agent
-Blocked by: 08
+Blocked by: 08, 09
 
 # 10: `code-pruefen`, `code-hinweise-klaeren`
 
