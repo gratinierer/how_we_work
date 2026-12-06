@@ -92,27 +92,12 @@ Die Nummern sind die Schritte aus „Start aus einer Idee“.
      einmal.
 5. **`vorhaben.md` anlegen**, mit der Zeile
    `Geschrieben: <ISO-Datum> von <Modell oder "mensch">` oben, und daneben
-   eine leere `plan-pruefung.md`. Für sie gilt die Vorlage im Skill
-   `plan-pruefen`. Gibt es sie dort noch nicht, nimm diese leere Form:
-
-   ```markdown
-   # <n>-<kurzname>: Plan-Prüfung
-
-   Was die Prüfer zum Bauplan dieses Vorhabens gefunden haben. Regeln:
-   `docs/regeln/vorhaben-ablage.md`, Abschnitt „Plan-Prüfung“.
-
-   ## Prüf-Journal
-
-   | Datum | Art | Geprueft | Von | Hinweise | Notizen |
-   |---|---|---|---|---|---|
-
-   ## Hinweise
-
-   | # | Status | Achse | Betrifft | Beschreibung | Kommentare |
-   |---|---|---|---|---|---|
-   ```
-
-   Eine fehlende `plan-pruefung.md` heißt „nie geprüft“, darum legst du
+   eine leere `plan-pruefung.md`. Die Vorlage dafür ist die Datei
+   `plan-pruefung.md` im Ordner des Skills `plan-pruefen`
+   (`.claude/skills/plan-pruefen/plan-pruefung.md`), die einzige Quelle:
+   Kopier sie und setz `<n>-<kurzname>` ein. Fehlt sie, halt an: Sag dem
+   Kind in einer Zeile ohne Frage, dass der Skill `plan-pruefen` fehlt, und
+   leg nichts aus dem Gedächtnis an. Eine fehlende `plan-pruefung.md` heißt „nie geprüft“, darum legst du
    immer die leere Datei an.
 6. **Das Ergebnis festhalten** mit dem Schritt „Festhalten“ von
    `idee-beschreiben`: die abgestimmte Idee als `## Idee` in `vorhaben.md`,
