@@ -30,7 +30,10 @@ kein `gh`: Vorhaben werden im Repo selbst nummeriert. Spätere Änderungen in
 
 Hilfsdateien kommen mit ihrem Skill. Die von `probestueck-bauen` heißen
 auf Deutsch `LOGIK.md` (Vorbild `LOGIC.md`) und `OBERFLAECHE.md` (Vorbild
-`UI.md`). Zwei stammen aus dem Skill
+`UI.md`). `plan-pruefen` bringt `rules-axis.md` und `next.md` aus
+`review-story` mit, unter denselben Namen, und dazu als Datei die Vorlage
+`plan-pruefung.md`, die im Vorbild im Text des Skills steht. Zwei stammen
+aus dem Skill
 `codebase-design`, der selbst nicht mitkommt:
 
 | Vorbild | Deutsche Fassung liegt bei | Von Matt Pocock (MIT) |
