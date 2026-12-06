@@ -35,7 +35,9 @@ auf Deutsch `LOGIK.md` (Vorbild `LOGIC.md`) und `OBERFLAECHE.md` (Vorbild
 `plan-pruefung.md`, die im Vorbild im Text des Skills steht. `code-pruefen`
 bringt `smell-baseline.md` aus `review-code` mit, unter demselben Namen, und
 ebenso die Vorlage `code-pruefung.md` als eigene Datei; `caller-mode.md`
-aus `review-code` fällt weg, weil nur `deliver` es braucht. Zwei stammen
+aus `review-code` fällt weg, weil nur `deliver` es braucht. `erst-testen`
+bringt `mocking.md` und `tests.md` aus `tdd` mit, unter denselben Namen;
+`bauen` hat keine eigenen Hilfsdateien. Zwei stammen
 aus dem Skill
 `codebase-design`, der selbst nicht mitkommt:
 
