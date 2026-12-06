@@ -1,0 +1,32 @@
+Label: ready-for-agent
+Blocked by: 09, 10
+
+# 11: `bauen`, `erst-testen`
+
+## What to build
+
+Ein Kind tippt `/bauen <vorhaben>`. Der Agent baut die Aufgaben eine nach
+der anderen und schreibt dabei immer zuerst den Test (`erst-testen`). Er
+führt `bautagebuch.md` und prüft am Ende mit `code-pruefen`. Danach
+schließt er die Aufgaben nach `aufgaben/fertig/` und das Vorhaben nach
+`.vorhaben/fertig/` ab. Das sind `implement-story` und `tdd` auf Deutsch,
+ohne GitHub.
+
+## Acceptance criteria
+
+- [ ] Vor dem Bauen greift dieselbe Sperre wie bei `implement-story`: Ohne
+      Prüfung, mit offenen Hinweisen oder mit einer veralteten Prüfung
+      stoppt `bauen` und fragt.
+- [ ] Die Sperre wird dem Kind in einem Satz erklärt, die technischen
+      Feinheiten bleiben im Agenten-Teil.
+- [ ] Gebaut wird auf dem Branch `<n>-<kurzname>`, ohne
+      `gh issue develop`.
+- [ ] Commits tragen `(#<n>)` und `Assisted-by: AI`.
+- [ ] Gepusht wird nur, wenn das Kind darum bittet.
+- [ ] Beim Abschluss läuft die Prüfung auf doppelte Nummern. Es gibt kein
+      `gh issue close`.
+- [ ] `erst-testen` behält Rot, Grün, Aufräumen und erklärt es dem Kind
+      mit einem Bild.
+- [ ] `bautagebuch.md` ist deutsch.
+- [ ] `scripts/pruefen` läuft ohne Fehler.
+- [ ] Im Test-Repo läuft ein Vorhaben mit einer Aufgabe bis `fertig/`.
