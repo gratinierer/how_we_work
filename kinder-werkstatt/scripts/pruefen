@@ -47,7 +47,7 @@ function verweis(name) {
     fehler("englische Formel")
 
   split("", gemeldet)
-  rest = $0
+  rest = (FNR == 1 && /^#!/) ? "" : $0   # die Shebang-Zeile ist kein Verweis
   while (match(rest, /(^|[^A-Za-z0-9_.~\/*<>}-])\/[a-z][a-z0-9-]*/)) {
     name = substr(rest, RSTART, RLENGTH); sub(/^[^\/]*\//, "", name)
     rest = substr(rest, RSTART + RLENGTH)
