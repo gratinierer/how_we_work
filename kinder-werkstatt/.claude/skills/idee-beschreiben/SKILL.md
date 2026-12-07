@@ -51,16 +51,20 @@ Regeln zur Ablage stehen in `docs/regeln/vorhaben-ablage.md`, Abschnitte
 ### Regeln für jede Nachricht an das Kind
 
 - Du-Form, kurze Sätze, einfache Wörter. Du sprichst von dir als „ich“.
-- **Ein Teil der Idee pro Nachricht**, mit einer Frage am Ende. Nie die
-  ganze Idee auf einmal mit einer Frage darunter.
+- **Ein Teil der Idee pro Nachricht**, mit der OK-Formel am Ende (siehe
+  unten). Nie die ganze Idee auf einmal mit einer Frage darunter.
 - Höchstens eine Frage, ohne „oder“. Bei einer Auswahl gilt der Skill
   `auswahl-frage`, mit „Welche Nummer nimmst du?“ als einziger Frage.
 - Keine Technik im Kind-Text: kein `Art:`, keine Landkarte als Begriff ohne
   Erklärung, kein Subagent. Das Bild vom Puzzle-Rand steht nur in K1.
-- Frag nach Korrekturen, nicht nach Antworten: „Was möchtest du hier
-  ändern?“. Ein Kind, das einen Entwurf verbessert, ist schneller und
-  ehrlicher als eins, das einen Fragebogen ausfüllt. Ein „nichts, passt“ ist
-  eine gültige Antwort.
+- Bitte um Korrekturen, nicht um Antworten. Jeder Teil der Idee endet mit
+  der OK-Formel, auch ein geänderter Teil:
+  „Wenn es so für dich passt, schreib OK. Wenn du etwas ändern möchtest,
+  schreib einfach deine Wünsche auf.“
+  Frag nie „Was möchtest du hier ändern?“, auch nicht „Was möchtest du hier
+  noch ändern?“. Ein Kind, das einen Entwurf verbessert, ist schneller und
+  ehrlicher als eins, das einen Fragebogen ausfüllt. Ein „OK“ (oder „passt“)
+  heißt: Der Teil bleibt so, und du gehst zum nächsten Teil.
 
 ### 1. Entwerfen
 
@@ -96,7 +100,8 @@ Skill-Tool. Jede Frage in diesem Skill folgt seiner Form: eine Frage pro
 Nachricht, mit Vorschlag.
 
 Zeig die Idee **Teil für Teil**, in dieser Reihenfolge, jeden Teil als eigene
-Nachricht mit der Frage „Was möchtest du hier ändern?“ (K1 bis K5):
+Nachricht mit der OK-Formel am Ende (K1 bis K5). Schreibt das Kind „OK“,
+zeig den nächsten Teil:
 
 1. Worum es geht
 2. Was es berührt
@@ -105,8 +110,8 @@ Nachricht mit der Frage „Was möchtest du hier ändern?“ (K1 bis K5):
 5. Unklar
 
 Ändert das Kind etwas, schreib in einer Zeile, wie du es verstehst („Ich
-verstehe das so: …“), und zeig den geänderten Teil noch einmal mit derselben
-Frage (K6). Ein Teil wird höchstens dreimal so korrigiert; danach gilt der
+verstehe das so: …“), und zeig den geänderten Teil noch einmal mit der
+OK-Formel (K6). Ein Teil wird höchstens dreimal so korrigiert; danach gilt der
 letzte Stand, und du gehst zum nächsten Teil. Eine eigene Frage stellst du
 nur, wo du wirklich nicht weiterkommst.
 
@@ -219,7 +224,8 @@ Das ist wie beim Puzzle: Zuerst legst du den Rand. Dann weißt du, wie groß das
 Teil 1 von 5, worum es geht:
 Ein Rechner für dein Taschengeld. Du tippst ein, wie viel du jede Woche bekommst und was du dir kaufen willst. Er zeigt dir, wie viele Wochen du sparen musst.
 
-Was möchtest du hier ändern?
+Wenn es so für dich passt, schreib OK.
+Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.
 ```
 
 ### K2: Was es berührt
@@ -233,7 +239,8 @@ Teil 2 von 5, was es berührt:
 - Daten: nichts, der Rechner merkt sich nichts.
 - Sicherheit: nichts.
 
-Was möchtest du hier ändern?
+Wenn es so für dich passt, schreib OK.
+Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.
 ```
 
 ### K3: Drin
@@ -245,7 +252,8 @@ Teil 3 von 5, was drin ist:
 - Preis des Sparziels eintippen
 - Die Zahl der Wochen anzeigen
 
-Was möchtest du hier ändern?
+Wenn es so für dich passt, schreib OK.
+Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.
 ```
 
 ### K4: Nicht drin
@@ -256,7 +264,8 @@ Teil 4 von 5, was nicht drin ist:
 - Kein Sparen für mehrere Ziele zugleich
 - Kein Speichern zwischen zwei Tagen
 
-Was möchtest du hier ändern?
+Wenn es so für dich passt, schreib OK.
+Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.
 ```
 
 ### K5: Unklar
@@ -266,7 +275,8 @@ Teil 5 von 5, was noch unklar ist:
 
 - Wie der Rechner aussieht. Dafür male ich eine Skizze.
 
-Was möchtest du hier ändern?
+Wenn es so für dich passt, schreib OK.
+Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.
 ```
 
 ### K6: Das Kind ändert etwas
@@ -282,7 +292,8 @@ Teil 3 von 5, was drin ist:
 - Preis des Sparziels eintippen, auch mit Cent
 - Die Zahl der Wochen anzeigen
 
-Was möchtest du hier noch ändern?
+Wenn es so für dich passt, schreib OK.
+Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.
 ```
 
 ### K7: Das ist mehr als ein Vorhaben

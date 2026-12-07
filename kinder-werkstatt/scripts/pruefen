@@ -76,6 +76,9 @@ function verweis(name) {
       # Wer um das Datum bittet, bietet an, es selbst einzutragen (Aufgabe 16).
       if (kind_block && datum_bitte && !datum_angebot)
         print datei ":" start ": Kind-Nachricht bittet um das Datum ohne „Oder sag mir, dass ich das Datum eintragen soll.“"
+      # Ein Teil der Idee endet mit der OK-Formel (Aufgabe 17).
+      if (kind_block && idee_teil && !ok_formel)
+        print datei ":" start ": Teil der Idee ohne „Wenn es so für dich passt, schreib OK.“"
     } else if (kind_block) {
       if ($0 ~ /^[[:space:]]*[0-9]+\.[[:space:]]/) { if (!in_liste) listen++; in_liste = 1 }
       else if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]/) in_liste = 0
@@ -84,6 +87,10 @@ function verweis(name) {
       if (index($0, "Oder sag mir, dass ich das Datum eintragen soll.")) datum_angebot = 1
       if (index($0, "?") && klein ~ /(^|[^a-z])oder([^a-z]|$)/)
         fehler("Kind-Nachricht hat eine Frage mit „oder“")
+      if ($0 ~ /^Teil [0-9]+ von [0-9]+/) idee_teil = 1
+      if (index($0, "Wenn es so für dich passt, schreib OK.")) ok_formel = 1
+      if ($0 ~ /möchtest du (hier )?(noch )?ändern\?/)
+        fehler("Kind-Nachricht fragt „Was möchtest du hier ändern?“ statt nach OK")
       # Nach branch oder Speichern wird nie gefragt (Aufgabe 18).
       if (index($0, "?") && klein ~ /speicher|branch|commit/)
         fehler("Kind-Nachricht fragt nach branch oder Speichern")
@@ -92,7 +99,7 @@ function verweis(name) {
   }
   if ($0 ~ /^```/) {
     im_block = 1; start = NR; listen = 0; fragen = 0; in_liste = 0
-    datum_bitte = 0; datum_angebot = 0
+    datum_bitte = 0; datum_angebot = 0; idee_teil = 0; ok_formel = 0
     kind_block = (im_kind_teil && $0 ~ /^```text[[:space:]]*$/)
     next
   }
