@@ -303,10 +303,20 @@ Der Bericht ist geteilt, wie im Bauplan verlangt, als mehrere Nachrichten:
    fertig sind und welche offen bleiben und warum (angehaltene mit dem
    Hinweis, dass ihr Stand aufgehoben ist), dazu jede Warnung aus Schritt 0
    (K1b).
-2. **K11, je ein Punkt pro Nachricht, ohne Frage**: jeder Fund außerhalb des
+2. **K10b, wie man das Ergebnis benutzt, ohne Frage**: wo das Ergebnis
+   liegt (Ordner oder Datei), wie das Kind es öffnet oder startet, in
+   einfachen Schritten, und als Aussage der Satz „Wenn du magst, starte ich
+   es für dich. Schreib dann einfach: starte es.“ Lies das aus dem Bauplan,
+   den Aufgaben und dem gebauten Code ab. Ist in diesem Lauf keine Aufgabe
+   gebaut worden, lass die Nachricht weg.
+3. **K11, je ein Punkt pro Nachricht, ohne Frage**: jeder Fund außerhalb des
    Auftrags und jedes Risiko aus den Schlussteilen der Bau-Helfer (was
    übergangen oder nicht geprüft wurde), eine Nachricht pro Punkt.
-3. **Das Angebot** aus „Braucht und danach“, als letzte Nachricht.
+4. **Das Angebot** aus „Braucht und danach“, als letzte Nachricht.
+
+Schreibt das Kind „starte es“, starte oder öffne das Ergebnis so, wie es in
+K10b steht, sag in einer Zeile ohne Frage, was du gestartet hast, und zeig
+dann das Angebot noch einmal.
 
 Push nie, außer das Kind bittet ausdrücklich darum.
 
@@ -482,6 +492,20 @@ Ich habe 4 Speicherpunkte gemacht:
 - Zinsen pro Woche ausrechnen
 - Sparziel anzeigen
 - Gebaute Aufgaben von Vorhaben 4 abschließen
+```
+
+### K10b: So benutzt du das Ergebnis (keine Frage)
+
+```text
+Dein Taschengeld-Rechner liegt im Ordner „taschengeld-rechner“.
+
+So startest du ihn:
+
+1. Öffne den Ordner „taschengeld-rechner“.
+2. Mach die Datei „index.html“ mit einem Doppelklick auf.
+3. Gib ein, wie viel du sparen willst.
+
+Wenn du magst, starte ich es für dich. Schreib dann einfach: starte es.
 ```
 
 ### K11: Ein Punkt für dich (keine Frage)
