@@ -22,6 +22,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-06T15:45 | review | 103b6115c1 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 0 new, R19 closure held, 0 open | delta; follow-up pass after R19; same-family reviewer |
 | 2026-12-07T10:30 | review | d076d2946f | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 7 new (3 advisory), 0 resolved, 4 open | full: delta touched 22 of 33 files (issues 04-14 closed, 13's trial notes, new issues 16-20); same-family reviewer, no other vendor available |
 | 2026-12-07T10:50 | walkthrough | R22-R25 | claude-opus-5-5 (auto) | 0 new, 4 resolved, 0 still open | auto walkthrough, not a review pass |
+| 2026-12-07T11:05 | review | 122ef1d7c7 | claude-sonnet-5-5 (dispatched; story authored by claude-opus-5-5, orchestrator claude-opus-5-5) | 1 new (1 advisory), R22-R25 closures held, 0 open | delta, auto round 2; same-family reviewer |
 
 ## Findings
 
@@ -55,3 +56,4 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R26 | advisory | completeness | 16, 18 | The source texts of notes 5–7 exist in no built skill (the trial agent improvised them), so the implementer writes new example messages rather than editing. failed test: no rule broken, 16 gives the wording. | 2026-12-07: found. |
 | R27 | advisory | factual | 18 | 18 cites SECURITY_RULES rule 3 for "push only on request"; rule 3 is about published content, the basis is commit-regeln. failed test: behaviour is right, the citation costs minutes. | 2026-12-07: found. |
 | R28 | advisory | consistency | 17, spec.md (Sprachregeln, Feste Formeln) | 17's "OK / Wünsche" message has no question while spec says idee-beschreiben shows each part "mit einer Frage"; the variant "Was möchtest du hier noch ändern?" is not named. failed test: intent clear, variant trivially covered. | 2026-12-07: found. |
+| R29 | advisory | consistency | 20 | The supersede rule says the old note gets `Ersetzt durch: NNNN` yet "its text is never changed", a mild contradiction. failed test: easily read as body unchanged plus one line, no wrong build follows. | 2026-12-07: found. |
