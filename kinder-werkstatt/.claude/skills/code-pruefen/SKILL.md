@@ -415,15 +415,16 @@ Zeilen werden nie gelöscht und nie umnummeriert. `C4` bleibt für immer
 #### 8. `code-pruefung.md` speichern
 
 Committe sie ohne zu fragen, außer `ohne-commit` wurde mitgegeben: Diesen
-Skill zu starten, ist die ausdrückliche Bitte darum (siehe die Ausnahme in
+Skill zu starten, ist die ausdrückliche Bitte darum (siehe „Speichern ohne Rückfrage“ in
 `docs/regeln/commit-regeln.md`).
 
-- Prüf den branch nach `docs/regeln/commit-regeln.md` vor Schritt 5, nicht
-  danach. Hat er keinen Präfix `<n>-`, oder gehört das Vorhaben nicht zu
-  diesem branch und das Kind hat nicht entschieden, dass seine Commits
-  hierher gehören, frag dann, mit der Auswahl aus den Commit-Regeln. Hatte
-  `code-pruefung.md` schon ungespeicherte Änderungen, frag dann, ob sie
-  zuerst gespeichert werden sollen (K4).
+- Sorg vor Schritt 5 für den branch, nicht danach: Steht der Lauf nicht
+  auf dem branch des Vorhabens, wechselt er selbst dorthin und legt ihn an,
+  wenn er fehlt, nach „Der feste Weg“ in `docs/regeln/commit-regeln.md`. Du
+  fragst nicht danach. Hatte `code-pruefung.md` schon ungespeicherte
+  Änderungen, speichere sie dann zuerst ohne zu fragen, in einem eigenen
+  Commit `Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`, und
+  sag es dem Kind (K4, keine Frage).
 - Stage nur `code-pruefung.md`, mit Namen. Der Betreff ist
   `Code von Aufgaben <aufgaben> prüfen, C<a>-C<b> festgehalten (#<n>)`,
   etwa `Code von Aufgaben 04, 05 prüfen, C12-C15 festgehalten (#2)`, oder
@@ -467,16 +468,14 @@ Nachricht, und nie mitten in der Schleife:
 - die Sperre auf die zwei Regel-Dateien, 3a: Ein Halt beendet den Lauf vor
   Runde 1; eine Warnung bleibt für den Abschluss;
 - das Vorhaben und die Aufgaben, wenn Schritt 2 sie nicht klären kann;
-- den branch, wie in Schritt 8, mit der Entscheidung des Kindes, wenn das
-  Vorhaben nicht zu diesem branch gehört. Ohne sie beginnt die Schleife
-  nicht;
 - das Modell der Prüfer: eins, das weder den Code geschrieben hat **noch**
   die Schleife steuert, wie in Schritt 4. Gibt es keins, sag das und hör
   auf;
 - ungespeicherte Dokumente des Vorhabens (`vorhaben.md`, `bauplan.md`,
-  `aufgaben/**`, `code-pruefung.md`): biete einen Commit davon an (K4b),
-  `Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`. Sagt das
-  Kind nein, beginnt die Schleife nicht;
+  `aufgaben/**`, `code-pruefung.md`): speichere sie ohne zu fragen, jede
+  Datei mit Namen, als
+  `Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`, und sag es
+  dem Kind (K4b, keine Frage);
 - die **Grundlage**: der Prüfbefehl aus 3b. Mit `allein` wird ein roter
   Prüfbefehl hier gefragt (K3), nie mitten in der Schleife. Wählt das Kind,
   ohne ihn weiterzumachen, nehmen die Durchgänge eine Reparatur nicht
@@ -683,20 +682,18 @@ Der Prüfbefehl war heute schon grün. Ich lasse ihn diesmal weg.
 Wenn er trotzdem laufen soll, schreib: /code-pruefen main pruefen=erzwingen
 ```
 
-### K4: Die Prüf-Datei ist nicht gespeichert
+### K4: Die Prüf-Datei war nicht gespeichert (keine Frage)
 
 ```text
-In der Datei mit den Code-Hinweisen gibt es Änderungen, die noch nicht gespeichert sind.
-Ich würde sie zuerst speichern, damit nichts verloren geht.
-Soll ich sie jetzt speichern?
+In der Datei mit den Code-Hinweisen gab es Änderungen, die noch nicht gespeichert waren.
+Ich habe sie zuerst gespeichert, damit nichts verloren geht. Das ist wie ein Speicherpunkt im Spiel.
 ```
 
-### K4b: Mit `allein`: erst die Dokumente speichern
+### K4b: Mit `allein`: erst die Dokumente gespeichert (keine Frage)
 
 ```text
-Im Vorhaben „Taschengeld-Rechner“ gibt es Änderungen, die noch nicht gespeichert sind.
-Allein kann ich nur arbeiten, wenn alles gespeichert ist.
-Soll ich die Änderungen jetzt speichern?
+Im Vorhaben „Taschengeld-Rechner“ gab es Änderungen, die noch nicht gespeichert waren.
+Allein kann ich nur arbeiten, wenn alles gespeichert ist. Darum habe ich sie gespeichert.
 ```
 
 ### K5: Wer prüft (beim ersten Mal mit Bild, keine Frage)

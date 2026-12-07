@@ -137,11 +137,12 @@ Vorhaben, das ein Mensch geschrieben hat. Siehe „Mit `allein`“.
 **Zuerst speichern, in jeder Art von Lauf.** Haben `vorhaben.md`,
 `bauplan.md`, `aufgaben/**` oder `plan-pruefung.md` des Vorhabens nicht
 gespeicherte Änderungen (`git status --porcelain -- .vorhaben/<vorhaben>`,
-das zeigt auch neue Dateien), biete vor dem Durchlauf einen Commit davon an
-(K1), mit dem Betreff
-`Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`. Sagt das
-Kind nein, beginnt der Durchlauf nicht (K1b): Einen ungespeicherten Stand
-prüfst du nicht.
+das zeigt auch neue Dateien), speichere sie vor dem Durchlauf ohne zu fragen
+auf dem branch des Vorhabens (Schritt 5), jede Datei mit Namen, mit dem
+Betreff `Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`, und
+sag es dem Kind (K1, keine Frage). Hat das Kind `ohne-commit` mitgegeben,
+beginnt der Durchlauf nicht (K1b): Einen ungespeicherten Stand prüfst du
+nicht.
 
 **Grundlage.** Der sha in der Spalte `Geprueft` der neuesten Journal-Zeile
 der Art `pruefung` (mindestens 10 Zeichen; eine Zeile der Art `durchgang`
@@ -409,13 +410,13 @@ der Prüfung.
 ### 5. `plan-pruefung.md` speichern
 
 Committe sie ohne zu fragen, außer `ohne-commit` wurde mitgegeben: Diesen
-Skill zu starten, ist die ausdrückliche Bitte darum (siehe die Ausnahme in
+Skill zu starten, ist die ausdrückliche Bitte darum (siehe „Speichern ohne Rückfrage“ in
 `docs/regeln/commit-regeln.md`).
 
-- Prüf den branch nach `docs/regeln/commit-regeln.md` vor dem Durchlauf,
-  nicht danach. Hat er keinen Präfix `<n>-`, oder gehört das Vorhaben nicht
-  zu diesem branch und das Kind hat nicht entschieden, dass seine Commits
-  hierher gehören, frag dann, mit der Auswahl aus den Commit-Regeln.
+- Sorg vor dem Durchlauf für den branch, nicht danach: Steht der Lauf
+  nicht auf dem branch des Vorhabens, wechselt er selbst dorthin und legt
+  ihn an, wenn er fehlt, nach „Der feste Weg“ in
+  `docs/regeln/commit-regeln.md`. Du fragst nicht danach.
 - Ungespeicherte Dokumente des Vorhabens hat Schritt 0 schon erledigt.
 - Stage nur `plan-pruefung.md`, mit Namen. Der Betreff ist
   `Plan von Vorhaben <n> prüfen, P<a>-P<b> festgehalten (#<n>)`, oder
@@ -451,16 +452,9 @@ Nachricht, und nie mitten in der Schleife:
 
 - ein Argument, das nicht genau ein Vorhaben unter `.vorhaben/` trifft (K0);
 - ein ungültiges X, oder `allein ohne-commit`, wie oben;
-- den branch, wie in Schritt 5, mit der Entscheidung des Kindes, wenn das
-  Vorhaben nicht zu diesem branch gehört. Ohne sie beginnt die Schleife
-  nicht;
 - das Prüf-Modell: eins, das weder das Vorhaben geschrieben hat **noch** die
   Schleife steuert, wie in „Wer schreibt, prüft nicht selbst“. Gibt es keins,
   sag das und hör auf;
-- ungespeicherte Dokumente des Vorhabens (`vorhaben.md`, `bauplan.md`,
-  `aufgaben/**`, `plan-pruefung.md`): biete einen Commit davon an, wie in
-  Schritt 0 (K1). Sagt das Kind nein, beginnt die Schleife nicht, weil jeder
-  Hinweis auf ein ungespeichertes Dokument offen bliebe;
 - die **Grundlage**: Führ `scripts/pruefen` einmal aus, weil ein Durchgang
   neben den Dokumenten auch Code ändern kann. Gibt es das Skript nicht, sag
   in einer Zeile, dass ohne Prüfbefehl gearbeitet wird, und mach weiter.
@@ -622,19 +616,21 @@ Ich habe zwei Vorhaben gefunden, die passen könnten.
 Welche Nummer nimmst du?
 ```
 
-### K1: Erst speichern
+### K1: Erst gespeichert (keine Frage)
 
 ```text
-Im Vorhaben „Taschengeld-Rechner“ gibt es Änderungen, die noch nicht gespeichert sind.
-Geprüft wird nur, was gespeichert ist.
-Ich mache dafür einen commit. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
-Soll ich die Änderungen jetzt speichern?
+Im Vorhaben „Taschengeld-Rechner“ gab es Änderungen, die noch nicht gespeichert waren.
+Geprüft wird nur, was gespeichert ist. Darum habe ich sie gespeichert.
+Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 ```
 
 ### K1b: Das Kind will nicht speichern (keine Frage)
 
+Nur, wenn das Kind `ohne-commit` mitgegeben hat und es Ungespeichertes gibt:
+
 ```text
-Gut, dann prüfe ich heute nicht.
+Im Vorhaben gibt es Änderungen, die noch nicht gespeichert sind. Du willst heute nicht speichern.
+Darum prüfe ich heute nicht.
 Wenn du so weit bist, schreib: /plan-pruefen 4
 ```
 

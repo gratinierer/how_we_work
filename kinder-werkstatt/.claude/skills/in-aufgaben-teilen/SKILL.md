@@ -175,9 +175,12 @@ oberste.
 
 ### Speichern
 
-Dieser Skill committet nicht selbst: Er steht nicht in der Ausnahme
-„Skills, die selbst committen“ in `docs/regeln/commit-regeln.md`. Bittet das
-Kind ausdrücklich ums Speichern, gilt der Rest dieser Datei. Push nie.
+Speichere die neuen Aufgaben ohne zu fragen nach „Speichern ohne
+Rückfrage“ in `docs/regeln/commit-regeln.md`, auf dem branch des
+Vorhabens: nur die Dateien, die du angelegt hast, einzeln mit Namen,
+Betreff `Bauplan von Vorhaben <n> in Aufgaben teilen (#<n>)`, im letzten
+Absatz `Assisted-by: AI`. K3 sagt dem Kind, dass sie gespeichert sind.
+Push nie.
 
 ### Ende
 
@@ -260,6 +263,7 @@ So kann man jedes Stück für sich probieren.
 - 03 Auch mit Cent rechnen. Kommt nach 02.
 - 04 Die Zinsen dazurechnen. Kommt nach 02.
 
+Ich habe sie gespeichert. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 Du findest sie hier: `.vorhaben/4-taschengeld-rechner/aufgaben/`
 ```
 

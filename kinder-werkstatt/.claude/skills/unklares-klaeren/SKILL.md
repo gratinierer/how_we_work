@@ -195,7 +195,7 @@ Committe nach `docs/regeln/commit-regeln.md`: Der Betreff endet mit
 `(#<n>)`, der Nummer des Vorhabens, du stagst nur die Pfade, die du
 geändert hast, einzeln mit Namen, und der letzte Absatz trägt den Trailer
 `Assisted-by: AI`. Einen Skill zu starten, der selbst committet, ist die
-Bitte um diese Commits (siehe die Ausnahme dort). Push nie.
+Bitte um diese Commits (siehe „Speichern ohne Rückfrage“ dort). Push nie.
 
 ### Abschluss
 

@@ -174,10 +174,8 @@ mit einer Idee, und seine Nummer entsteht hier.
    ihren Antworten als Abschnitt `## Klärungen` darunter (nicht nur die
    Schlüsse). So sehen spätere Sitzungen den ursprünglichen Wunsch, nicht
    nur, wo er gelandet ist.
-7. **Speichern** nach `docs/regeln/commit-regeln.md`. Hat der aktuelle
-   branch nicht den Präfix `<n>-`, gilt dort „Commit ohne Nummer im branch“
-   mit der neuen Nummer, also nur noch die zweite Auswahl (neuer branch oder
-   dieser branch).
+7. **Speichern** nach `docs/regeln/commit-regeln.md`, ohne zu fragen: Der
+   Start legt den branch `<n>-<kurzname>` selbst an und committet dort.
 8. **Hier anhalten.** Der Start legt nur `vorhaben.md` an; `bauplan.md`
    kommt zuletzt, wenn das Unklare geklärt ist. Das Anhalten ist der
    Normalfall; ein Ja auf das Angebot von `vorhaben-starten` hebt es auf.
@@ -307,7 +305,7 @@ Regeln:
   diesem Hinweis: Ein allgemeines „ja, repariere alles“ ist kein Ja für die
   nächsten acht Hinweise. Er committet jeden behandelten Hinweis ohne zu
   fragen, und `/plan-pruefen` committet `plan-pruefung.md` nach jedem
-  Durchlauf, außer der Mensch sagt `ohne-commit`; siehe die Ausnahme in
+  Durchlauf, außer der Mensch sagt `ohne-commit`; siehe „Speichern ohne Rückfrage“ in
   `commit-regeln.md`.
   - **Ausnahme `allein`**: Gibt der Mensch ausdrücklich `allein` mit, ist
     das sein Ja für den ganzen Lauf, und der Skill arbeitet die Hinweise
