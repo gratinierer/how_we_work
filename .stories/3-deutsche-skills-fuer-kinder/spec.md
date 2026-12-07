@@ -297,7 +297,9 @@ Skills, der mit dem Kind spricht:
   stehen nur im Agenten-Teil, nie in einer Nachricht an das Kind.
 - Feste Formeln: `(mein Vorschlag)`, „Welche Nummer nimmst du?“, „Ich
   verstehe das so: …“, „Warum möchtest du es so lassen?“, „**Fertig mit
-  <skill>.** Als Nächstes käme …“ und „Sollen wir gleich weitermachen?“
+  <skill>.** Als Nächstes käme …“, „Sollen wir gleich weitermachen?“ und
+  die OK-Formel „Wenn es so für dich passt, schreib OK. Wenn du etwas
+  ändern möchtest, schreib einfach deine Wünsche auf.“
 
 ### Aufbau jedes Skills
 
@@ -311,7 +313,9 @@ Skills, der mit dem Kind spricht:
 - `nachbohren` fragt einzeln statt in Runden: eine Frage pro Nachricht mit
   Vorschlag, in der Reihenfolge des Entscheidungsbaums.
 - `idee-beschreiben` zeigt seinen Entwurf Teil für Teil, je ein Teil mit
-  einer Frage.
+  der OK-Formel (Probelauf, Aufgabe 17): „Wenn es so für dich passt, schreib
+  OK. Wenn du etwas ändern möchtest, schreib einfach deine Wünsche auf.“
+  Ein „OK“ führt zum nächsten Teil.
 - `in-aufgaben-teilen` entscheidet den Zuschnitt der Aufgaben immer selbst
   (Größe, Reihenfolge, `Wartet auf:`). Anders als `to-tickets` legt es dem
   Kind die Aufteilung nicht zur Abstimmung vor. Es zeigt sie danach in einer
