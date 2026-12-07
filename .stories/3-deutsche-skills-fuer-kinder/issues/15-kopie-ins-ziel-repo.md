@@ -1,5 +1,5 @@
 Label: ready-for-agent
-Blocked by: 13
+Blocked by: 13, 16, 17, 18, 19, 20
 
 # 15: Kopie ins Ziel-Repo
 

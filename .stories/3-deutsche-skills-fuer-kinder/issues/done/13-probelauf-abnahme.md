@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 07, 12
 
 # 13: Probelauf als Abnahme
@@ -22,3 +21,10 @@ stehen in dieser Story unter `artifacts/`.
       Aufgabe in dieser Story aufgeschrieben.
 - [ ] Die Notizen enthalten nichts, was die Person oder den Rechner
       erkennen lässt (SECURITY_RULES rules 3, 5).
+
+## Ergebnis
+
+Der User hat die Kette in einem frischen Repo mit der Idee „Taschenrechner“
+bis zum Abschluss durchlaufen, ohne GitHub. Sein Urteil: im Ganzen gut, mit
+neun Punkten in `../artifacts/13-probelauf/notizen.md`. Daraus wurden die
+Aufgaben 16 bis 20.
