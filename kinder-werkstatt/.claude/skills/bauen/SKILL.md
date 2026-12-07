@@ -68,6 +68,13 @@ solange `../code-pruefen/MINIMAL-CHANGE.md` da ist (vom Ordner dieses Skills
 aus); `SICHERHEITS_REGELN.md` hält trotzdem an. Merk dir die Warnungen für
 den Abschlussbericht (K1b dort).
 
+K1 endet mit dem Angebot „Oder sag mir, dass ich das Datum eintragen soll.“
+Sagt das Kind das, mach es wie in „Das Datum auf das Wort des Menschen“ in
+`../plan-pruefen/rules-axis.md`, aber speichere die Datei noch nicht:
+Schritt 2 speichert sie mit den anderen Dokumenten auf dem branch des
+Vorhabens. Sag es in einer Nachricht ohne Frage (K1c). Hält danach nichts
+mehr an, fang den Lauf mit demselben Argument wieder bei Schritt 0 an.
+
 Dann führ `scripts/pruefen` einmal als **Grundlage** aus, wie in Schritt 3b
 von `code-pruefen` (Ausgabe aufgefangen). Ist er rot, frag, ob erst
 repariert oder trotzdem gebaut wird (K2). Bei „erst reparieren“ hör auf.
@@ -360,6 +367,16 @@ Ich kann heute nicht bauen. Mir fehlt etwas:
 
 Lies die Datei bitte durch, verbessere sie, wenn nötig, und trag oben das heutige Datum ein.
 Dann schreib noch einmal: /bauen 4
+Oder sag mir, dass ich das Datum eintragen soll.
+```
+
+### K1c: Ich habe das Datum eingetragen (keine Frage)
+
+Das Kind schreibt: „trag du das Datum ein“
+
+```text
+Ich habe in SICHERHEITS_REGELN.md oben das Datum von heute eingetragen.
+Jetzt baue ich.
 ```
 
 ### K1b: Eine Regel-Datei ist bald zu alt (keine Frage)

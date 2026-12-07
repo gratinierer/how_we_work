@@ -137,7 +137,8 @@ Regel-Datei“ in [rules-axis.md](../plan-pruefen/rules-axis.md) von
 das Alter mit der 40-Tage-Regel. Setz dabei in den Befehlen dort den Namen
 der Datei ein, die du gerade prüfst. Nur der Mensch setzt die Kopfzeile;
 **dieser Skill ändert weder `Zuletzt geprueft:` noch eine der beiden
-Dateien.**
+Dateien**, außer der Mensch sagt dir, dass du das Datum eintragen sollst
+(unten).
 
 Anders als bei `plan-pruefen` **hält dieser Skill an**:
 
@@ -158,7 +159,14 @@ mit dem Alter. `SICHERHEITS_REGELN.md` hält immer an.
 Prüf beide Dateien, dann melde jeden Halt zusammen in einer Nachricht
 (K2): welche Datei, was fehlt, und dass das Kind sie lesen, wenn nötig
 verbessern und das heutige Datum eintragen soll, bevor es den Befehl noch
-einmal startet. Eine Warnung kommt als eigene Nachricht ohne Frage (K2b).
+einmal startet. Sie endet mit dem Angebot „Oder sag mir, dass ich das Datum
+eintragen soll.“ Eine Warnung kommt als eigene Nachricht ohne Frage (K2b).
+
+Sagt das Kind nach K2, dass du das Datum eintragen sollst, mach es wie in
+„Das Datum auf das Wort des Menschen“ in
+[rules-axis.md](../plan-pruefen/rules-axis.md) (K2c). Hält danach nichts
+mehr an, fang den Lauf mit denselben Argumenten wieder bei Schritt 3a an;
+das Kind muss den Befehl nicht noch einmal schreiben.
 
 Ein Halt hier macht keinen Commit und schreibt nichts. Merk dir jede
 Warnung: Schritt 6 und der Abschluss wiederholen sie.
@@ -640,6 +648,16 @@ Ich kann heute nicht prüfen. Meinen Prüfern fehlt etwas:
 
 Lies die Datei bitte durch, verbessere sie, wenn nötig, und trag oben das heutige Datum ein.
 Dann schreib noch einmal: /code-pruefen main
+Oder sag mir, dass ich das Datum eintragen soll.
+```
+
+### K2c: Ich habe das Datum eingetragen (keine Frage)
+
+Das Kind schreibt: „trag du das Datum ein“
+
+```text
+Ich habe in SICHERHEITS_REGELN.md oben das Datum von heute eingetragen und gespeichert.
+Jetzt prüfe ich.
 ```
 
 ### K2b: Eine Regel-Datei ist bald zu alt (keine Frage)

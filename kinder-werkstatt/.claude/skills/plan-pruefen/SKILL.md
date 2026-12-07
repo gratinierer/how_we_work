@@ -149,7 +149,10 @@ der Art `pruefung` (mindestens 10 Zeichen; eine Zeile der Art `durchgang`
 zählt nie).
 
 **Regel-Datei.** Mach jetzt die Prüfung der Regel-Datei aus
-[rules-axis.md](rules-axis.md). Sie warnt und hält nie an (K4).
+[rules-axis.md](rules-axis.md). Sie warnt und hält nie an (K4). Sagt das
+Kind darauf, dass du das Datum eintragen sollst, mach es wie in
+„Das Datum auf das Wort des Menschen“ dort (K4b); der Durchlauf, der schon
+lief, bleibt, wie er ist.
 
 **Ganzer Durchlauf statt teilweise**, mit dem Grund in den `Notizen` der
 Journal-Zeile, wenn:
@@ -682,6 +685,16 @@ Ohne sie prüfe ich lieber nicht. Ich habe nichts aufgeschrieben.
 Die Sicherheits-Regeln wurden seit 45 Tagen nicht mehr angeschaut.
 Darum prüfe ich diesmal nicht, ob der Plan sie einhält.
 Lies bitte SICHERHEITS_REGELN.md durch und trag das heutige Datum oben ein.
+Oder sag mir, dass ich das Datum eintragen soll.
+```
+
+### K4b: Ich habe das Datum eingetragen (keine Frage)
+
+Das Kind schreibt: „trag du das Datum ein“
+
+```text
+Ich habe in SICHERHEITS_REGELN.md oben das Datum von heute eingetragen und gespeichert.
+Beim nächsten Prüfen achte ich wieder auf deine Sicherheits-Regeln.
 ```
 
 ### K5: Rückblick (keine Frage)
