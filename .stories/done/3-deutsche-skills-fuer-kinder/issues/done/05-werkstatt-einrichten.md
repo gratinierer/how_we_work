@@ -5,7 +5,7 @@ Blocked by: 04
 ## What to build
 
 Ein Kind tippt in einem leeren Ordner `/werkstatt-einrichten`. Der Agent
-fragt nur nach seinem Namen und schlägt „Petterson“ vor. Alles andere
+fragt nur nach seinem Namen und schlägt „Pettersson“ vor. Alles andere
 entscheidet er selbst. Danach sagt er in einer Nachricht ohne Frage, was er
 angelegt hat. Das ist `setup-project` auf Deutsch, ohne GitHub (Bauplan:
 „Identität des Haupt-Agenten“, „Sprachregeln“, „`werkstatt-einrichten`
@@ -14,7 +14,7 @@ entscheidet selbst“).
 ## Acceptance criteria
 
 - [ ] Im leeren Ordner ist der Name die einzige Frage. Wer keinen eigenen
-      Namen schreibt, bekommt „Petterson“.
+      Namen schreibt, bekommt „Pettersson“.
 - [ ] Ohne Repo legt der Skill ohne Nachfrage `git init -b main` an.
 - [ ] Er legt diese Dateien an:
   - `.gitignore` mit Basisblock und den mitgelieferten Blöcken der

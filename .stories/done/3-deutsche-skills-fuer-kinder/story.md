@@ -46,7 +46,7 @@ Data: none. Security: none. Es entstehen nur Markdown-Dateien in
 - Verweise auf nicht mitgenommene Skills werden gestrichen; `setup-project`
   legt nur an, was die mitgenommenen Skills brauchen.
 - Der Haupt-Agent bekommt eine Identität: `werkstatt-einrichten` lässt das
-  Kind ihm am Anfang einen Namen geben (Vorschlag: Petterson). Er spricht
+  Kind ihm am Anfang einen Namen geben (Vorschlag: Pettersson). Er spricht
   immer von sich als „ich“.
 - `werkstatt-einrichten` schreibt den Namen und die Sprachregel (einfache,
   möglichst abstraktionsfreie Sprache, „du“, ein Punkt pro Nachricht) in die
@@ -129,7 +129,7 @@ Kette plus Einrichtung.
 ### Nach de-risk (2026-12-06)
 
 - **Identität des Haupt-Agenten** (Idee des Users): Die Kinder dürfen dem
-  Haupt-Agenten am Anfang einen Namen geben, Vorschlag „Petterson“. Er
+  Haupt-Agenten am Anfang einen Namen geben, Vorschlag „Pettersson“. Er
   spricht immer von „ich“. Immer auf einfache, möglichst abstraktionsfreie
   Sprache achten, „das muss ins setup rein“. → Aufgenommen in In. Wo genau
   `werkstatt-einrichten` Namen und Sprachregel ablegt (die Regeldatei, die

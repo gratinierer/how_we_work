@@ -3,7 +3,7 @@
 
 ## What to build
 
-Im Probelauf hat Petterson mehrmals gefragt, ob er einen branch anlegen oder
+Im Probelauf hat Pettersson mehrmals gefragt, ob er einen branch anlegen oder
 einen commit machen soll (Notizen Punkt 4 und 7, siehe
 `artifacts/13-probelauf/notizen.md`). Das Kind soll diese Fragen nie mehr
 sehen. Jeder Skill legt den branch eines Vorhabens selbst an und speichert

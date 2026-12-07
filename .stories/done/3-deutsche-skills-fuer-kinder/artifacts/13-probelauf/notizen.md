@@ -1,5 +1,5 @@
 1:
-Mein Vorschlag: Petterson.
+Mein Vorschlag: Pettersson.
 Wenn er dir gefällt, schreib einfach „ja“.
 Wie soll ich heißen?
 

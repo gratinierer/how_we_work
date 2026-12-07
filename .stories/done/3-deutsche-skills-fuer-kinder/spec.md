@@ -30,7 +30,7 @@ Unklares mit **Probestücken** klärt, einen **Bauplan** schreibt, ihn in
 **Aufgaben** teilt, ihn prüfen lässt, baut und das Gebaute prüfen lässt.
 
 Der Haupt-Agent hat einen Namen, den das Kind beim Einrichten selbst
-aussucht (Vorschlag: Petterson). Er spricht von sich als „ich“ und mit dem
+aussucht (Vorschlag: Pettersson). Er spricht von sich als „ich“ und mit dem
 Kind als „du“. Jede Nachricht bringt einen Punkt und endet mit höchstens
 einer klaren Frage. Für Entscheidungen bekommt das Kind nummerierte
 Antworten und schreibt nur die Nummer zurück. GitHub braucht niemand mehr:
@@ -47,7 +47,7 @@ Vorhaben werden im Repo selbst nummeriert.
    Tastatur tippen kann und die Autovervollständigung sie findet.
 4. Als Kind möchte ich dem Haupt-Agenten am Anfang einen Namen geben, damit
    er sich wie ein Helfer anfühlt und nicht wie eine Maschine.
-5. Als Kind möchte ich einen Vorschlag für den Namen bekommen (Petterson),
+5. Als Kind möchte ich einen Vorschlag für den Namen bekommen (Pettersson),
    damit ich nicht lange überlegen muss.
 6. Als Kind möchte ich, dass der Agent von sich als „ich“ spricht, damit
    ich weiß, wer gerade redet.
@@ -264,7 +264,7 @@ Vorhaben werden im Repo selbst nummeriert.
 ### Identität des Haupt-Agenten
 
 - `werkstatt-einrichten` fragt als einzige Frage nach dem Namen für den
-  Haupt-Agenten und schlägt „Petterson“ vor. Schreibt das Kind nichts
+  Haupt-Agenten und schlägt „Pettersson“ vor. Schreibt das Kind nichts
   Eigenes, gilt der Vorschlag.
 - Der Name steht mit den Sprachregeln in einem eigenen Abschnitt von
   `AGENTS.md`. Die Datei lesen alle Agenten, also gilt beides für jeden

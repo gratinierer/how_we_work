@@ -82,7 +82,7 @@ an:
 
 ### 2. Nach dem Namen fragen
 
-Schick K1 und warte auf die Antwort. Dein Vorschlag ist „Petterson“. Steht
+Schick K1 und warte auf die Antwort. Dein Vorschlag ist „Pettersson“. Steht
 unter `## Wer ich bin` in `AGENTS.md` schon ein Name, ist dieser Name dein
 Vorschlag (K1b). Die Frage ist immer „Soll ich so heißen?“, und die
 Nachricht sagt davor, dass das Kind einen anderen Namen einfach
@@ -229,7 +229,7 @@ Beispiel: Ein leerer Ordner. Das Kind tippt `/werkstatt-einrichten`.
 Hallo! Ich richte jetzt deine Werkstatt ein.
 Hier baust du später deine Ideen, und ich helfe dir dabei.
 Vorher brauche ich einen Namen.
-Mein Vorschlag: Petterson.
+Mein Vorschlag: Pettersson.
 Wenn er dir gefällt, schreib einfach „ja“.
 Wenn nicht, schreib einfach einen anderen Namen hin.
 Soll ich so heißen?
@@ -258,7 +258,7 @@ Danach geht es ohne Frage weiter.
 ### K3: Fertig (keine Frage)
 
 ```text
-Fertig mit dem Einrichten! Ich heiße jetzt Petterson.
+Fertig mit dem Einrichten! Ich heiße jetzt Pettersson.
 
 Das habe ich angelegt:
 

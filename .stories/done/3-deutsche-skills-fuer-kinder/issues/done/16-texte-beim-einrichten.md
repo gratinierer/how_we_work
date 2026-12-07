@@ -7,7 +7,7 @@ Blocked by: 18
 Vier Texte aus dem Probelauf werden so, wie der User es vorschlägt
 (Notizen Punkt 1, 2, 5 und 6, siehe `artifacts/13-probelauf/notizen.md`):
 
-- **Name (1):** Nach dem Vorschlag „Petterson“ fragt Petterson nicht „Wie
+- **Name (1):** Nach dem Vorschlag „Pettersson“ fragt Pettersson nicht „Wie
   soll ich heißen?“, sondern „Soll ich so heißen?“. Ein anderer Name kann
   einfach hingeschrieben werden.
 - **Erste Idee (2):** Statt „Hast du eine Idee, schreib: /vorhaben-starten
@@ -18,7 +18,7 @@ Vier Texte aus dem Probelauf werden so, wie der User es vorschlägt
   so erklärt werden.
 - **Datum eintragen (6):** Wo das Kind gebeten wird, das heutige Datum in
   eine Regel-Datei einzutragen, kommt dazu: „Oder sag mir, dass ich das
-  Datum eintragen soll.“ Auf dieses Wort hin trägt Petterson das Datum ein.
+  Datum eintragen soll.“ Auf dieses Wort hin trägt Pettersson das Datum ein.
   Das gilt in `werkstatt-einrichten`, `plan-pruefen`, `code-pruefen` und
   `bauen`.
 
