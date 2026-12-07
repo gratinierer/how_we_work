@@ -232,6 +232,9 @@ Vorhaben werden im Repo selbst nummeriert.
   `AGENTS.md` (bleibt so, weil die Werkzeuge diesen Namen suchen),
   `docs/regeln/vorhaben-ablage.md`, `docs/regeln/commit-regeln.md`,
   `CODE_REGELN.md`, `SICHERHEITS_REGELN.md` und `scripts/pruefen`.
+  Dazu kommt später der Ordner `docs/entscheidungen/` für die Merkzettel
+  aus `plan-pruefen` (Aufgabe 20); er wird erst beim ersten Merkzettel
+  angelegt.
   `github.md`, `triage-labels.md` und `domain.md` entfallen.
 - Die festen Begriffe, Kopfzeilen, Status-Werte, Ausgänge der Hinweise und
   festen Formeln gelten wie in `namensliste.md`. Zwei Abweichungen:
@@ -361,7 +364,12 @@ Skills, der mit dem Kind spricht:
   `codebase-design`, `github-pr-review`, die `grill-*`-Varianten und
   `improve-codebase-architecture` fallen ersatzlos weg.
 - Damit fallen auch weg: der Aufruf durch einen anderen Skill, der nur
-  `Next:` druckt, `by=auto`-Urteile und alles über ADRs und Glossar.
+  `Next:` druckt, `by=auto`-Urteile und alles über das Glossar.
+- ADRs fallen nicht ganz weg (Probelauf, Aufgabe 20): `plan-pruefen`
+  schreibt wichtige Entscheidungen als Merkzettel nach
+  `docs/entscheidungen/NNNN-<kurzname>.md`. `domain-modeling` bleibt
+  gestrichen; die drei Bedingungen und das Format stehen in `plan-pruefen`
+  selbst.
 - Die `auto`-Varianten von `plan-pruefen`, `code-pruefen` und den beiden
   `*-hinweise-klaeren`-Skills bleiben. Sie heißen `allein`, zum Beispiel
   `/plan-pruefen allein`.
