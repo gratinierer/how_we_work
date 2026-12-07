@@ -26,5 +26,6 @@ Vier Texte aus dem Probelauf werden so, wie der User es vorschlägt
 ## Acceptance criteria
 
 - [ ] Die vier Texte stehen in allen Skills so wie oben.
-- [ ] Jede dieser Nachrichten hat weiter genau eine Frage.
+- [ ] Die Namens-Nachricht hat genau eine Frage („Soll ich so heißen?“).
+      Die Nachrichten zur ersten Idee und zum Datum bleiben ohne Frage.
 - [ ] `kinder-werkstatt/scripts/pruefen` ist grün.
