@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 18
 
 # 19: Nach dem Bauen sagen, wie man das Ergebnis benutzt

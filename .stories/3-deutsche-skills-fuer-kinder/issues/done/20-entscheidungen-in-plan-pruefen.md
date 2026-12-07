@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 18
 
 # 20: Wichtige Entscheidungen in plan-pruefen festhalten

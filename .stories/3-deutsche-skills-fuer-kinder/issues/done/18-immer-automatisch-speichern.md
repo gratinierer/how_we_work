@@ -1,4 +1,3 @@
-Label: ready-for-agent
 
 # 18: Immer automatisch branch anlegen und speichern
 

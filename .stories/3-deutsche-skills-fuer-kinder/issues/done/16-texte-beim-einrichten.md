@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 18
 
 # 16: Einfachere Texte beim Einrichten

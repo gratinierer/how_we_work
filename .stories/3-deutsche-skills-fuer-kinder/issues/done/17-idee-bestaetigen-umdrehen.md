@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 18
 
 # 17: Idee bestätigen statt „Was möchtest du ändern?“
