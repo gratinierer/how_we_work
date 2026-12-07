@@ -79,6 +79,9 @@ function verweis(name) {
       zeile = $0; fragen += gsub(/\?/, "", zeile)
       if (index($0, "?") && klein ~ /(^|[^a-z])oder([^a-z]|$)/)
         fehler("Kind-Nachricht hat eine Frage mit „oder“")
+      # Nach branch oder Speichern wird nie gefragt (Aufgabe 18).
+      if (index($0, "?") && klein ~ /speicher|branch|commit/)
+        fehler("Kind-Nachricht fragt nach branch oder Speichern")
     }
     next
   }

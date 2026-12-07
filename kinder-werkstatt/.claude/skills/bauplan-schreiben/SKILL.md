@@ -175,9 +175,11 @@ den Antworten der Aufgaben, mit der Nummer ihrer Aufgabe.
 
 ### Speichern
 
-Dieser Skill committet nicht selbst: Er steht nicht in der Ausnahme
-„Skills, die selbst committen“ in `docs/regeln/commit-regeln.md`. Bittet das
-Kind ausdrücklich ums Speichern, gilt der Rest dieser Datei. Push nie.
+Speichere `bauplan.md` ohne zu fragen nach „Speichern ohne Rückfrage“ in
+`docs/regeln/commit-regeln.md`, auf dem branch des Vorhabens: nur diese
+Datei, mit Namen, Betreff `Bauplan von Vorhaben <n> schreiben (#<n>)`, im
+letzten Absatz `Assisted-by: AI`. K3 sagt dem Kind, dass er gespeichert
+ist. Push nie.
 
 ### Ende
 
@@ -250,6 +252,7 @@ Der Bauplan ist fertig.
 Darin steht, was gebaut wird und wie wir es prüfen.
 Auch die Zinsen aus dem Probestück stehen jetzt drin.
 
+Ich habe ihn gespeichert. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 Du findest ihn hier: `.vorhaben/4-taschengeld-rechner/bauplan.md`
 ```
 

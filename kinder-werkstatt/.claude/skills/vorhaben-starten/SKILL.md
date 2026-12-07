@@ -104,13 +104,12 @@ Die Nummern sind die Schritte aus „Start aus einer Idee“.
    die Korrekturen und die Fragen aus dem Nachbohren mit ihren Antworten
    als `## Klärungen` darunter. Die Idee ist schon in der Sitzung
    beschrieben: Es gibt keine zweite Runde Korrektur und Nachbohren.
-7. **Speichern** nach `docs/regeln/commit-regeln.md`: die neuen Dateien
-   einzeln mit Namen stagen, Betreff mit ` (#<n>)` am Ende, im letzten
-   Absatz `Assisted-by: AI`. Hat der aktuelle branch nicht den Präfix
-   `<n>-`, gilt dort „Commit ohne Nummer im branch“ mit der neuen Nummer.
-   Die erste Auswahl (welches Vorhaben) fällt weg, also bleibt nur die
-   zweite: neuer branch `<n>-<kurzname>` mit `git switch -c` (mein
-   Vorschlag) oder dieser branch (K5). Entscheide das nie selbst. Push nie.
+7. **Speichern** nach `docs/regeln/commit-regeln.md`, ohne zu fragen.
+   Leg zuerst den branch des Vorhabens selbst an:
+   `git switch -c <n>-<kurzname>`. Dann die neuen Dateien einzeln mit
+   Namen stagen, Betreff mit ` (#<n>)` am Ende, im letzten Absatz
+   `Assisted-by: AI`. Sag dem Kind in K5 (keine Frage), dass es gespeichert
+   ist. Push nie.
 8. **Hier anhalten.** Der Start legt nur `vorhaben.md` und
    `plan-pruefung.md` an; `bauplan.md` kommt zuletzt, wenn das Unklare
    geklärt ist. Schreib hier **nicht** die Aufgaben zu allem Unklaren auf
@@ -213,17 +212,11 @@ Ich verstehe das so: Dein Vorhaben heißt 4-spar-rechner.
 
 Danach geht es ohne Frage weiter.
 
-### K5: Wo speichere ich?
+### K5: Gespeichert (keine Frage)
 
 ```text
-Ich speichere dein Vorhaben jetzt als commit.
-Ein commit ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
-Dafür kann ich einen eigenen branch anlegen. Das ist wie ein zweiter Spielstand: Du probierst etwas aus, und der erste bleibt heil.
-
-1. Neuer branch 4-taschengeld-rechner (mein Vorschlag: Dann bleibt dein Hauptstand sauber.)
-2. Hier auf diesem branch speichern
-
-Welche Nummer nimmst du?
+Ich habe dein Vorhaben gespeichert. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
+Es liegt auf einem eigenen branch 4-taschengeld-rechner. Ein branch ist wie ein zweiter Spielstand: Du probierst etwas aus, und der erste bleibt heil.
 ```
 
 ### K6: Fertig, und es ist noch etwas unklar

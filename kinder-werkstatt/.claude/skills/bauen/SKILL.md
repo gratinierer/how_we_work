@@ -98,25 +98,25 @@ später brauchen, und frag danach nichts davon noch einmal:
 - das **Modell der Prüfer**: eins, das weder du bist noch die Bau-Helfer
   sind. Gibt es keins, sag es (K5) und hör auf;
 - **ungespeicherte Dokumente des Vorhabens** (`vorhaben.md`, `bauplan.md`,
-  `aufgaben/**`, `code-pruefung.md`): biete einen Commit an (K6), Betreff
-  `Dokumente von Vorhaben <n> vor dem Bauen speichern (#<n>)`. Sagt das Kind
-  nein, fang nicht an;
+  `aufgaben/**`, `code-pruefung.md`) und ungespeicherte Änderungen an
+  `CODE_REGELN.md` und `SICHERHEITS_REGELN.md`: Die Bau-Helfer sehen nur
+  Gespeichertes. Speichere sie ohne zu fragen, nach Schritt 3 auf dem
+  branch des Vorhabens, jede Datei mit Namen, Betreff
+  `Dokumente von Vorhaben <n> vor dem Bauen speichern (#<n>)`, und sag es
+  dem Kind (K6, keine Frage);
 - die **Grundlage**: das Ergebnis von `scripts/pruefen` aus Schritt 0, mit
   der Antwort des Kindes bei einem roten. Gib es `code-pruefen` mit, dazu
   das Vorhaben, seine Aufgaben und die Endung `(#<n>)` der Commits.
 
 #### 3. Der branch
 
-Leg keinen branch an. Bau auf dem aktuellen branch, wenn er der branch des
-Vorhabens ist (er hat den Präfix `<n>-` des Vorhabens, also
-`<n>-<kurzname>`) oder das Kind entschieden hat, dass das Vorhaben auf
-diesem branch gebaut wird (siehe „Welche Nummer ein Commit trägt“ in
-`docs/regeln/commit-regeln.md`). Sonst halt an und frag (K4): Nummer 1
-wechselt auf den branch `<n>-<kurzname>` (gibt es ihn noch nicht, legt
-`git switch -c <n>-<kurzname>` ihn an, wie die zweite Auswahl in „Commit
-ohne Nummer im branch“; das ist dann die Entscheidung des Kindes), Nummer 2
-baut auf dem aktuellen branch, und die Commits tragen trotzdem `(#<n>)`.
-Ohne Antwort fängst du nicht an. Jeder
+Bau auf dem branch des Vorhabens, `<n>-<kurzname>`. Stehst du auf einem
+anderen branch, etwa auf `main`, wechselst du selbst dorthin und legst ihn
+an, wenn er fehlt, wie „Der feste Weg“ in `docs/regeln/commit-regeln.md` es
+sagt; du fragst nicht. Hat das Kind von sich aus gesagt, dass das Vorhaben
+auf diesem branch gebaut wird, bleibst du (siehe „Welche Nummer ein Commit
+trägt“ dort), und die Commits tragen trotzdem `(#<n>)`. Klappt der Wechsel
+nicht, halt an und sag dem Kind ohne Frage, was im Weg ist (K4). Jeder
 Bau-Helfer arbeitet in seinem eigenen Worktree auf einem branch, der vom
 Sammel-branch abzweigt, und ein **Zusammenführ-Helfer** führt ihn zurück.
 
@@ -174,7 +174,7 @@ abzweigt; Pfad und Name stehen in „Worktrees“ in
 `docs/regeln/vorhaben-ablage.md` (`../<repo>-bau-<n>-<NN>` auf
 `bau/<n>-<NN>-<kurzname>`). Die Commits auf diesen branches und die des
 Zusammenführ-Helfers sind die eigenen Commits dieses Skills; ihn zu starten
-ist die Bitte darum (siehe die Ausnahme in `docs/regeln/commit-regeln.md`),
+ist die Bitte darum (siehe „Speichern ohne Rückfrage“ in `docs/regeln/commit-regeln.md`),
 nicht ums Pushen. Jeder Bau-Helfer:
 
 - prüft, bevor er anfängt, dass sein Worktree auf dem Sammel-branch steht,
@@ -407,16 +407,12 @@ Mein Vorschlag: Ihn noch einmal prüfen mit /plan-pruefen 4.
 Soll ich trotzdem jetzt bauen?
 ```
 
-### K4: Wir sind auf einem anderen branch
+### K4: Ich komme nicht auf den Spielstand des Vorhabens (keine Frage)
 
 ```text
-Ein branch ist wie ein zweiter Spielstand. Du probierst etwas aus, und der erste bleibt heil.
-Gerade sind wir nicht auf dem Spielstand von Vorhaben 4.
-
-1. Auf den branch 4-taschengeld-rechner wechseln und dort bauen (mein Vorschlag)
-2. Hier auf diesem branch bauen
-
-Welche Nummer nimmst du?
+Ich wollte auf den Spielstand von Vorhaben 4 wechseln. Ein branch ist wie ein zweiter Spielstand.
+Das geht gerade nicht: In diesem Spielstand gibt es Änderungen, die noch nicht gespeichert sind.
+Darum baue ich heute nicht.
 ```
 
 ### K5: Es gibt keinen zweiten Prüfer (keine Frage)
@@ -426,13 +422,11 @@ Ich finde kein anderes Modell, das meinen Code prüfen kann.
 Selbst prüfen will ich ihn nicht, darum baue ich heute nicht.
 ```
 
-### K6: Das Vorhaben ist nicht gespeichert
+### K6: Ich habe das Vorhaben gespeichert (keine Frage)
 
 ```text
-Im Vorhaben „Taschengeld-Rechner“ gibt es Änderungen, die noch nicht gespeichert sind.
-Ein commit ist wie ein Speicherpunkt im Spiel. Du kannst immer dorthin zurück.
-Ich baue erst, wenn alles gespeichert ist.
-Soll ich die Änderungen jetzt speichern?
+Im Vorhaben „Taschengeld-Rechner“ gab es Änderungen, die noch nicht gespeichert waren.
+Ich habe sie gespeichert, damit meine Helfer sie beim Bauen sehen. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 ```
 
 ### K7: Ich fange an (keine Frage)

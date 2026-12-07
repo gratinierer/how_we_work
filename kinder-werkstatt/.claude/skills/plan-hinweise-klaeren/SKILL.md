@@ -189,19 +189,18 @@ Die Sperre:
 
 Committe nach jedem behandelten Hinweis, ohne zu fragen, in beiden Arten,
 außer `ohne-commit` wurde mitgegeben. Diesen Skill zu starten, ist die
-ausdrückliche Bitte darum (siehe die Ausnahme in
+ausdrückliche Bitte darum (siehe „Speichern ohne Rückfrage“ in
 `docs/regeln/commit-regeln.md`).
 
 - **Vor dem ersten Hinweis** prüfst du einmal:
-  - den branch, nach `docs/regeln/commit-regeln.md`. Hat er keinen Präfix
-    `<n>-`, oder gehört das Vorhaben nicht zu diesem branch und das Kind hat
-    nicht entschieden, dass seine Commits hierher gehören, frag dann, mit
-    der Auswahl aus den Commit-Regeln, nicht mitten im Durchgehen;
+  - den branch: Steht der Lauf nicht auf dem branch des Vorhabens, wechselt
+    er selbst dorthin und legt ihn an, wenn er fehlt, nach „Der feste Weg“
+    in `docs/regeln/commit-regeln.md`. Du fragst nicht danach;
   - die Dokumente des Vorhabens (`vorhaben.md`, `bauplan.md`, `aufgaben/**`,
-    `plan-pruefung.md`). Hat eins ungespeicherte Änderungen, biete an, sie
-    zuerst zu speichern (K1), als
-    `Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`. Sagt das
-    Kind nein, mach weiter wie mit `ohne-commit`.
+    `plan-pruefung.md`). Hat eins ungespeicherte Änderungen, speichere sie
+    zuerst ohne zu fragen, jede Datei mit Namen, als
+    `Dokumente von Vorhaben <n> vor der Prüfung speichern (#<n>)`, und sag
+    es dem Kind (K1, keine Frage).
 - **Ein Commit pro behandeltem Hinweis.** Jeder Ausgang schreibt einen
   Kommentar mit Datum, also bekommt jeder behandelte Hinweis einen Commit,
   auch einer, der nur `plan-pruefung.md` ändert (aufgeschrieben, so
@@ -372,12 +371,11 @@ Darum gibt es noch keine Hinweise zum Klären.
 Zuerst kommt die Prüfung: /plan-pruefen 4
 ```
 
-### K1: Erst speichern
+### K1: Erst gespeichert (keine Frage)
 
 ```text
-Im Vorhaben „Taschengeld-Rechner“ gibt es Änderungen, die noch nicht gespeichert sind.
-Ich mache dafür einen commit. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
-Soll ich die Änderungen zuerst speichern?
+Im Vorhaben „Taschengeld-Rechner“ gab es Änderungen, die noch nicht gespeichert waren.
+Ich habe sie zuerst gespeichert. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 ```
 
 ### K2: Der erste Hinweis (mit Bild)

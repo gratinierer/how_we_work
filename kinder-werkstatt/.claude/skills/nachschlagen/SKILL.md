@@ -39,8 +39,10 @@ Sein Auftrag:
    - Sonst such die Stelle, an der das Repo solche Notizen hat. Gibt es
      keine, leg die Datei an eine sinnvolle Stelle und sag, wo.
 
-   Die Datei ist Text und wird nach `docs/regeln/commit-regeln.md`
-   gespeichert, wenn der Mensch oder der aufrufende Skill den Commit will.
+   Die Datei ist Text. Hat dich ein anderer Skill gestartet, speichert er
+   sie mit seinen Commits. Sonst speicherst du sie selbst ohne zu fragen,
+   nach „Speichern ohne Rückfrage“ in `docs/regeln/commit-regeln.md`, außer
+   das Kind hat `ohne-commit` mitgegeben.
 
 Der Helfer-Agent spricht nie selbst mit dem Kind. Was er findet, erzählst
 du als „meine Helfer“.

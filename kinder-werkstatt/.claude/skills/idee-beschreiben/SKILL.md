@@ -186,7 +186,7 @@ Committe die Dateien, die du geschrieben hast, nach
 `docs/regeln/commit-regeln.md`: Der Betreff endet mit `(#<n>)`, du stagst nur
 diese Pfade einzeln mit Namen, und der letzte Absatz trägt den Trailer
 `Assisted-by: AI`. Einen Skill zu starten, der selbst committet, ist die
-Bitte um diesen Commit (siehe die Ausnahme dort). Push nie.
+Bitte um diesen Commit (siehe „Speichern ohne Rückfrage“ dort). Push nie.
 
 ### Ende
 

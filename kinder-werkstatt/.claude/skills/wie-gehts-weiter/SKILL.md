@@ -21,7 +21,7 @@ Du liest die Dateien eines Vorhabens und seine Git-Geschichte, nennst den
 Schritt, an dem es steht, und genau einen nächsten Schritt, und bietest ihn
 an. Bis zum Angebot liest dieser Skill nur: Er schreibt keine Datei, macht
 keinen Commit und startet keinen anderen Skill. Nach einem Ja tut er nur,
-was „Nach einem Ja“ aufzählt.
+was „Nach einem Ja“ aufzählt, und speichert, was er dabei ändert.
 
 Regeln zur Ablage stehen in `docs/regeln/vorhaben-ablage.md`, die Form der
 Commits einer Aufgabe in `docs/regeln/commit-regeln.md`, Abschnitt
@@ -197,8 +197,7 @@ als Auskunft da.
 - **handlung**, und nur das:
   - Zeile 3: Führ Schritt 5 „Die Aufgaben zu allem Unklaren“ des Skills
     `idee-beschreiben` aus, nur für die Punkte ohne Aufgabe (mit
-    `landkarte.md`, wenn sie noch fehlt). Committe nicht: Dieser Skill steht
-    nicht in der Ausnahme der Commit-Regeln. Ende mit K8: „**Die Aufgaben zu
+    `landkarte.md`, wenn sie noch fehlt), mit seinem Commit. Ende mit K8: „**Die Aufgaben zu
     allem Unklaren sind angelegt.** Als Nächstes käme: /unklares-klaeren
     <n>“ und „Sollen wir gleich weitermachen?“. Ein Ja startet ihn.
   - Zeile 12: Führ zuerst `scripts/pruefen` aus, wenn das Repo eins hat
@@ -214,10 +213,12 @@ als Auskunft da.
     `git mv .vorhaben/<vorhaben> .vorhaben/fertig/<vorhaben>`, und sonst
     nichts. Es gibt keinen Dienst im Netz, bei dem etwas geschlossen wird.
 
-  Nach Zeile 12 und 15 sagst du in einer Nachricht ohne Frage, was du
-  verschoben hast, und dass es noch keinen Speicherpunkt dafür gibt (K10).
-  Committe nur, wenn das Kind darum bittet, nach
-  `docs/regeln/commit-regeln.md`.
+  Nach Zeile 12 und 15 speicherst du, was du verschoben hast, ohne zu
+  fragen, nach „Speichern ohne Rückfrage“ in `docs/regeln/commit-regeln.md`
+  (vor der Handlung auf dem branch des Vorhabens, nach „Der feste Weg“
+  dort), mit dem Betreff `Aufgabe <NN> von Vorhaben <n> abschließen (#<n>)`
+  oder `Vorhaben <n> abschließen (#<n>)`. Dann sagst du in einer Nachricht
+  ohne Frage, was du verschoben und gespeichert hast (K10).
 
 ---
 
@@ -332,5 +333,5 @@ Darum schließe ich Aufgabe 02 noch nicht ab.
 
 ```text
 Ich habe Aufgabe 02 in den Ordner fertig gelegt.
-Einen Speicherpunkt dafür gibt es noch nicht. Sag es mir, wenn ich einen machen soll.
+Ich habe das gespeichert. Das ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 ```
