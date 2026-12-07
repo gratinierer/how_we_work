@@ -20,6 +20,8 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-07T12:30 | code-review | 16, 17, 18, 19, 20 @ 1a2cd40..cdbcaa3 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5) | 10 new: 4 standards, 6 spec, 0 security (9 advisory) | auto round 1, caller inputs from implement-story, filter `(#3)$`; reviewers on another model of the author's family |
 | 2026-12-07T12:30 | check | @ cdbcaa3 | scripts/check | — | green (baseline of this run at d076d29, every implementer re-ran it green) |
 | 2026-12-07T12:45 | walkthrough | C7 | claude-opus-5-5 (auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass |
+| 2026-12-07T12:55 | code-review | 19 @ 9ad228a..a148d62 | claude-sonnet-5-5 (dispatched; fix by claude-opus-5-5, orchestrator) | 1 new: 1 standards, 0 spec, 0 security (1 advisory) | auto round 2, C7 fix confirmed; reviewer differs from orchestrator, same family |
+| 2026-12-07T12:55 | check | @ a148d62 | scripts/check | — | loop end check: skipped: fresh green at fdbce71, 1 review since |
 
 ## Findings
 
@@ -41,3 +43,4 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | C14 | advisory | spec | 16, kinder-werkstatt/.claude/skills/plan-pruefen/rules-axis.md:62-78 | Setting `Zuletzt geprueft:` on the child's word weakens the human-only header gate and adds an unnamed commit; 16's Seams omit rules-axis.md. failed test: the issue asks for it. | 2026-12-07: found. |
 | C15 | advisory | spec | 20, kinder-werkstatt/.claude/skills/plan-pruefen/SKILL.md:420-426 | Step 3b writes a superseding note only when the plan says so outright, else raises a `stimmigkeit` finding, and adds a `vollstaendigkeit` finding for missing reasons. failed test: intent preserved, extras small. | 2026-12-07: found. |
 | C16 | advisory | spec | 19, kinder-werkstatt/.claude/skills/bauen/SKILL.md:310-311 | K10b is omitted when no task was built; the issue is silent. failed test: sensible and harmless. | 2026-12-07: found. |
+| C17 | advisory | standards | 19, kinder-werkstatt/.claude/skills/bauen/SKILL.md:306-311 | The edited K10b rule line is wrapped longer than its neighbours. failed test: cosmetic, no rule on wrapping. | 2026-12-07: found. |
