@@ -305,7 +305,8 @@ Der Bericht ist geteilt, wie im Bauplan verlangt, als mehrere Nachrichten:
    (K1b).
 2. **K10b, wie man das Ergebnis benutzt, ohne Frage**: wo das Ergebnis
    liegt (Ordner oder Datei), wie das Kind es öffnet oder startet, in
-   einfachen Schritten, und als Aussage der Satz „Wenn du magst, starte ich
+   einfachen Schritten als Aufzählung ohne Nummern (die eine nummerierte
+   Liste bleibt der Auswahl im Angebot vorbehalten), und als Aussage der Satz „Wenn du magst, starte ich
    es für dich. Schreib dann einfach: starte es.“ Lies das aus dem Bauplan,
    den Aufgaben und dem gebauten Code ab. Ist in diesem Lauf keine Aufgabe
    gebaut worden, lass die Nachricht weg.
@@ -501,9 +502,9 @@ Dein Taschengeld-Rechner liegt im Ordner „taschengeld-rechner“.
 
 So startest du ihn:
 
-1. Öffne den Ordner „taschengeld-rechner“.
-2. Mach die Datei „index.html“ mit einem Doppelklick auf.
-3. Gib ein, wie viel du sparen willst.
+- Öffne den Ordner „taschengeld-rechner“.
+- Mach die Datei „index.html“ mit einem Doppelklick auf.
+- Gib ein, wie viel du sparen willst.
 
 Wenn du magst, starte ich es für dich. Schreib dann einfach: starte es.
 ```
