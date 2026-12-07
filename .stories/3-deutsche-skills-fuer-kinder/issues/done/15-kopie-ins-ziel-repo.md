@@ -1,5 +1,3 @@
-Label: ready-for-agent
-Blocked by: 13, 16, 17, 18, 19, 20
 
 # 15: Kopie ins Ziel-Repo
 
@@ -28,3 +26,9 @@ committet und nicht gepusht.
       wird nicht gepusht.
 - [ ] Nichts darin lässt die Person oder den Rechner erkennen
       (SECURITY_RULES rule 5).
+
+## Ergebnis
+
+Kopiert am 2026-12-07 aus `kinder-werkstatt/` (Stand 25c62e4), gleiche
+Pfade, 84 Dateien. `scripts/pruefen` läuft im Ziel-Repo ohne Fehler. Erster
+Commit im Ziel-Repo: `55c6450` auf `main`, nicht gepusht.
