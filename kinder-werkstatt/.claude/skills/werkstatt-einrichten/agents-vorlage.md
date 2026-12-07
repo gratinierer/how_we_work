@@ -77,6 +77,15 @@ Die Kopfzeile `Wer:` einer Aufgabe hat nur zwei Werte: `Wer: agent` (ein
 Agent kann sie allein erledigen) und `Wer: mensch` (sie braucht den
 Menschen). Andere Werte gibt es nicht.
 
+### Wichtige Entscheidungen
+
+Wichtige Entscheidungen stehen als Merkzettel in `docs/entscheidungen/`,
+als `NNNN-<kurzname>.md`. `/plan-pruefen` schreibt sie; der Ordner entsteht
+erst mit dem ersten Merkzettel. Lies die Merkzettel, bevor du etwas an der
+Form des Ganzen, an der Technik oder an einer Grenze änderst, und halte dich
+an jeden, der keine Zeile `Ersetzt durch:` hat. Ändere nie den Text eines
+Merkzettels.
+
 ### Nachschlage-Dateien
 
 Wenn eine Art von Wissen immer wieder nachgeprüft wird oder keinen Platz

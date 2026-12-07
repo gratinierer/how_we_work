@@ -32,7 +32,11 @@ Hilfsdateien kommen mit ihrem Skill. Die von `probestueck-bauen` heißen
 auf Deutsch `LOGIK.md` (Vorbild `LOGIC.md`) und `OBERFLAECHE.md` (Vorbild
 `UI.md`). `plan-pruefen` bringt `rules-axis.md` und `next.md` aus
 `review-story` mit, unter denselben Namen, und dazu als Datei die Vorlage
-`plan-pruefung.md`, die im Vorbild im Text des Skills steht. `code-pruefen`
+`plan-pruefung.md`, die im Vorbild im Text des Skills steht. Seine
+Hilfsdatei `entscheidungen.md` (Merkzettel für wichtige Entscheidungen) ist
+eine Übertragung von `ADR-FORMAT.md` aus dem Skill `domain-modeling`, der
+selbst nicht mitkommt; anders als dort wird ein Merkzettel nie geändert,
+nur ein umgeworfener bekommt die Zeile `Ersetzt durch: NNNN`. `code-pruefen`
 bringt `smell-baseline.md` aus `review-code` mit, unter demselben Namen, und
 ebenso die Vorlage `code-pruefung.md` als eigene Datei; `caller-mode.md`
 aus `review-code` fällt weg, weil nur `deliver` es braucht. `erst-testen`
