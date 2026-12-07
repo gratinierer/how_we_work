@@ -16,9 +16,10 @@ zu keiner Achse dieses Skills: `code-pruefen` prüft sie gegen den Code.
 Läuft in Schritt 0, bevor du zwischen ganzem und teilweisem Durchlauf
 wählst. Prüf `SICHERHEITS_REGELN.md` im Hauptordner (fester Pfad, keine
 Suche). Die Datei hat eine Kopfzeile `Zuletzt geprueft: JJJJ-MM-TT`. Nur der
-Mensch setzt sie; dieser Skill ändert weder die Zeile noch die Datei. Eine
-„Prüfung“ der Datei heißt: Der Mensch liest sie, verbessert sie, wenn nötig,
-und setzt das Datum auf heute.
+Mensch setzt sie, selbst oder mit seinem Wort (siehe „Das Datum auf das Wort
+des Menschen“ unten); sonst ändert dieser Skill weder die Zeile noch die
+Datei. Eine „Prüfung“ der Datei heißt: Der Mensch liest sie, verbessert sie,
+wenn nötig, und setzt das Datum auf heute.
 
 1. **Fehlt**: Die Datei gibt es nicht.
 2. **Leer**: Nichts darin außer Überschriften, Leerzeilen, HTML-Kommentaren
@@ -51,9 +52,32 @@ an**:
 
 Jede Warnung kommt in den Rückblick an den Menschen (in einfachen Worten:
 welche Datei, was fehlt, und dass er sie lesen und das heutige Datum
-eintragen soll) und in die Spalte `Notizen` der Journal-Zeile. Fällt der
+eintragen soll, mit dem Angebot unten) und in die Spalte `Notizen` der
+Journal-Zeile. Fällt der
 Teil weg, steht dort `sicherheit uebersprungen: <fehlt | leer | kopfzeile | alter>`;
 danach sucht Schritt 0.
+
+### Das Datum auf das Wort des Menschen
+
+Gilt für `plan-pruefen`, `code-pruefen` und `bauen`. Jede Nachricht, die den
+Menschen bittet, das heutige Datum in eine Regel-Datei einzutragen, endet
+mit dem Satz „Oder sag mir, dass ich das Datum eintragen soll.“ Sie bleibt
+ohne Frage. Sagt der Mensch das (auch in eigenen Worten, etwa „trag du das
+Datum ein“), dann:
+
+1. Setz in jeder Regel-Datei, um die es in der Nachricht ging, nur die Zeile
+   `Zuletzt geprueft:` auf das heutige Datum (`date +%F`). Ändere sonst
+   nichts an der Datei. Das zählt als Prüfung durch den Menschen.
+2. Speichere die Datei ohne Rückfrage, nach „Speichern ohne Rückfrage“ und
+   „Der feste Weg“ in `docs/regeln/commit-regeln.md`, mit Namen, Betreff
+   `Datum der Regeln eintragen (#<n>)`. Gehört die Arbeit zu keinem
+   Vorhaben, bleibt die Datei ungespeichert.
+3. Sag in einer Nachricht ohne Frage, dass das Datum drin ist.
+4. Prüf die Datei noch einmal mit den Prüfungen 1 bis 4. Fehlt dann noch
+   etwas (etwa weil sie leer ist), meldest du es wie vorher, ohne das
+   Angebot für das Datum.
+
+Der Skill sagt selbst, wie es danach weitergeht.
 
 ## Was ein Durchlauf prüft
 

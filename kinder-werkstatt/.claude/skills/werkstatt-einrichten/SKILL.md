@@ -47,6 +47,8 @@ kein Formular (kein `ask_user`).
   `3eee689`), kein Worktree, kein Subagent, keine Befehle außer dem einen
   Aufruf `/vorhaben-starten` am Ende.
 - Nach K3 kommt nichts mehr: kein Nachsatz, kein Hinweis für Erwachsene.
+  Nur wenn ihr danach in derselben Sitzung die Regel-Dateien füllt, gilt
+  Schritt 6.
 - `commit` beim ersten Mal mit dem Bild vom Speicherpunkt erklären.
 
 ### 1. Erkunden
@@ -82,7 +84,9 @@ an:
 
 Schick K1 und warte auf die Antwort. Dein Vorschlag ist „Petterson“. Steht
 unter `## Wer ich bin` in `AGENTS.md` schon ein Name, ist dieser Name dein
-Vorschlag (K1b).
+Vorschlag (K1b). Die Frage ist immer „Soll ich so heißen?“, und die
+Nachricht sagt davor, dass das Kind einen anderen Namen einfach
+hinschreiben kann.
 
 Die Antwort lesen:
 
@@ -190,12 +194,28 @@ als Aufzählung ohne Nummern. Darin steht:
   geprüft wird; `/code-pruefen` läuft erst, wenn `SICHERHEITS_REGELN.md`
   gefüllt ist und ein Datum hat;
 - dass alles als commit gespeichert ist, mit dem Bild vom Speicherpunkt;
-- wie es weitergeht: Mit `/vorhaben-starten "<idee>"` beginnt das erste
-  Vorhaben.
+- dass in `SICHERHEITS_REGELN.md` die Regeln stehen, damit das
+  Arbeitsergebnis des Kindes sicher bleibt (so, mit diesem Wort, erklärst
+  du die Sicherheits-Regeln überall);
+- wie es weitergeht, ohne Frage: Jetzt könnt ihr mit der ersten Idee
+  loslegen, mit `/vorhaben-starten "Ich möchte …"`.
 
 Die Dateien kann der Mensch später direkt ändern. Den Skill noch einmal
 auszuführen, braucht es nur, um den Namen zu ändern oder von vorn
 anzufangen.
+
+### 6. Danach: das Datum in den Regel-Dateien
+
+Füllt ihr nach K3 in derselben Sitzung `CODE_REGELN.md` oder
+`SICHERHEITS_REGELN.md` zusammen, bitte das Kind am Ende, die Datei zu
+lesen und oben statt `JJJJ-MM-TT` das heutige Datum (`date +%F`)
+einzutragen (K4). Die Nachricht endet immer mit dem Satz „Oder sag mir, dass
+ich das Datum eintragen soll.“ und hat keine Frage. Sagt das Kind das, setz
+in dieser Datei nur die Zeile `Zuletzt geprueft:` auf das heutige Datum und
+ändere sonst nichts. Das zählt als Prüfung durch das Kind. Die Änderung
+gehört noch zu keinem Vorhaben: Sie bleibt ungespeichert, wie „Der feste
+Weg“ in `docs/regeln/commit-regeln.md` es sagt, und `/bauen` speichert sie
+vor dem Bauen. Sag es in einer Nachricht ohne Frage (K4b).
 
 ---
 
@@ -211,7 +231,8 @@ Hier baust du später deine Ideen, und ich helfe dir dabei.
 Vorher brauche ich einen Namen.
 Mein Vorschlag: Petterson.
 Wenn er dir gefällt, schreib einfach „ja“.
-Wie soll ich heißen?
+Wenn nicht, schreib einfach einen anderen Namen hin.
+Soll ich so heißen?
 ```
 
 ### K1b: Es gibt schon einen Namen
@@ -220,7 +241,8 @@ Wie soll ich heißen?
 Ich richte deine Werkstatt noch einmal ein.
 Bisher heiße ich Robo.
 Wenn das so bleiben soll, schreib einfach „ja“.
-Wie soll ich heißen?
+Wenn nicht, schreib einfach einen anderen Namen hin.
+Soll ich so heißen?
 ```
 
 ### K2: Das Kind antwortet mit einem Satz
@@ -244,11 +266,13 @@ Das habe ich angelegt:
 - In AGENTS.md stehen mein Name und wie ich mit dir rede.
 - In docs/regeln stehen die Regeln für deine Vorhaben.
 - In CODE_REGELN.md und SICHERHEITS_REGELN.md kommen später eure Regeln. Die füllen wir zusammen, bevor zum ersten Mal geprüft wird.
+- In SICHERHEITS_REGELN.md stehen dann die Regeln, damit dein Arbeitsergebnis sicher bleibt.
 - scripts/pruefen ist der Befehl, der später alles prüft.
 
 Alles ist als commit gespeichert. Ein commit ist wie ein Speicherpunkt im Spiel: Du kannst immer dorthin zurück.
 
-Hast du eine Idee, schreib: /vorhaben-starten "deine Idee"
+Jetzt können wir mit deiner ersten Idee loslegen. Schreib:
+/vorhaben-starten "Ich möchte …"
 ```
 
 ### K3b: Der commit ging nicht (keine Frage)
@@ -257,4 +281,24 @@ Statt des Satzes zum commit in K3 steht:
 
 ```text
 Speichern als commit ging noch nicht. Die Dateien sind aber da.
+```
+
+### K4: Das Datum eintragen (keine Frage)
+
+Ihr habt nach K3 zusammen `SICHERHEITS_REGELN.md` gefüllt.
+
+```text
+In SICHERHEITS_REGELN.md stehen jetzt deine Regeln, damit dein Arbeitsergebnis sicher bleibt.
+Lies die Datei bitte durch und ändere, was dir nicht gefällt.
+Wenn alles passt, schreib oben statt JJJJ-MM-TT das heutige Datum: 2026-12-07.
+Oder sag mir, dass ich das Datum eintragen soll.
+```
+
+### K4b: Ich habe das Datum eingetragen (keine Frage)
+
+Das Kind schreibt: „trag du das Datum ein“
+
+```text
+Ich habe oben das Datum von heute eingetragen: 2026-12-07.
+Gespeichert wird die Datei, wenn wir dein erstes Vorhaben bauen.
 ```

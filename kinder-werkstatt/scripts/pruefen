@@ -73,10 +73,15 @@ function verweis(name) {
         print datei ":" start ": Kind-Nachricht hat mehr als eine nummerierte Liste"
       if (kind_block && fragen > 1)
         print datei ":" start ": Kind-Nachricht hat mehr als ein Fragezeichen"
+      # Wer um das Datum bittet, bietet an, es selbst einzutragen (Aufgabe 16).
+      if (kind_block && datum_bitte && !datum_angebot)
+        print datei ":" start ": Kind-Nachricht bittet um das Datum ohne „Oder sag mir, dass ich das Datum eintragen soll.“"
     } else if (kind_block) {
       if ($0 ~ /^[[:space:]]*[0-9]+\.[[:space:]]/) { if (!in_liste) listen++; in_liste = 1 }
       else if ($0 !~ /^[[:space:]]*$/ && $0 !~ /^[[:space:]]/) in_liste = 0
       zeile = $0; fragen += gsub(/\?/, "", zeile)
+      if (index($0, "heutige Datum")) datum_bitte = 1
+      if (index($0, "Oder sag mir, dass ich das Datum eintragen soll.")) datum_angebot = 1
       if (index($0, "?") && klein ~ /(^|[^a-z])oder([^a-z]|$)/)
         fehler("Kind-Nachricht hat eine Frage mit „oder“")
       # Nach branch oder Speichern wird nie gefragt (Aufgabe 18).
@@ -87,6 +92,7 @@ function verweis(name) {
   }
   if ($0 ~ /^```/) {
     im_block = 1; start = NR; listen = 0; fragen = 0; in_liste = 0
+    datum_bitte = 0; datum_angebot = 0
     kind_block = (im_kind_teil && $0 ~ /^```text[[:space:]]*$/)
     next
   }
