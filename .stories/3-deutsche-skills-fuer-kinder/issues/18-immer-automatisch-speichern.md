@@ -20,7 +20,22 @@ selbst, sobald es etwas zu speichern gibt.
 - Gespeichert werden weiter nur die Dateien, die der Skill selbst geändert
   hat, mit Namen, nie alles auf einmal.
 - Hochladen (push) passiert weiter nur, wenn das Kind darum bittet
-  (SECURITY_RULES rule 3).
+  (`commit-regeln.md`: „Push nie, außer …“).
+- **Auf einem branch ohne `<n>-`-Präfix** (zum Beispiel `main`) wechselt der
+  Skill selbst auf den branch des Vorhabens, an dem er arbeitet, und legt ihn
+  mit `git switch -c <n>-<kurzname>` an, wenn er fehlt. Das Vorhaben kennt
+  der Skill wie bisher aus seinem Argument oder dem branch. Ist es so nicht
+  eindeutig, darf er fragen, *welches Vorhaben* gemeint ist; das ist keine
+  Frage nach branch oder commit. Die Auswahl „(a) bestehendes Vorhaben / (b)
+  neues Vorhaben“ aus den Commit-Regeln und die Halte-Punkte „falscher
+  branch, frag“ (zum Beispiel in `bauen`, `plan-pruefen`, `code-pruefen`
+  und den beiden `*-hinweise-klaeren`) entfallen.
+- **`ohne-commit` bleibt** als Argument, das das Kind von sich aus angeben
+  kann. Gefragt wird danach nie; die Nachricht „Das Kind will nicht
+  speichern“ bleibt nur für diesen Fall.
+- **Umfang:** Der User schrieb „niemals rückfragen in allen Schritten“. Damit
+  sind die Fragen nach branch und Speichern gemeint. Fragen nach einer echten
+  Entscheidung über das Vorhaben (Name, Idee, Hinweise) bleiben.
 
 ## Acceptance criteria
 
@@ -28,5 +43,7 @@ selbst, sobald es etwas zu speichern gibt.
       branch angelegt oder ob gespeichert werden soll.
 - [ ] `vorhaben-starten` legt den branch selbst an.
 - [ ] `commit-regeln.md` beschreibt nur noch den einen festen Weg.
+- [ ] Auf `main` oder einem anderen branch ohne `<n>-`-Präfix wechselt
+      jeder Skill selbst auf den branch des Vorhabens.
 - [ ] Kein Skill pusht ungefragt.
 - [ ] `kinder-werkstatt/scripts/pruefen` ist grün.

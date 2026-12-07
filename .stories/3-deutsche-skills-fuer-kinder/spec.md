@@ -346,9 +346,14 @@ Skills, der mit dem Kind spricht:
   - der Start aus einem GitHub-Issue in `vorhaben-starten`: es gibt nur
     noch den Start aus einer Idee,
   - Abschnitt A von `setup-project`.
-- Commit ohne Nummer im Branch: Die Auswahl lautet (a) die Nummer eines
-  bestehenden Vorhabens oder (b) ein neues Vorhaben mit
-  `vorhaben-starten`.
+- Speichern ohne Rückfrage (Probelauf, Aufgabe 18): Jeder Skill, der
+  Dateien ändert, speichert sie selbst als commit, nur die Dateien, die er
+  geändert hat. `vorhaben-starten` legt den branch `<n>-<kurzname>` selbst
+  an. Steht der Skill auf einem branch ohne `<n>-`-Präfix, wechselt er
+  selbst auf den branch seines Vorhabens und legt ihn an, wenn er fehlt.
+  Kein Skill fragt nach branch oder commit; `ohne-commit` bleibt als
+  Argument, das das Kind selbst angeben kann. Push nur auf Bitte des
+  Kindes.
 
 ### Gestrichene Verweise (Clarification G2)
 
