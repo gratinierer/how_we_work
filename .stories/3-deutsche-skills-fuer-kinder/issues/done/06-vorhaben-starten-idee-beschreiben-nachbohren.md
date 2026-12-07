@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 05, 14
 
 # 06: `vorhaben-starten`, `idee-beschreiben`, `nachbohren`

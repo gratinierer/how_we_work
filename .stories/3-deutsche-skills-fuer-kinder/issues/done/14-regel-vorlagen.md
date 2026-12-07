@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 05
 
 # 14: Regel-Vorlagen `vorhaben-ablage.md` und `commit-regeln.md`

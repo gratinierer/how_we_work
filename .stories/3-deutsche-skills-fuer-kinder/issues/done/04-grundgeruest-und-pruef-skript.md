@@ -1,4 +1,3 @@
-Label: ready-for-agent
 
 # 04: Grundgerüst und Prüf-Skript
 

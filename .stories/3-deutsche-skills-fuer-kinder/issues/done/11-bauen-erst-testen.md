@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 09, 10
 
 # 11: `bauen`, `erst-testen`

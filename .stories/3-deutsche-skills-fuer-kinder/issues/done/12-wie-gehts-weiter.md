@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 11
 
 # 12: `wie-gehts-weiter`
