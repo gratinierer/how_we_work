@@ -264,6 +264,12 @@ Jeder Ordner eines Vorhabens hat neben `vorhaben.md` und `bauplan.md` eine
   `Beschreibung`, `Kommentare`), eine Zeile pro Hinweis, mit den Nummern
   `P1`, `P2` und so weiter.
 
+Erfüllt eine Entscheidung im Bauplan die drei Bedingungen für einen
+Merkzettel (schwer rückgängig zu machen, ohne Erklärung überraschend, eine
+echte Abwägung), schreibt `/plan-pruefen` außerdem einen Merkzettel nach
+`docs/entscheidungen/NNNN-<kurzname>.md`. Ein Merkzettel wird nie geändert;
+ein umgeworfener bekommt nur die Zeile `Ersetzt durch: NNNN`.
+
 Regeln:
 
 - **Zeilen werden nie gelöscht und nie umnummeriert.** Ein reparierter

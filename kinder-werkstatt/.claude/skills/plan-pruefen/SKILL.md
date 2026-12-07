@@ -40,9 +40,12 @@ Abschnitt „Plan-Prüfung“. Was dort steht, gilt.
   `regeln` ([rules-axis.md](rules-axis.md)), gelesen von dem, der den
   Durchlauf macht: von dir, wenn du selbst prüfst, vom Helfer-Agenten, wenn
   du ihn schickst. Die Änderungen aus Schritt 0 betreffen nur den Ordner des
-  Vorhabens.
-- **Schreibt**: nur `.vorhaben/<vorhaben>/plan-pruefung.md`, und committet
-  sie (Schritt 5).
+  Vorhabens. Für Schritt 3b liest du die Merkzettel in
+  `docs/entscheidungen/` und die Hilfsdatei
+  [entscheidungen.md](entscheidungen.md) dieses Skills.
+- **Schreibt**: nur `.vorhaben/<vorhaben>/plan-pruefung.md` und die
+  Merkzettel in `docs/entscheidungen/` (Schritt 3b), und committet sie
+  (Schritt 5).
 - **Nie**: ändert `bauplan.md`, die Aufgaben oder Code. Ein falscher
   Abschnitt in `bauplan.md` wird ein Hinweis; ihn zu reparieren ist ein
   eigener Schritt, um den der Mensch ausdrücklich bittet.
@@ -198,7 +201,9 @@ Vorhabens und andere Pfade ändern
 Rückblick und in den `Notizen` und nenn die shas und die anderen Pfade (dem
 Kind ohne sha: „Ein paar Speicherpunkte haben auch Dateien außerhalb des
 Vorhabens geändert.“). Nur warnen, nie anhalten. Reine Code-Commits, die das
-Vorhaben nicht berühren, bleiben still.
+Vorhaben nicht berühren, bleiben still. Die Commits dieses Skills, die nur
+`plan-pruefung.md` und Merkzettel in `docs/entscheidungen/` ändern (Schritt
+5), sind nicht gemischt.
 
 **Noch keine Aufgaben.** Das Vorhaben hat noch keine Aufgaben zum Bauen,
 wenn weder `aufgaben/` noch `aufgaben/fertig/` eine Aufgabe ohne Kopfzeile
@@ -267,8 +272,8 @@ folgen. Die Regeln zur Unabhängigkeit bleiben.
 
 Meldet der Helfer-Agent eine Datei, die er nicht lesen konnte, ist der
 Durchlauf gescheitert: Sag dem Kind, welche Datei fehlt (K3b), schreib keine
-Journal-Zeile und keine Hinweise (Schritte 4 und 5 fallen weg) und committe
-nichts. Mit `allein` endet die Schleife dort.
+Journal-Zeile, keine Hinweise und keinen Merkzettel (Schritte 3b, 4 und 5
+fallen weg) und committe nichts. Mit `allein` endet die Schleife dort.
 
 ### 2. Zuerst die alten Hinweise neu prüfen
 
@@ -344,7 +349,9 @@ und nicht in Wortklauberei abdriftet:
 - **stimmigkeit**: Das Vorhaben widerspricht sich selbst: eine
   Zusammenfassung von Entscheidungen, die noch eine zurückgenommene Antwort
   nennt, ein `Wartet auf:` mit einer Aufgabe, die es nicht gibt, zwei
-  Aufgaben, die dieselbe Arbeit beanspruchen. Ein `Wartet auf:` mit einer
+  Aufgaben, die dieselbe Arbeit beanspruchen, eine Entscheidung, die einem
+  Merkzettel in `docs/entscheidungen/` widerspricht, ohne zu sagen, dass sie
+  ihn umwirft (Schritt 3b). Ein `Wartet auf:` mit einer
   *abgeschlossenen* Aufgabe ist kein Hinweis; genau so sieht „frei“ aus.
   Ein `Wartet auf:`, das gar keine Aufgaben-Nummer nennt (einen Abschnitt
   des Bauplans, eine Entscheidung), ist `ablage`, unten.
@@ -386,6 +393,45 @@ aus. Ein Helfer-Agent ist in Ordnung für eine abgeschlossene, breite Suche
 (etwa „verlangt irgendeine Aufgabe einen Schlüssel im Code?“); der Schluss
 muss trotzdem auf einer Ausgabe stehen, die du gesehen hast.
 
+### 3b. Wichtige Entscheidungen auf Merkzettel schreiben
+
+Am Ende jedes Durchlaufs, ganz oder teilweise, schaust du, ob der Bauplan
+eine Entscheidung enthält, die einen Merkzettel braucht. Das machst immer
+du selbst, auch wenn ein Helfer-Agent geprüft hat: Ein Merkzettel hält fest,
+was entschieden ist; er prüft nichts. Die Regeln, die Vorlage und die
+Nummern stehen in [entscheidungen.md](entscheidungen.md).
+
+- **Wo du suchst**: in `bauplan.md` unter „Entscheidungen zum Bauen“,
+  „Entscheidungen zum Testen“ und „Nicht drin“, dazu in den `## Klärungen`
+  von `vorhaben.md`. In einem teilweisen Durchlauf nur in den geänderten
+  Stellen aus Schritt 0. Gibt es noch keinen `bauplan.md`, fällt der Schritt
+  weg.
+- **Wann**: nur, wenn eine Entscheidung alle drei Bedingungen aus
+  `entscheidungen.md` erfüllt. Sonst schreibst du keinen. Keiner ist das
+  normale Ergebnis; such nie einen, um etwas zu haben.
+- **Schon da**: Hält ein Merkzettel, der gilt, dieselbe Entscheidung schon
+  fest, schreibst du keinen neuen.
+- **Neu**: Schreib den Merkzettel nach der Vorlage, mit der nächsten Nummer.
+  `Vorhaben:` ist dieses Vorhaben, `Datum:` das Datum von heute. Schreib nur,
+  was im Vorhaben steht; erfinde keinen Grund dazu. Steht kein Grund da,
+  schreibst du keinen Merkzettel; in einem ganzen Durchlauf wird das ein
+  Hinweis der Achse `vollstaendigkeit`: „Die Entscheidung … braucht einen
+  Grund im Bauplan.“
+- **Umgeworfen**: Widerspricht eine Entscheidung einem Merkzettel, der gilt,
+  und sagt das Vorhaben ausdrücklich, dass es diesen umwirft, schreibst du
+  einen neuen Merkzettel mit `Ersetzt: NNNN` und gibst dem alten nur die
+  Zeile `Ersetzt durch: NNNN`. Sein Text bleibt sonst, wie er ist. Sagt das
+  Vorhaben es nicht, schreibst du keinen Merkzettel und änderst den alten
+  nicht: Das wird ein wichtiger Hinweis der Achse `stimmigkeit`, der beide
+  nennt. Nur der Mensch entscheidet, ob die alte Entscheidung fällt.
+- Einen Hinweis aus diesem Schritt legst du selbst an, mit
+  `<datum>: gefunden in Schritt 3b` als Kommentar.
+
+Nenn jeden neuen Merkzettel in den `Notizen` der Journal-Zeile
+(`merkzettel 0003`, `merkzettel 0004 ersetzt 0002`). Dem Kind sagst du dazu
+höchstens einen Satz mit dem Bild vom Merkzettel, warum wir es so bauen, im
+Rückblick (K5, mit `allein` K8). Er hat nie eine Frage.
+
 ### 4. `plan-pruefung.md` schreiben, dann berichten
 
 Erst festhalten, dann reden: Eine Prüfung, die nicht gespeichert ist, ist
@@ -398,7 +444,8 @@ Dann schick den Bericht als mehrere Nachrichten:
    Aufzählung ohne Nummern-Liste: `P<n>`, worum es geht, in einem kurzen
    Satz. Wichtige Hinweise zuerst. Dazu, in einfachen Worten, jede Warnung
    aus Schritt 0 (Regel-Datei, gemischte Commits, noch keine Aufgaben, ganzer
-   Durchlauf fällig). Keine Hinweise ist ein voller Erfolg: Sag das so.
+   Durchlauf fällig) und der eine Satz zu neuen Merkzetteln aus Schritt 3b.
+   Keine Hinweise ist ein voller Erfolg: Sag das so.
 2. **K6, die Tipps**, als eigene Nachricht ohne Frage, nur wenn es Tipps
    gibt: alle auf einmal, als Aufzählung. Sie brauchen keine Antwort. Sagt
    das Kind, dass ein Tipp doch wichtig ist, wird er `offen`, mit dem Grund
@@ -421,11 +468,13 @@ Skill zu starten, ist die ausdrückliche Bitte darum (siehe „Speichern ohne R�
   ihn an, wenn er fehlt, nach „Der feste Weg“ in
   `docs/regeln/commit-regeln.md`. Du fragst nicht danach.
 - Ungespeicherte Dokumente des Vorhabens hat Schritt 0 schon erledigt.
-- Stage nur `plan-pruefung.md`, mit Namen. Der Betreff ist
+- Stage nur `plan-pruefung.md` und die Merkzettel aus Schritt 3b, jede
+  Datei mit Namen. Der Betreff ist
   `Plan von Vorhaben <n> prüfen, P<a>-P<b> festgehalten (#<n>)`, oder
   `Plan von Vorhaben <n> prüfen, keine neuen Hinweise (#<n>)`. Der Text sagt,
-  was das Nachprüfen der Abschlüsse ergeben hat und ob der Durchlauf ganz
-  oder teilweise war; die Trailer folgen den Commit-Regeln. Push nie.
+  was das Nachprüfen der Abschlüsse ergeben hat, ob der Durchlauf ganz
+  oder teilweise war und welche Merkzettel dazugekommen sind; die Trailer
+  folgen den Commit-Regeln. Push nie.
 
 ### Mit `allein`
 
@@ -468,8 +517,8 @@ Nachricht, und nie mitten in der Schleife:
 **Die Schleife**
 
 1. **Prüfen**: Schritte 1 bis 5, an einen frischen Helfer-Agenten auf dem
-   gewählten Modell, ohne das Angebot am Ende. Schritt 0 läuft wie
-   geschrieben (Runde 1 beachtet `ganz`), und du gibst die Diffs an den
+   gewählten Modell, ohne das Angebot am Ende; Schritt 3b machst du
+   selbst. Schritt 0 läuft wie geschrieben (Runde 1 beachtet `ganz`), und du gibst die Diffs an den
    Helfer-Agenten. `Geprueft` ist der kurze sha (mindestens 10 Zeichen) von
    `HEAD` vor dem eigenen Commit der Prüfung. Eine Prüfung, die an einer
    unlesbaren Datei gescheitert ist (Schritt 1, „Übergabe an einen
@@ -514,7 +563,8 @@ Angebot:
    (sauber, Grenze, kein Fortschritt, ein fehlgeschlagener Prüfbefehl, oder
    eine gescheiterte Prüfung mit der fehlenden Datei), wie viele
    Speicherpunkte (Commits) es gab, mit ihren Betreffen als Aufzählung
-   (ohne sha), und jede Warnung zur Regel-Datei aus Schritt 0.
+   (ohne sha), jede Warnung zur Regel-Datei aus Schritt 0 und der eine Satz
+   zu neuen Merkzetteln aus Schritt 3b.
 2. **K9, je ein Hinweis, der das Kind braucht**, eine Nachricht pro
    Hinweis: `P<n>`, worum es geht, und warum das Kind entscheiden muss.
    Dazu zählen die Zeilen, die Schritt 4 als „wartet noch“ fand.
@@ -713,6 +763,13 @@ Ohne Hinweise:
 
 ```text
 Mein Prüfer hat nichts gefunden. Der Plan passt.
+```
+
+Mit einem neuen Merkzettel (Schritt 3b) kommt ein Satz dazu:
+
+```text
+Mein Prüfer hat nichts gefunden. Der Plan passt.
+Ich habe einen Merkzettel geschrieben, warum wir es so bauen: docs/entscheidungen/0001-in-cent-rechnen.md
 ```
 
 ### K6: Tipps (keine Frage)
