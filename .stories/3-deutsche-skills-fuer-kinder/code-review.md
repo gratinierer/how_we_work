@@ -19,6 +19,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-06T19:35 | check | @ 5a87056 | scripts/check | — | loop end check: skipped: fresh green at 1a2cd40, 1 review since, code changed since (0 files) |
 | 2026-12-07T12:30 | code-review | 16, 17, 18, 19, 20 @ 1a2cd40..cdbcaa3 | claude-sonnet-5-5 (dispatched; code by claude-opus-5-5) | 10 new: 4 standards, 6 spec, 0 security (9 advisory) | auto round 1, caller inputs from implement-story, filter `(#3)$`; reviewers on another model of the author's family |
 | 2026-12-07T12:30 | check | @ cdbcaa3 | scripts/check | — | green (baseline of this run at d076d29, every implementer re-ran it green) |
+| 2026-12-07T12:45 | walkthrough | C7 | claude-opus-5-5 (auto) | 0 new, 1 resolved, 0 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
