@@ -14,6 +14,8 @@ und „Sicherheit“.
 
 - [ ] Die README in `kinder-werkstatt/` hat für Claude Code, Codex CLI und
       Copilot CLI je die zwei Befehle und den ersten Schritt.
+- [ ] Für Codex steht da, dass man statt `/` am Anfang eines Befehls `$`
+      schreibt.
 - [ ] Für Claude Code gelten beide Befehle nur für das eine Projekt; bei
       Codex und Copilot CLI steht, dass es für den ganzen Rechner gilt.
 - [ ] Ein Satz nennt `npx skills add` für andere Agenten, als nicht getestet.

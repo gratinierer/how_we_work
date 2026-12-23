@@ -112,6 +112,9 @@ führt `werkstatt-einrichten` durch den Rest.
   aufruft: `/werkstatt-einrichten` in Claude Code und Copilot CLI,
   `$werkstatt-einrichten` in Codex. Die Abnahme bestätigt die Schreibweise;
   weicht sie ab, wird die README angepasst.
+- Für Codex sagt die README zusätzlich: Steht in einer Nachricht ein Befehl
+  mit `/`, schreibt man in Codex stattdessen `$`. Die Texte an das Kind
+  bleiben, wie sie sind.
 - Für andere Agenten nennt sie `npx skills add` in einem Satz, als nicht
   getestet.
 - Eine `LICENSE` im obersten Ordner: MIT, Jahr und Name wie in der `LICENSE`

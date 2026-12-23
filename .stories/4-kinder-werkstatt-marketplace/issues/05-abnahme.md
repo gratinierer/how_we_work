@@ -16,8 +16,8 @@ dieser Story unter `artifacts/`.
 - [ ] In jedem der drei Programme laufen in einem leeren Projekt
       `werkstatt-einrichten` und danach `vorhaben-starten`, mit der
       Schreibweise aus der README.
-- [ ] `vorhaben-starten` klappt ohne Präfix, wie es die Texte an das Kind
-      sagen.
+- [ ] `vorhaben-starten` klappt ohne das Präfix `werkstatt:`, in Claude Code
+      und Copilot CLI mit `/`, in Codex mit `$`.
 - [ ] `vorhaben-starten` legt die leere `plan-pruefung.md` aus der Vorlage an.
 - [ ] Was nicht stimmt, ist in README oder Skills repariert oder als neue
       Aufgabe aufgeschrieben.
