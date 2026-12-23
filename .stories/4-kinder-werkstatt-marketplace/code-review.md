@@ -15,6 +15,8 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 |---|---|---|---|---|---|
 | 2026-12-23T11:49 | check | @ 58bf3e6 | scripts/check | — | green |
 | 2026-12-23T11:49 | code-review | 01, 02, 03 @ 556d248..146eb97 | sonnet (dispatched; code by claude-opus-5-6) | 5 new: 3 standards, 1 spec, 1 security (4 advisory) | same vendor family as the author |
+| 2026-12-23T11:49 | walkthrough | 01, 02, 03 @ 132c5e7 | claude-opus-5-6 | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass; stopped: no progress |
+| 2026-12-23T11:49 | check | @ 132c5e7 | scripts/check | — | loop end check: green (same steps, movie test classes run in parallel) |
 
 ## Findings
 
