@@ -16,13 +16,14 @@ Marketplace hinzufügen.
 
 ## Acceptance criteria
 
-- [ ] Das Ziel-Repo enthält genau den Inhalt von `kinder-werkstatt/`, mit
+- [ ] Am Ende enthält das Ziel-Repo genau den Inhalt von `kinder-werkstatt/`, mit
       gleichen Pfaden, und `scripts/pruefen` läuft dort ohne Fehler.
 - [ ] Vor dem Push findet eine Suche nach persönlichen Angaben und
       Geheimnissen nichts außer dem, was `SECURITY_RULES.md` erlaubt.
-- [ ] Der Commit auf `main` hat einen deutschen Betreff und den Trailer
+- [ ] Jeder Commit auf `main` hat einen deutschen Betreff und den Trailer
       `Assisted-by: AI`, und er ist gepusht.
 - [ ] Mit Wegwerf-Profilen lässt sich das Plugin von GitHub in allen drei
       Programmen installieren.
-- [ ] Mit Wegwerf-Profilen und einem lokalen Git-Repo mit zwei Commits holt
-      der Update-Befehl aus der README in jedem Programm den zweiten Stand.
+- [ ] Veröffentlicht wird in zwei Pushes: zuerst alles außer der README, nach
+      der Installation in den Wegwerf-Profilen dann die README. Der
+      Update-Befehl aus der README holt sie in jedem Programm.
