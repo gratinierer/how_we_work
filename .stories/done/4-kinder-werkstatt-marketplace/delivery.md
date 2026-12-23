@@ -42,3 +42,4 @@ answers, halts.
 - 2026-12-23T12:29 phase close started
 - 2026-12-23T12:31 gate answered (gate=issue-close, by=user; yes, closed)
 - 2026-12-23T12:31 gate answered (gate=story-move, by=auto; auto table: yes)
+- 2026-12-23T12:31 phase close done (.stories/done/4-kinder-werkstatt-marketplace/)
