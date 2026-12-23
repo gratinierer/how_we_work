@@ -31,3 +31,4 @@ answers, halts.
 - 2026-12-23T11:41 phase review-story done (4 review rounds, R1-R5 resolved, R6 waived)
 - 2026-12-23T11:41 phase implement-story started
 - 2026-12-23T11:49 HALT: gate=review-loop-exhausted, blocker=C5 in code-review.md needs the user (rule 5 contradicts rule 3 on the target repo's address in the README); resume: /deliver .stories/4-kinder-werkstatt-marketplace auto
+- 2026-12-23T12:03 gate answered (gate=finding, by=user; C5: resolved, rule 5 excepts the URLs rule 3 allows)
