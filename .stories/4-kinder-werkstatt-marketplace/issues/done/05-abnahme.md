@@ -1,3 +1,4 @@
+Blocked by: 04
 
 # 05: Abnahme in Claude Code und Copilot CLI
 
