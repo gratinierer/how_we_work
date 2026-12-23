@@ -35,3 +35,5 @@ answers, halts.
 - 2026-12-23T12:28 run started (auto, resume, arg "4") at 7a946c4
 - 2026-12-23T12:28 gate answered (gate=finding, by=user; C6: resolved, the spec records that the user took Codex out of the acceptance)
 - 2026-12-23T12:28 phase review-story started (re-entered; artifact: spec.md changed after the newest review row)
+- 2026-12-23T12:29 gate answered (gate=finding, by=auto; R7: resolved)
+- 2026-12-23T12:29 phase review-story done (R7 resolved, no open finding)
