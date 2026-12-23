@@ -1,0 +1,5 @@
+{
+  "name": "beispiel",
+  "owner": { "name": "Beispiel" },
+  "plugins": [{ "name": "werkstatt", "version": "1.0.0", "source": "./", "description": "Ein Beispiel." }]
+}

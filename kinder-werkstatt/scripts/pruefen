@@ -2,8 +2,9 @@
 # Der eine Prüfbefehl der Werkstatt. Er prüft die Skill-Dateien von außen.
 # Still: zeigt bei Erfolg nichts und bei einem Fehler nur, was falsch ist.
 #
-#   scripts/pruefen            prüft .claude/skills und die Beispiel-Skills
-#                              unter tests/pruefen/
+#   scripts/pruefen            prüft .claude/skills, die Plugin-Dateien in
+#                              .claude-plugin/ und die Beispiele unter
+#                              tests/pruefen/
 #   scripts/pruefen <ordner>   prüft nur diesen Skills-Ordner
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -146,6 +147,41 @@ pruefe() {
   } | sort -s -t: -k1,1 -k2,2n
 }
 
+# Prüft die beiden Plugin-Dateien.
+PRUEFE_PLUGIN='
+const fs = require("fs"), path = require("path")
+const ordner = process.argv[1]
+function lies(name) {
+  const datei = ".claude-plugin/" + name, voll = path.join(ordner, datei)
+  if (!fs.existsSync(voll)) { console.log(datei + ": Datei fehlt"); return }
+  try {
+    return JSON.parse(fs.readFileSync(voll, "utf8"), (feld, wert) => {
+      if (feld === "version")
+        console.log(datei + ": Feld version ist nicht erlaubt, jeder Push ist eine neue Fassung")
+      return wert
+    })
+  } catch { console.log(datei + ": kein gültiges JSON") }
+}
+const markt = lies("marketplace.json"), plugin = lies("plugin.json")
+if (markt !== undefined && plugin !== undefined) {
+  const name = markt?.plugins?.[0]?.name
+  if (!name || plugin?.name !== name)
+    console.log(".claude-plugin/plugin.json: name: " + plugin?.name +
+      " ist nicht gleich dem Plugin-Namen " + name + " in marketplace.json")
+}
+if (plugin !== undefined) {
+  // Ohne das Feld skills gilt der Ordner skills/.
+  for (const skills of [plugin?.skills ?? "./skills/"].flat())
+    if (!fs.statSync(path.join(ordner, String(skills)), { throwIfNoEntry: false })?.isDirectory())
+      console.log(".claude-plugin/plugin.json: Skills-Ordner fehlt: " + skills)
+}
+'
+
+# Gibt jeden Fehler der Plugin-Dateien im Ordner $1 als eine Zeile aus.
+pruefe_plugin() {
+  node -e "$PRUEFE_PLUGIN" "$1"
+}
+
 melde() {  # $1 = Skills-Ordner
   local fehler
   fehler=$(pruefe "$1")
@@ -155,6 +191,12 @@ melde() {  # $1 = Skills-Ordner
   fi
 }
 
+# Ein Beispiel ohne .claude-plugin/ prüft nur seine Skills.
+pruefe_fall() {  # $1 = Beispiel-Ordner
+  pruefe "$1/skills"
+  if [[ -d $1/.claude-plugin ]]; then pruefe_plugin "$1"; fi
+}
+
 if [[ $# -gt 0 ]]; then
   melde "$1"
   exit
@@ -162,9 +204,15 @@ fi
 
 status=0
 melde .claude/skills || status=1
+# Bricht node ab, ist das auch ein Fehler, nicht „nichts gefunden“.
+fehler=$(pruefe_plugin .) || status=1
+if [[ -n $fehler ]]; then
+  printf '%s\n' "$fehler" | sed 's|^|pruefen: |' >&2
+  status=1
+fi
 for fall in tests/pruefen/*/; do
   fall=${fall%/}
-  if ! unterschied=$(diff "$fall/erwartet" <(pruefe "$fall/skills")); then
+  if ! unterschied=$(diff "$fall/erwartet" <(pruefe_fall "$fall")); then
     printf 'pruefen: Beispiel %s meldet nicht, was erwartet ist:\n%s\n' "$fall" "$unterschied" >&2
     status=1
   fi

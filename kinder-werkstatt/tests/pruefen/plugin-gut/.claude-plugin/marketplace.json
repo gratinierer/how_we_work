@@ -1,0 +1,5 @@
+{
+  "name": "beispiel",
+  "owner": { "name": "Beispiel" },
+  "plugins": [{ "name": "werkstatt", "source": "./", "description": "Ein Beispiel." }]
+}

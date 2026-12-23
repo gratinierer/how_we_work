@@ -1,0 +1,6 @@
+{
+  "name": "werkstatt",
+  "description": "Eine Werkstatt für Kinder: 17 deutsche Skills, die Schritt für Schritt von der Idee zum fertigen Programm führen.",
+  "license": "MIT",
+  "skills": ["./.claude/skills/"]
+}
