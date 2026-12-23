@@ -25,5 +25,4 @@ und „Sicherheit“.
       nennt sie und den Vermerk zu Matt Pocock.
 - [ ] `SECURITY_RULES.md` rule 3 hat die enge Ausnahme aus `spec.md`;
       `Last reviewed` ist unverändert.
-- [ ] `HERKUNFT.md` enthält keine Internet-Adresse mit einem fremden
-      Besitzer-Namen mehr; Name des Skills, Autor und Lizenz stehen noch da.
+- [ ] `HERKUNFT.md` behält die Quellenangabe zu ponytail samt Link.
