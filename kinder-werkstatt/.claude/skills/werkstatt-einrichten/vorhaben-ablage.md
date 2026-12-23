@@ -279,8 +279,8 @@ Regeln:
 - **Status**: `offen`, `erledigt`, `bleibt-so` (bewusst so gelassen, nur
   wenn der Mensch es sagt), `ersetzt` (durch eine spätere Entscheidung
   überflüssig, nicht repariert), `tipp` (festgehalten, aber nichts, was
-  erledigt werden muss: ein Hinweis, der den Beleg-Test in
-  `.claude/skills/plan-pruefen/MATERIALITY.md` nicht besteht; er ist nicht
+  erledigt werden muss: ein Hinweis, der den Beleg-Test in der Hilfsdatei
+  `MATERIALITY.md` des Skills `plan-pruefen` nicht besteht; er ist nicht
   `offen`, also zählt ihn keine Sperre, und er braucht kein Wort des
   Menschen). Nur der Prüfer stuft einen neuen Hinweis als `tipp` ein, mit
   einem Grund in einer Zeile in der Tabelle; nur der Mensch macht einen

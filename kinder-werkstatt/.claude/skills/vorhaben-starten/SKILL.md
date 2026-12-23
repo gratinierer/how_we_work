@@ -94,7 +94,8 @@ Die Nummern sind die Schritte aus „Start aus einer Idee“.
    `Geschrieben: <ISO-Datum> von <Modell oder "mensch">` oben, und daneben
    eine leere `plan-pruefung.md`. Die Vorlage dafür ist die Datei
    `plan-pruefung.md` im Ordner des Skills `plan-pruefen`
-   (`.claude/skills/plan-pruefen/plan-pruefung.md`), die einzige Quelle:
+   (`../plan-pruefen/plan-pruefung.md`, vom Ordner dieses Skills aus), die
+   einzige Quelle:
    Kopier sie und setz `<n>-<kurzname>` ein. Fehlt sie, halt an: Sag dem
    Kind in einer Zeile ohne Frage, dass der Skill `plan-pruefen` fehlt, und
    leg nichts aus dem Gedächtnis an. Eine fehlende `plan-pruefung.md` heißt „nie geprüft“, darum legst du

@@ -46,6 +46,8 @@ function verweis(name) {
   if (index(klein, "(recommended)") || index(klein, "reply with the number") ||
       index(klein, "shall we continue"))
     fehler("englische Formel")
+  if (index($0, ".claude/skills/"))
+    fehler("fester Pfad .claude/skills/, als Plugin liegen die Skills woanders")
 
   split("", gemeldet)
   rest = (FNR == 1 && /^#!/) ? "" : $0   # die Shebang-Zeile ist kein Verweis
