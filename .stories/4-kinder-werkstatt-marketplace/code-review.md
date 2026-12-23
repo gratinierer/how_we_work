@@ -19,6 +19,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Code review file".
 | 2026-12-23T11:49 | check | @ 132c5e7 | scripts/check | — | loop end check: green (same steps, movie test classes run in parallel) |
 | 2026-12-23T12:04 | code-review | 01, 02, 03 @ 146eb97..42cd640 | sonnet (dispatched; fix by claude-opus-5-6) | 0 new | one reviewer over all three axes for a three-line fix; C5 closure holds, C1-C4 still advisory |
 | 2026-12-23T12:21 | code-review | 05 @ 42cd640..d63e7c8 | sonnet (dispatched; code by claude-opus-5-6) | 1 new: 0 standards, 1 spec, 0 security | one reviewer over all three axes for a README fix |
+| 2026-12-23T12:29 | check | @ 7a946c4 | scripts/check | — | deliver phase-entry check: green, nothing to review (same steps, movie test classes run in parallel) |
 
 ## Findings
 
