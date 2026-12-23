@@ -39,3 +39,4 @@ answers, halts.
 - 2026-12-23T12:29 phase review-story done (R7 resolved, no open finding)
 - 2026-12-23T12:29 phase implement-story started (re-entered; artifact: no end check after the newest code-review row)
 - 2026-12-23T12:29 phase implement-story done (issues 01-05 in done/, code reviewed to d63e7c8, end check green)
+- 2026-12-23T12:29 phase close started
