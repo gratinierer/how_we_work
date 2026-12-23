@@ -145,9 +145,10 @@ führt `werkstatt-einrichten` durch den Rest.
   Start von `/deliver` bestätigt). Commits in `how_we_work` bleiben lokal.
 - Die Aufgaben zum Veröffentlichen und zur Abnahme laufen deshalb nicht im
   Bau-Lauf, sondern danach.
-- Die Abnahme braucht in jedem Programm eine angemeldete Sitzung. Codex CLI
-  war am 2026-12-23 auf diesem Rechner nicht angemeldet; das Anmelden macht
-  der User.
+- Die Abnahme braucht in jedem Programm eine angemeldete Sitzung. Sie läuft
+  in Claude Code und Copilot CLI. Codex CLI hat der User am 2026-12-23
+  herausgenommen („codex lassen wir“): Dort sind nur Installation und Update
+  getestet.
 - Was die Abnahme in den Profilen des Users installiert, entfernt sie danach
   wieder.
 
@@ -167,7 +168,8 @@ führt `werkstatt-einrichten` durch den Rest.
 - JSON liest ein echter Parser aus dem devcontainer (Node), ohne neue
   Abhängigkeit und ohne Netz.
 - Die Installation in den drei Programmen ist kein automatischer Test, weil
-  sie Netz und Anmeldung braucht. Sie gehört zur Abnahme.
+  sie Netz und Anmeldung braucht. Sie gehört zum Veröffentlichen, der Lauf
+  der Skills in einer Sitzung zur Abnahme.
 
 ## Out of Scope
 
