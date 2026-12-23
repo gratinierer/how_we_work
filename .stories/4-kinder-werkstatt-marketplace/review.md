@@ -19,7 +19,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 
 | # | Status | Axis | Affects | Description | Comments |
 |---|---|---|---|---|---|
-| R1 | open | rules | spec.md, 03, 04 | Rule 3: `HERKUNFT.md` carries a GitHub URL with a third party's owner name (the ponytail credit) and gets published, but the spec's narrow exception covers only the target repo's address and the licensor's name, so 04's search criterion can't be met. | |
+| R1 | resolved | rules | spec.md, 03, 04 | Rule 3: `HERKUNFT.md` carries a GitHub URL with a third party's owner name (the ponytail credit) and gets published, but the spec's narrow exception covers only the target repo's address and the licensor's name, so 04's search criterion can't be met. | 2026-12-23: auto: fixed: the plan now drops the URL from HERKUNFT.md (03) and keeps the credit by name, author and licence, so rule 3 holds without a wider exception |
 | R2 | open | completeness | 01, spec.md | 01's criterion allows `claude plugin validate` warnings only for README, licence and icon, but the spec's layout also draws warnings for the missing `version` (forbidden by the spec), `author` and marketplace `description`. | |
 | R3 | open | consistency | spec.md, 03, 05 | Codex calls skills as `$name`, but the unchanged child texts say `/vorhaben-starten`, and no ticket makes the README say that `/name` means `$name` in Codex. | |
 | R4 | open | completeness | spec.md, 03, 04, 05 | User story 11 (new version through the normal update command) has no criterion: no update command in the README, no check that a second push arrives. | |

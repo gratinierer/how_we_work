@@ -122,7 +122,9 @@ führt `werkstatt-einrichten` durch den Rest.
 
 - Rule 3 wird eng erweitert (Q2): Erlaubt sind zusätzlich die Adresse des
   Ziel-Repos in dessen README und der Name des Lizenzgebers in `LICENSE` und
-  im `owner` der Marketplace-Datei. Die Installationsbefehle brauchen den
+  im `owner` der Marketplace-Datei. Der Herkunfts-Vermerk verliert die
+  Internet-Adresse des Skills ponytail, weil sie einen fremden Besitzer-Namen
+  enthält; Name des Skills, Autor und Lizenz bleiben. Die Installationsbefehle brauchen den
   Besitzer-Teil der Adresse. `Last reviewed` ändert nur der User.
 - Vor dem Push wird der ganze Inhalt nach persönlichen Angaben durchsucht
   (rules 1, 3 und 5). Die E-Mail-Adresse in den zwei vorhandenen Commits hat
