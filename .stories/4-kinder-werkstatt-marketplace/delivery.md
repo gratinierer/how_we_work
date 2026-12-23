@@ -25,3 +25,4 @@ answers, halts.
 - 2026-12-23T11:26 gate answered (gate=finding, by=auto; R4: resolved)
 - 2026-12-23T11:26 gate answered (gate=finding, by=auto; R5: resolved)
 - 2026-12-23T11:26 HALT: gate=review-loop-exhausted, blocker=R6 in review.md needs the user (ponytail URL in the target repo's two unpushed commits: rewrite or waive); resume: /deliver .stories/4-kinder-werkstatt-marketplace auto
+- 2026-12-23T11:33 gate answered (gate=finding, by=user; R6: wontfix, source credits may name their address)
