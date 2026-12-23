@@ -13,3 +13,5 @@ answers, halts.
 - 2026-12-23T11:18 phase de-risk done (derived: the frame lists no uncertainties and no Type: ticket is open)
 - 2026-12-23T11:18 gate answered (gate=dirty-story-docs, by=auto; auto table: commit)
 - 2026-12-23T11:18 phase to-spec started
+- 2026-12-23T11:19 gate answered (gate=seams, by=auto; auto table: self-approved; one existing seam, scripts/pruefen in kinder-werkstatt)
+- 2026-12-23T11:19 phase to-spec done (spec.md)
