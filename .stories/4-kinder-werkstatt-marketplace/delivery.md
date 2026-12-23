@@ -9,3 +9,7 @@ answers, halts.
 
 - 2026-12-23T11:18 run started (auto, arg "4") at c3832a8
 - 2026-12-23T11:18 reviewer model settled: sonnet (user; orchestrator claude-opus-5-6)
+- 2026-12-23T11:18 phase start-story done (derived: story.md has Frame and Clarifications; branch 4-kinder-werkstatt-marketplace)
+- 2026-12-23T11:18 phase de-risk done (derived: the frame lists no uncertainties and no Type: ticket is open)
+- 2026-12-23T11:18 gate answered (gate=dirty-story-docs, by=auto; auto table: commit)
+- 2026-12-23T11:18 phase to-spec started
