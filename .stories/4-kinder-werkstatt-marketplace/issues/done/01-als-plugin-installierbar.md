@@ -1,4 +1,3 @@
-Label: ready-for-agent
 
 # 01: Als Plugin installierbar
 

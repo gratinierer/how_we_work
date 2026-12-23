@@ -1,4 +1,3 @@
-Label: ready-for-agent
 
 # 02: Verweise ohne festen Pfad
 

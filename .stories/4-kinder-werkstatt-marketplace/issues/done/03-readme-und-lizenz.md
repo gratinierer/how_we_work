@@ -1,4 +1,3 @@
-Label: ready-for-agent
 Blocked by: 01
 
 # 03: README und Lizenz
