@@ -21,6 +21,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | 2026-12-23T11:26 | walkthrough | 88dc9261cf | claude-opus-5-6 | 0 new, 0 resolved, 1 still open | auto walkthrough, not a review pass; stopped: no progress |
 | 2026-12-23T11:33 | walkthrough | f3d5f22fc3 | user with claude-opus-5-6 | 0 new, 1 waived, 0 still open | walkthrough, not a review pass |
 | 2026-12-23T11:41 | review | 00095acecc | sonnet (dispatched; story authored by claude-opus-5-6) | 0 new, 0 still open | delta: R6 waiver and R1 comment audited, both hold |
+| 2026-12-23T12:29 | review | 7a946c4f0a | sonnet (dispatched; story authored by claude-opus-5-6) | 1 new, 0 still open from before | delta: spec changes after C5, C6 and the acceptance, closed issues |
 
 ## Findings
 
@@ -32,3 +33,4 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R4 | resolved | completeness | spec.md, 03, 04, 05 | User story 11 (new version through the normal update command) has no criterion: no update command in the README, no check that a second push arrives. | 2026-12-23: auto: fixed: update command per program in the README (spec, 03) and an update check with two commits (04) |
 | R5 | resolved | factual | 04 | 04's update check uses a local Git repo, but Codex treats a local path as a local marketplace and only refreshes Git ones (`codex plugin marketplace add --help`, `upgrade --help`), so the check can't run there as written. | 2026-12-23: auto: fixed: 04 publishes in two pushes to the real GitHub repo and updates between them |
 | R6 | wontfix | rules | 04, spec.md | Rule 3: the target repo's two existing unpushed commits still contain `HERKUNFT.md` with the ponytail URL and its third-party owner name; R1 removes it only from the new version, so pushing `main` publishes it in the history (spec, "Sicherheit"). | 2026-12-23: needs the user (c171df4): auto: left open; either rewrite the two unpushed commits, which story.md Q3 says stay as they are, or waive the rule for this credit ; 2026-12-23: waived by the user: credits to third-party open-source projects may name their address, and the two commits stay (spec.md "Exceptions") |
+| R7 | open | convention | 05 | Closing issue 05 removed its `Blocked by: 04` line along with `Label:`; only `Label:` is deleted on closing. | |
