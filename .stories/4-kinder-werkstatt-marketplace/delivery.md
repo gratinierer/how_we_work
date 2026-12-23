@@ -15,3 +15,7 @@ answers, halts.
 - 2026-12-23T11:18 phase to-spec started
 - 2026-12-23T11:19 gate answered (gate=seams, by=auto; auto table: self-approved; one existing seam, scripts/pruefen in kinder-werkstatt)
 - 2026-12-23T11:19 phase to-spec done (spec.md)
+- 2026-12-23T11:19 phase to-tickets started
+- 2026-12-23T11:19 gate answered (gate=breakdown, by=auto; auto table: self-approved after one self-critique pass; tickets 01, 02, 03, 04, 05)
+- 2026-12-23T11:19 phase to-tickets done (issues 01, 02, 03, 04, 05; 04 and 05 run after the code review)
+- 2026-12-23T11:19 phase review-story started
