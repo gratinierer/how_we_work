@@ -14,6 +14,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | Date | Kind | Reviewed | By | Findings | Notes |
 |---|---|---|---|---|---|
 | 2026-12-23T11:23 | review | c8d48c24c1 | sonnet (dispatched; story authored by claude-opus-5-6) | 4 new | full: first review; same vendor family as the author, so weaker independence |
+| 2026-12-23T11:24 | walkthrough | b6b0cb9ae8 | claude-opus-5-6 | 0 new, 4 resolved, 0 still open | auto walkthrough, not a review pass |
 
 ## Findings
 
