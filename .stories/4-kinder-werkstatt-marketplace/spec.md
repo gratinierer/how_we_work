@@ -109,9 +109,10 @@ führt `werkstatt-einrichten` durch den Rest.
   (Marketplace und Plugin mit Projekt-Geltung). Für Codex und Copilot CLI
   sagt sie, dass die Installation für den ganzen Rechner gilt (Q4).
 - Der erste Schritt ist je Programm so geschrieben, wie das Programm Skills
-  aufruft: `/werkstatt-einrichten` in Claude Code und Copilot CLI,
-  `$werkstatt-einrichten` in Codex. Die Abnahme bestätigt die Schreibweise;
-  weicht sie ab, wird die README angepasst.
+  aufruft: `/werkstatt-einrichten` in Claude Code,
+  `/werkstatt:werkstatt-einrichten` in Copilot CLI,
+  `$werkstatt-einrichten` in Codex. Die Abnahme hat gezeigt, dass Copilot CLI
+  einen Befehl mit Text dahinter nur mit Präfix kennt; die README sagt das.
 - Für Codex sagt die README zusätzlich: Steht in einer Nachricht ein Befehl
   mit `/`, schreibt man in Codex stattdessen `$`. Die Texte an das Kind
   bleiben, wie sie sind.
