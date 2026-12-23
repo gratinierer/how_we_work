@@ -24,6 +24,11 @@ Last reviewed: 2026-12-04
    `watchdog@botrefugium.com` is allowed on the video's end card, in the
    values file that feeds it and in the tracker docs (`docs/agents/`,
    `.stories/`), and so is the `botrefugium.com` domain in the tracker docs.
+   For the children's workshop published from `kinder-werkstatt/`, its target
+   repo's address (which carries the owner) is allowed in that repo's README,
+   and the licensor's name in `LICENSE` and in the `owner` field of
+   `.claude-plugin/marketplace.json`. The address of a third-party open-source
+   project is allowed in a source credit.
 4. Generated public assets pass an automated scrub check before they are
    written. A check that finds a forbidden value fails; it never just warns.
 5. Values that identify the machine or the person (git user, remote owner)
