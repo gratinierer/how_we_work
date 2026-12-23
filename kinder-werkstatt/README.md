@@ -48,7 +48,8 @@ Die Werkstatt gilt dann für den ganzen Rechner, also auch für andere Projekte.
 
 **Wichtig in Codex:** Steht in einer Nachricht ein Befehl mit `/` am Anfang,
 schreibst du stattdessen `$`. Aus `/vorhaben-starten` wird
-`$vorhaben-starten`.
+`$vorhaben-starten`. Das Installieren in Codex ist getestet, das Arbeiten mit
+den Skills dort noch nicht.
 
 ### Copilot CLI
 
@@ -58,6 +59,10 @@ copilot plugin install werkstatt@kinder-werkstatt
 ```
 
 Die Werkstatt gilt dann für den ganzen Rechner, also auch für andere Projekte.
+
+**Wichtig in Copilot:** Steht in einer Nachricht ein Befehl mit `/` am Anfang,
+schreibst du hinter das `/` noch `werkstatt:`. Aus `/vorhaben-starten` wird
+`/werkstatt:vorhaben-starten`.
 
 ### Andere Agenten
 
@@ -70,8 +75,9 @@ ist nicht getestet.
 Starte das Programm in deinem Ordner: `claude`, `codex` oder `copilot`. War es
 schon offen, schließ es und starte es neu. Dann schreib:
 
-- in Claude Code und Copilot CLI: `/werkstatt-einrichten`
+- in Claude Code: `/werkstatt-einrichten`
 - in Codex CLI: `$werkstatt-einrichten`
+- in Copilot CLI: `/werkstatt:werkstatt-einrichten`
 
 Der Agent fragt dich, wie er heißen soll. Danach sagt er dir, wie es
 weitergeht.
