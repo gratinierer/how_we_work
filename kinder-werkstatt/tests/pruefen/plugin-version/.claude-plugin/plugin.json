@@ -1,0 +1,7 @@
+{
+  "name": "werkstatt",
+  "description": "Ein Beispiel.",
+  "license": "MIT",
+  "version": "1.0.0",
+  "skills": ["./skills/"]
+}
