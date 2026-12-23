@@ -15,8 +15,7 @@ Plugin“; die Naht in „Testing Decisions“.
 
 - [ ] Marketplace- und Plugin-Datei sind da, im Aufbau aus `spec.md`, ohne
       Feld `version`, mit dem Namen aus der `LICENSE` als `owner`.
-- [ ] `claude plugin validate` besteht (Warnungen zu README, Lizenz und Icon
-      sind erlaubt).
+- [ ] `claude plugin validate` endet mit Exit-Code 0; Warnungen sind erlaubt.
 - [ ] `scripts/pruefen` meldet auf Deutsch: eine fehlende Datei, ungültiges
       JSON, ungleiche Plugin-Namen, einen fehlenden Skills-Ordner und ein
       Feld `version`. Für jeden Fehlerfall gibt es ein Beispiel unter
