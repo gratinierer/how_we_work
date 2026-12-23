@@ -37,3 +37,5 @@ answers, halts.
 - 2026-12-23T12:28 phase review-story started (re-entered; artifact: spec.md changed after the newest review row)
 - 2026-12-23T12:29 gate answered (gate=finding, by=auto; R7: resolved)
 - 2026-12-23T12:29 phase review-story done (R7 resolved, no open finding)
+- 2026-12-23T12:29 phase implement-story started (re-entered; artifact: no end check after the newest code-review row)
+- 2026-12-23T12:29 phase implement-story done (issues 01-05 in done/, code reviewed to d63e7c8, end check green)
