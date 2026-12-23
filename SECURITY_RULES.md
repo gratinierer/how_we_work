@@ -33,8 +33,7 @@ Last reviewed: 2026-12-04
    written. A check that finds a forbidden value fails; it never just warns.
 5. Values that identify the machine or the person (git user, remote owner)
    may be read at run time to check against, but are never written into a
-   committed file or an output, except this repo's own URL where rule 3
-   allows it.
+   committed file or an output, except in the URLs that rule 3 allows.
 
 ## Dependencies and code execution
 

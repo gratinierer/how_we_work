@@ -130,6 +130,7 @@ führt `werkstatt-einrichten` durch den Rest.
   Open-Source-Projekts in einer Quellenangabe (Entscheidung des Users zu R6).
   Der Herkunfts-Vermerk behält darum seinen Link auf ponytail. Die
   Installationsbefehle brauchen den Besitzer-Teil der Adresse.
+  Rule 5 nimmt dieselben Adressen aus (Entscheidung des Users zu C5).
   `Last reviewed` ändert nur der User.
 - Vor dem Push wird der ganze Inhalt nach persönlichen Angaben durchsucht
   (rules 1, 3 und 5). Die E-Mail-Adresse in den zwei vorhandenen Commits hat
