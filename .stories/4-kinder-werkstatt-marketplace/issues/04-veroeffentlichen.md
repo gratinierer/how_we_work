@@ -24,3 +24,5 @@ Marketplace hinzufügen.
       `Assisted-by: AI`, und er ist gepusht.
 - [ ] Mit Wegwerf-Profilen lässt sich das Plugin von GitHub in allen drei
       Programmen installieren.
+- [ ] Mit Wegwerf-Profilen und einem lokalen Git-Repo mit zwei Commits holt
+      der Update-Befehl aus der README in jedem Programm den zweiten Stand.

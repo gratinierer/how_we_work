@@ -18,6 +18,7 @@ und „Sicherheit“.
       schreibt.
 - [ ] Für Claude Code gelten beide Befehle nur für das eine Projekt; bei
       Codex und Copilot CLI steht, dass es für den ganzen Rechner gilt.
+- [ ] Für jedes Programm steht da, wie man die neueste Fassung holt.
 - [ ] Ein Satz nennt `npx skills add` für andere Agenten, als nicht getestet.
 - [ ] Jeder Befehl passt zur Hilfe des installierten Programms (`--help`).
 - [ ] Eine `LICENSE` (MIT) mit Jahr und Name wie in `how_we_work`; die README

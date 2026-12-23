@@ -115,6 +115,7 @@ führt `werkstatt-einrichten` durch den Rest.
 - Für Codex sagt die README zusätzlich: Steht in einer Nachricht ein Befehl
   mit `/`, schreibt man in Codex stattdessen `$`. Die Texte an das Kind
   bleiben, wie sie sind.
+- Sie nennt je Programm den Befehl, der die neueste Fassung holt.
 - Für andere Agenten nennt sie `npx skills add` in einem Satz, als nicht
   getestet.
 - Eine `LICENSE` im obersten Ordner: MIT, Jahr und Name wie in der `LICENSE`
