@@ -15,6 +15,7 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 |---|---|---|---|---|---|
 | 2026-12-23T11:23 | review | c8d48c24c1 | sonnet (dispatched; story authored by claude-opus-5-6) | 4 new | full: first review; same vendor family as the author, so weaker independence |
 | 2026-12-23T11:24 | walkthrough | b6b0cb9ae8 | claude-opus-5-6 | 0 new, 4 resolved, 0 still open | auto walkthrough, not a review pass |
+| 2026-12-23T11:25 | review | a6aae7e829 | sonnet (dispatched; story authored by claude-opus-5-6) | 1 new, 0 still open from before | delta: R1-R4 closures audited, all hold |
 
 ## Findings
 
@@ -24,3 +25,4 @@ Conventions: `docs/agents/issue-tracker.md`, section "Review file".
 | R2 | resolved | completeness | 01, spec.md | 01's criterion allows `claude plugin validate` warnings only for README, licence and icon, but the spec's layout also draws warnings for the missing `version` (forbidden by the spec), `author` and marketplace `description`. | 2026-12-23: auto: fixed: 01 asks for exit code 0 and allows warnings |
 | R3 | resolved | consistency | spec.md, 03, 05 | Codex calls skills as `$name`, but the unchanged child texts say `/vorhaben-starten`, and no ticket makes the README say that `/name` means `$name` in Codex. | 2026-12-23: auto: fixed: the README explains `$` for Codex (spec, 03) and 05 checks each program's own form |
 | R4 | resolved | completeness | spec.md, 03, 04, 05 | User story 11 (new version through the normal update command) has no criterion: no update command in the README, no check that a second push arrives. | 2026-12-23: auto: fixed: update command per program in the README (spec, 03) and an update check with two commits (04) |
+| R5 | open | factual | 04 | 04's update check uses a local Git repo, but Codex treats a local path as a local marketplace and only refreshes Git ones (`codex plugin marketplace add --help`, `upgrade --help`), so the check can't run there as written. | |
