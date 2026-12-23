@@ -1,4 +1,3 @@
-Label: ready-for-human
 Blocked by: 01, 02, 03
 
 # 04: Veröffentlichen
@@ -27,3 +26,14 @@ Marketplace hinzufügen.
 - [ ] Veröffentlicht wird in zwei Pushes: zuerst alles außer der README, nach
       der Installation in den Wegwerf-Profilen dann die README. Der
       Update-Befehl aus der README holt sie in jedem Programm.
+
+## Ergebnis
+
+Veröffentlicht am 2026-12-23 auf `main` des Ziel-Repos, in zwei Pushes:
+`1684eca` (Werkstatt) und `7bdb330` (README). Der Inhalt ist gleich mit
+`kinder-werkstatt/` (Stand 42cd640), und `scripts/pruefen` läuft dort ohne
+Fehler. Die Suche nach persönlichen Angaben fand nur, was rule 3 erlaubt.
+
+Mit Wegwerf-Profilen von GitHub installiert: Claude Code 2.1.357, Codex CLI
+0.170.0 und Copilot CLI 1.0.116, je mit allen 17 Skills. Die Update-Befehle
+aus der README holten in allen drei Programmen den zweiten Stand.
